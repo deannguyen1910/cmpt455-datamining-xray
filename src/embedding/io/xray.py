@@ -1,13 +1,13 @@
 # preprocess dataset
-"""Convert the raw IRMA x-rays (ImageCLEFmed 2009) in `data/raw/IRMA` into one format under
-`data/processed`:
+"""Convert the raw IRMA x-rays (ImageCLEFmed 2009) in `<data_dir>/raw/IRMA` into one format under
+`<data_dir>/processed` (`data_dir` defaults to `data`, e.g. a mounted cloud disk instead):
 
 - 8-bit grayscale PNG
 - contrast stretched between the 1st and 99th intensity percentiles
 - resized with aspect ratio kept and padded with black to `size x size`
 - one `metadata.csv` listing every image's path, split, IRMA image id and source file (no labels)
 
-Use from a notebook:  from embedding.io.xray import prepare_irma; prepare_irma()
+Use from a notebook:  from embedding.io.xray import prepare_irma; prepare_irma("path/to/data")
 or a terminal:       python src/embedding/io/xray.py
 """
 import os
@@ -20,6 +20,14 @@ from PIL import Image
 
 KAGGLE_DATASET = "raddar/irma-xray-dataset"
 SPLITS = {"train": "ImageCLEFmed2009_train.02", "test": "ImageCLEFmed2009_test.03"}
+
+
+def raw_path(data_dir: str | Path = "data") -> Path:
+    return Path(data_dir).expanduser() / "raw" / "IRMA"
+
+
+def processed_path(data_dir: str | Path = "data") -> Path:
+    return Path(data_dir).expanduser() / "processed"
 
 
 def download_irma(raw_dir: str | Path = "data/raw/IRMA") -> Path:
@@ -94,19 +102,19 @@ def preprocess_all(
     return meta
 
 
-def prepare_irma(
-    raw_dir: str | Path = "data/raw/IRMA",
-    out_dir: str | Path = "data/processed",
-    size: int = 256,
-    force: bool = False,
-) -> pd.DataFrame:
-    """Download (if missing) and preprocess IRMA; skipped if `out_dir` is already done unless `force`."""
-    metadata = Path(out_dir) / "metadata.csv"
+def prepare_irma(data_dir: str | Path = "data", size: int = 256, force: bool = False) -> pd.DataFrame:
+    """Get IRMA ready under `data_dir`: download into `raw/IRMA` unless the images are already
+    there (e.g. copied in by hand), then preprocess into `processed/` unless already done or `force`."""
+    raw, out = raw_path(data_dir), processed_path(data_dir)
+    metadata = out / "metadata.csv"
     if metadata.exists() and not force:
-        print(f"{out_dir} already preprocessed, skipping (pass force=True to redo)")
+        print(f"{out} already preprocessed, skipping (pass force=True to redo)")
         return pd.read_csv(metadata, dtype=str)
-    download_irma(raw_dir)
-    return preprocess_all(raw_dir, out_dir, size)
+    if next((raw / SPLITS["train"]).rglob("*.png"), None) is None:
+        download_irma(raw)
+    else:
+        print(f"using IRMA images already in {raw}")
+    return preprocess_all(raw, out, size)
 
 
 if __name__ == "__main__":

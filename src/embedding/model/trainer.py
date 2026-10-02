@@ -10,6 +10,7 @@ from torch.optim.lr_scheduler import LRScheduler
 from torch.utils.data import DataLoader, Dataset
 from tqdm.auto import tqdm
 
+from embedding.io.xray import processed_path
 from embedding.model.inference import get_device
 from embedding.model.loss import NTXentLoss
 from embedding.model.network import XRayViTEncoder
@@ -38,8 +39,9 @@ class TrainConfig:
     projection_hidden_dim: int = 2048
     freeze_backbone: bool = False
 
-    # data, preprocessed by `embedding.io.xray`; IRMA's "test" split is held out for evaluation
-    data_dir: str = "data/processed"
+    # same folder given to `prepare_irma`; images are read from `<data_dir>/processed`.
+    # IRMA's "test" split is held out for evaluation
+    data_dir: str = "data"
     splits: list[str] = field(default_factory=lambda: ["train"])
 
     # optimization
@@ -202,7 +204,7 @@ class Trainer:
 def train(config: TrainConfig | None = None, resume_from: str | Path | None = None) -> Trainer:
     """Contrastive (SimCLR) training of the encoder on the preprocessed IRMA images."""
     config = config or TrainConfig()
-    dataset = contrastive_dataset(config.data_dir, config.img_size, config.splits)
+    dataset = contrastive_dataset(processed_path(config.data_dir), config.img_size, config.splits)
     print(f"training on {len(dataset)} IRMA images from split(s) {config.splits}")
     trainer = Trainer(config)
     trainer.fit(dataset, resume_from=resume_from)
