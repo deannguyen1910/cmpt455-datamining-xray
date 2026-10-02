@@ -9,6 +9,7 @@ __pycache__/*
 *.pywz
 *.pyzw
 *.pyzwz
+*.egg-info/
 
 .DS_Store
 .env*
