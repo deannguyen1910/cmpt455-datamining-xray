@@ -72,6 +72,9 @@ class TrainConfig:
     # checkpointing: `epoch_XXX.pt` every `save_every` epochs (0 disables), plus `last.pt` and `best.pt`
     checkpoint_dir: str = "pretrains"
     save_every: int = 10
+    # start from the weights of a previous checkpoint (e.g. its best.pt) with a fresh optimizer, lr schedule
+    # and epoch count; the model fields above must match it. To continue an interrupted run, use `resume_from`
+    init_from: str | None = None
 
     def model_kwargs(self) -> dict:
         return {k: getattr(self, k) for k in MODEL_FIELDS}
@@ -109,7 +112,14 @@ class Trainer:
         self.config = config
         torch.manual_seed(config.seed)
         self.device = device or get_device()
-        self.model = XRayViTEncoder(**config.model_kwargs()).to(self.device)
+        model_kwargs = config.model_kwargs()
+        if config.init_from:
+            model_kwargs["pretrained"] = False
+        self.model = XRayViTEncoder(**model_kwargs).to(self.device)
+        if config.init_from:
+            state = torch.load(config.init_from, map_location=self.device)
+            self.model.load_state_dict(state.get("model", state))
+            print(f"initialized model weights from {config.init_from} (epoch {state.get('epoch', '?')})")
         self.model.backbone.set_grad_checkpointing(config.grad_checkpointing)
         self.loss_fn = NTXentLoss(config.temperature)
         self.optimizer = build_optimizer(self.model, config.lr, config.weight_decay, config.backbone_lr_scale)
