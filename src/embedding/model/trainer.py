@@ -7,7 +7,7 @@ import torch
 import torch.nn as nn
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import LRScheduler
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, random_split
 from tqdm.auto import tqdm
 
 from embedding.io.xray import processed_path
@@ -44,7 +44,7 @@ class TrainConfig:
     data_dir: str = "data"
     splits: list[str] = field(default_factory=lambda: ["train"])
 
-    # optimization
+    # optimization; `epochs` is the maximum, training can stop earlier (see early stopping)
     epochs: int = 5
     batch_size: int = 64
     lr: float = 1e-4
@@ -61,6 +61,13 @@ class TrainConfig:
     # augmentation runs on the CPU; with too few workers the GPU sits idle waiting for batches
     num_workers: int = field(default_factory=lambda: min(8, max(0, (os.cpu_count() or 1) - 2)))
     seed: int = 0
+
+    # early stopping: hold out `val_fraction` of the training images (unlabelled) and stop once their
+    # contrastive loss hasn't dropped by more than `min_delta` for `patience` epochs (None disables).
+    # With val_fraction=0 the training loss is monitored instead
+    val_fraction: float = 0.1
+    patience: int | None = 5
+    min_delta: float = 1e-3
 
     # checkpointing: `epoch_XXX.pt` every `save_every` epochs (0 disables), plus `last.pt` and `best.pt`
     checkpoint_dir: str = "pretrains"
@@ -111,6 +118,9 @@ class Trainer:
         self.checkpoint_dir = Path(config.checkpoint_dir)
         self.epoch = 0
         self.history: list[float] = []
+        self.val_history: list[float] = []
+        self.best_loss = float("inf")
+        self.bad_epochs = 0
 
     def train_one_epoch(self, loader: DataLoader) -> float:
         self.model.train()
@@ -135,19 +145,44 @@ class Trainer:
                 bar.set_postfix(loss=f"{total.item() / step:.4f}")
         return total.item() / max(1, len(loader))
 
-    def fit(self, dataset: Dataset, resume_from: str | Path | None = None) -> list[float]:
+    @torch.no_grad()
+    def validate(self, dataset: Dataset) -> float:
+        """Contrastive loss on held-out images. The random augmentations are re-seeded every call
+        so each epoch is scored on the same pairs of views."""
+        self.model.eval()
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(self.config.seed)
+            loader = self._loader(dataset, shuffle=False, generator=torch.Generator().manual_seed(self.config.seed))
+            total, n = 0.0, 0
+            for x1, x2 in loader:
+                z1, z2 = self.model(torch.cat([x1, x2]).to(self.device, non_blocking=True)).chunk(2)
+                total += self.loss_fn(z1, z2).item()
+                n += 1
+        return total / max(1, n)
+
+    def _loader(self, dataset: Dataset, shuffle: bool, generator: torch.Generator | None = None) -> DataLoader:
         cfg = self.config
         # drop_last: BatchNorm in the head and the contrastive loss both break on a batch of 1
-        loader = DataLoader(
+        return DataLoader(
             dataset,
             batch_size=cfg.batch_size,
-            shuffle=True,
+            shuffle=shuffle,
             drop_last=True,
             num_workers=cfg.num_workers,
             pin_memory=self.device.type == "cuda",
-            persistent_workers=cfg.num_workers > 0,
+            persistent_workers=shuffle and cfg.num_workers > 0,
             prefetch_factor=4 if cfg.num_workers > 0 else None,
+            generator=generator,
         )
+
+    def fit(
+        self,
+        dataset: Dataset,
+        val_dataset: Dataset | None = None,
+        resume_from: str | Path | None = None,
+    ) -> list[float]:
+        cfg = self.config
+        loader = self._loader(dataset, shuffle=True)
         if len(loader) == 0:
             raise ValueError(f"dataset has {len(dataset)} samples, fewer than batch_size={cfg.batch_size}")
 
@@ -159,18 +194,36 @@ class Trainer:
         self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
         (self.checkpoint_dir / "config.json").write_text(json.dumps(asdict(cfg), indent=2))
 
+        if val_dataset is not None and len(self._loader(val_dataset, shuffle=False)) == 0:
+            raise ValueError(f"validation set has {len(val_dataset)} samples, fewer than batch_size={cfg.batch_size}")
+
         while self.epoch < cfg.epochs:
             loss = self.train_one_epoch(loader)
             self.epoch += 1
             self.history.append(loss)
             lr = max(g["lr"] for g in self.optimizer.param_groups)
-            print(f"epoch {self.epoch:3d}/{cfg.epochs}  loss {loss:.4f}  lr {lr:.2e}")
+            msg = f"epoch {self.epoch:3d}/{cfg.epochs}  loss {loss:.4f}"
+            monitored = loss
+            if val_dataset is not None:
+                monitored = self.validate(val_dataset)
+                self.val_history.append(monitored)
+                msg += f"  val_loss {monitored:.4f}"
+
+            improved = monitored < self.best_loss - cfg.min_delta
+            if improved:
+                self.best_loss, self.bad_epochs = monitored, 0
+            else:
+                self.bad_epochs += 1
+            print(f"{msg}  lr {lr:.2e}" + ("  *best*" if improved else f"  (no improvement {self.bad_epochs}/{cfg.patience})"))
 
             self.save_checkpoint(self.checkpoint_dir / "last.pt")
-            if loss <= min(self.history):
+            if improved:
                 self.save_checkpoint(self.checkpoint_dir / "best.pt")
             if cfg.save_every and self.epoch % cfg.save_every == 0:
                 self.save_checkpoint(self.checkpoint_dir / f"epoch_{self.epoch:03d}.pt")
+            if cfg.patience is not None and self.bad_epochs >= cfg.patience:
+                print(f"early stopping: no improvement for {cfg.patience} epochs, best loss {self.best_loss:.4f} in best.pt")
+                break
         return self.history
 
     def save_checkpoint(self, path: str | Path) -> None:
@@ -185,6 +238,9 @@ class Trainer:
                 "scaler": self.scaler.state_dict(),
                 "epoch": self.epoch,
                 "history": self.history,
+                "val_history": self.val_history,
+                "best_loss": self.best_loss,
+                "bad_epochs": self.bad_epochs,
             },
             path,
         )
@@ -199,17 +255,27 @@ class Trainer:
             self.scaler.load_state_dict(state["scaler"])
         self.epoch = state["epoch"]
         self.history = state["history"]
+        self.val_history = state.get("val_history", [])
+        self.best_loss = state.get("best_loss", float("inf"))
+        self.bad_epochs = state.get("bad_epochs", 0)
 
 
 def train(config: TrainConfig | None = None, resume_from: str | Path | None = None) -> Trainer:
     """Contrastive (SimCLR) training of the encoder on the preprocessed IRMA images."""
     config = config or TrainConfig()
     dataset = contrastive_dataset(processed_path(config.data_dir), config.img_size, config.splits)
-    print(f"training on {len(dataset)} IRMA images from split(s) {config.splits}")
+    val_dataset = None
+    if config.val_fraction > 0:
+        n_val = round(len(dataset) * config.val_fraction)
+        dataset, val_dataset = random_split(
+            dataset, [len(dataset) - n_val, n_val], generator=torch.Generator().manual_seed(config.seed)
+        )
+        print(f"training on {len(dataset)} IRMA images from split(s) {config.splits}, {n_val} held out for early stopping")
+    else:
+        print(f"training on {len(dataset)} IRMA images from split(s) {config.splits}")
     trainer = Trainer(config)
-    trainer.fit(dataset, resume_from=resume_from)
+    trainer.fit(dataset, val_dataset, resume_from=resume_from)
     return trainer
-
 
 if __name__ == "__main__":
     train()
