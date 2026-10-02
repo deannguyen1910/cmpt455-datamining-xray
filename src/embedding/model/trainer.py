@@ -54,7 +54,7 @@ class TrainConfig:
     min_lr_ratio: float = 0.01
     temperature: float = 0.1
     grad_clip: float | None = 1.0
-    # memory: fp16 autocast halves activation memory; grad checkpointing recomputes ViT block
+    # memory: mixed precision (bf16 where supported, else fp16) halves activation memory; grad checkpointing recomputes ViT block
     # activations in the backward pass (~30% slower) so large batches fit in 16 GB unified memory
     amp: bool = True
     grad_checkpointing: bool = False
@@ -97,7 +97,8 @@ def build_optimizer(
         group_lr = lr * backbone_lr_scale if name.startswith("backbone.") else lr
         group_wd = 0.0 if p.ndim <= 1 or name in skip_decay else weight_decay
         groups.setdefault((group_lr, group_wd), []).append(p)
-    return AdamW([{"params": ps, "lr": g_lr, "weight_decay": g_wd} for (g_lr, g_wd), ps in groups.items()])
+    fused = all(p.is_cuda for ps in groups.values() for p in ps)
+    return AdamW([{"params": ps, "lr": g_lr, "weight_decay": g_wd} for (g_lr, g_wd), ps in groups.items()], fused=fused)
 
 
 class Trainer:
@@ -113,7 +114,14 @@ class Trainer:
         self.loss_fn = NTXentLoss(config.temperature)
         self.optimizer = build_optimizer(self.model, config.lr, config.weight_decay, config.backbone_lr_scale)
         self.amp = config.amp and self.device.type in ("cuda", "mps")
-        self.scaler = torch.amp.GradScaler(self.device.type, enabled=self.amp)
+        # bf16 has fp32's range so it needs no loss scaling; fall back to fp16 + GradScaler on older GPUs
+        bf16 = self.device.type == "cuda" and torch.cuda.is_bf16_supported()
+        self.amp_dtype = torch.bfloat16 if bf16 else torch.float16
+        self.scaler = torch.amp.GradScaler(self.device.type, enabled=self.amp and not bf16)
+        if self.device.type == "cuda":
+            torch.backends.cuda.matmul.allow_tf32 = True
+            torch.backends.cudnn.allow_tf32 = True
+            torch.backends.cudnn.benchmark = True
         self.scheduler: LRScheduler | None = None
         self.checkpoint_dir = Path(config.checkpoint_dir)
         self.epoch = 0
@@ -128,14 +136,18 @@ class Trainer:
         bar = tqdm(loader, desc=f"epoch {self.epoch + 1}/{self.config.epochs}", leave=False)
         for step, (x1, x2) in enumerate(bar, 1):
             x = torch.cat([x1, x2]).to(self.device, non_blocking=True)
-            z1, z2 = self.model(x).chunk(2)
-            loss = self.loss_fn(z1, z2)
+            with self._autocast():
+                z1, z2 = self.model(x).chunk(2)
+            # loss in fp32: the similarity / temperature logits overflow fp16
+            loss = self.loss_fn(z1.float(), z2.float())
 
             self.optimizer.zero_grad(set_to_none=True)
-            loss.backward()
+            self.scaler.scale(loss).backward()
             if self.config.grad_clip:
+                self.scaler.unscale_(self.optimizer)
                 nn.utils.clip_grad_norm_(self.model.parameters(), self.config.grad_clip)
-            self.optimizer.step()
+            self.scaler.step(self.optimizer)
+            self.scaler.update()
             if self.scheduler is not None:
                 self.scheduler.step()
 
@@ -155,10 +167,14 @@ class Trainer:
             loader = self._loader(dataset, shuffle=False, generator=torch.Generator().manual_seed(self.config.seed))
             total, n = 0.0, 0
             for x1, x2 in loader:
-                z1, z2 = self.model(torch.cat([x1, x2]).to(self.device, non_blocking=True)).chunk(2)
-                total += self.loss_fn(z1, z2).item()
+                with self._autocast():
+                    z1, z2 = self.model(torch.cat([x1, x2]).to(self.device, non_blocking=True)).chunk(2)
+                total += self.loss_fn(z1.float(), z2.float()).item()
                 n += 1
         return total / max(1, n)
+
+    def _autocast(self) -> torch.autocast:
+        return torch.autocast(self.device.type, dtype=self.amp_dtype, enabled=self.amp)
 
     def _loader(self, dataset: Dataset, shuffle: bool, generator: torch.Generator | None = None) -> DataLoader:
         cfg = self.config
