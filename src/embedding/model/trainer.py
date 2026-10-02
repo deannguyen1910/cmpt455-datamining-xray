@@ -1,9 +1,6 @@
-import argparse
 import json
 import os
-import types
-import typing
-from dataclasses import asdict, dataclass, field, fields, replace
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import torch
@@ -11,7 +8,7 @@ import torch.nn as nn
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import LRScheduler
 from torch.utils.data import DataLoader, Dataset
-from tqdm import tqdm
+from tqdm.auto import tqdm
 
 from embedding.model.inference import get_device
 from embedding.model.loss import NTXentLoss
@@ -51,7 +48,7 @@ class TrainConfig:
     lr: float = 1e-4
     backbone_lr_scale: float = 0.1
     weight_decay: float = 0.05
-    warmup_epochs: int = 5
+    warmup_epochs: int = 1
     min_lr_ratio: float = 0.01
     temperature: float = 0.1
     grad_clip: float | None = 1.0
@@ -202,35 +199,15 @@ class Trainer:
         self.history = state["history"]
 
 
-def parse_args() -> tuple[TrainConfig, str | None]:
-    """Build a TrainConfig from defaults, then `--config file.json`, then `--<field> value` overrides."""
-    p = argparse.ArgumentParser(description="Contrastive (SimCLR) training of the x-ray ViT encoder")
-    p.add_argument("--config", help="JSON file of TrainConfig fields, e.g. a previous run's config.json")
-    p.add_argument("--resume", help="checkpoint to resume training from")
-    for f in fields(TrainConfig):
-        tp = f.type
-        if isinstance(tp, types.UnionType):
-            tp = next(a for a in tp.__args__ if a is not type(None))
-        if typing.get_origin(tp) is list:
-            p.add_argument(f"--{f.name}", nargs="+", type=typing.get_args(tp)[0])
-        elif tp is bool:
-            p.add_argument(f"--{f.name}", type=lambda s: s.lower() in ("1", "true", "yes"))
-        else:
-            p.add_argument(f"--{f.name}", type=tp)
-    args = vars(p.parse_args())
-
-    cfg = TrainConfig.from_json(args.pop("config")) if args["config"] else TrainConfig()
-    resume = args.pop("resume")
-    cfg = replace(cfg, **{k: v for k, v in args.items() if v is not None})
-    return cfg, resume
-
-
-def main() -> None:
-    cfg, resume = parse_args()
-    dataset = contrastive_dataset(cfg.data_dir, cfg.img_size, cfg.splits)
-    print(f"training on {len(dataset)} IRMA images from split(s) {cfg.splits}")
-    Trainer(cfg).fit(dataset, resume_from=resume)
+def train(config: TrainConfig | None = None, resume_from: str | Path | None = None) -> Trainer:
+    """Contrastive (SimCLR) training of the encoder on the preprocessed IRMA images."""
+    config = config or TrainConfig()
+    dataset = contrastive_dataset(config.data_dir, config.img_size, config.splits)
+    print(f"training on {len(dataset)} IRMA images from split(s) {config.splits}")
+    trainer = Trainer(config)
+    trainer.fit(dataset, resume_from=resume_from)
+    return trainer
 
 
 if __name__ == "__main__":
-    main()
+    train()

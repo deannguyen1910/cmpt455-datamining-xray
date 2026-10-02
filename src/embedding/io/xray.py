@@ -5,11 +5,11 @@
 - 8-bit grayscale PNG
 - contrast stretched between the 1st and 99th intensity percentiles
 - resized with aspect ratio kept and padded with black to `size x size`
-- one `metadata.csv` listing every image with its split, body region and IRMA code
+- one `metadata.csv` listing every image's path, split, IRMA image id and source file (no labels)
 
-Run:  PYTHONPATH=src python -m embedding.io.xray --raw data/raw/IRMA --out data/processed
+Use from a notebook:  from embedding.io.xray import prepare_irma; prepare_irma()
+or a terminal:       python src/embedding/io/xray.py
 """
-import argparse
 import os
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -18,12 +18,15 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-# first digit of the anatomy part (3rd field) of the IRMA code, e.g. 1121-127-[7]00-500
+KAGGLE_DATASET = "raddar/irma-xray-dataset"
+SPLITS = {"train": "ImageCLEFmed2009_train.02", "test": "ImageCLEFmed2009_test.03"}
 
-SPLITS = {
-    "train": ("ImageCLEFmed2009_train.02", "ImageCLEFmed2009_train_codes.02.csv"),
-    "test": ("ImageCLEFmed2009_test.03", "ImageCLEFmed2009_test_codes.03.csv"),
-}
+
+def download_irma(raw_dir: str | Path = "data/raw/IRMA") -> Path:
+    """Download the IRMA mirror from Kaggle (~1.4 GB, no Kaggle account needed); skipped if already present."""
+    import kagglehub
+
+    return Path(kagglehub.dataset_download(KAGGLE_DATASET, output_dir=str(raw_dir)))
 
 
 def read_image(path: str | Path) -> np.ndarray:
@@ -51,26 +54,16 @@ def preprocess_image(a: np.ndarray, size: int = 256, percentiles=(1, 99)) -> Ima
 
 
 def collect_irma(raw_dir: str | Path) -> pd.DataFrame:
-    """One row per labelled image: split, region, anatomy code, full IRMA code and source path."""
+    """One row per image: split, IRMA image id and source path. Only the PNGs are used; the
+    extra .tif files in the train folder are not part of the ImageCLEFmed 2009 release."""
     raw_dir = Path(raw_dir)
-    rows = []
-    for split, (folder, codes) in SPLITS.items():
-        files = {p.stem: p for p in (raw_dir / folder).rglob("*") if p.suffix.lower() in (".png", ".tif")}
-        df = pd.read_csv(raw_dir / codes, sep=";", dtype=str)
-        for image_id, code in zip(df.image_id, df.irma_code):
-            if image_id not in files:
-                continue
-            anatomy = code.split("-")[2]
-            rows.append(
-                {
-                    "image_id": image_id,
-                    "split": split,
-                    "region": IRMA_REGIONS.get(anatomy[0], "other"),
-                    "anatomy": anatomy,
-                    "irma_code": code,
-                    "source": str(files[image_id]),
-                }
-            )
+    rows = [
+        {"image_id": p.stem, "split": split, "source": str(p)}
+        for split, folder in SPLITS.items()
+        for p in sorted((raw_dir / folder).rglob("*.png"))
+    ]
+    if not rows:
+        raise FileNotFoundError(f"no IRMA images under {raw_dir}; run with --download")
     return pd.DataFrame(rows)
 
 
@@ -96,21 +89,25 @@ def preprocess_all(
         list(pool.map(_process, jobs, chunksize=64))
 
     meta["source"] = [os.path.relpath(s, raw_dir) for s in meta.source]
-    meta.drop(columns="image_id").to_csv(out_dir / "metadata.csv", index=False)
-    print(f"wrote {len(meta)} images to {out_dir}")
-    print(meta.groupby(["split", "region"]).size().unstack(0).fillna(0).astype(int).to_string())
+    meta.to_csv(out_dir / "metadata.csv", index=False)
+    print(f"wrote {len(meta)} images to {out_dir}: {meta.split.value_counts().to_dict()}")
     return meta
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--raw", default="data/raw/IRMA")
-    p.add_argument("--out", default="data/processed")
-    p.add_argument("--size", type=int, default=256)
-    p.add_argument("--workers", type=int)
-    args = p.parse_args()
-    preprocess_all(args.raw, args.out, args.size, args.workers)
+def prepare_irma(
+    raw_dir: str | Path = "data/raw/IRMA",
+    out_dir: str | Path = "data/processed",
+    size: int = 256,
+    force: bool = False,
+) -> pd.DataFrame:
+    """Download (if missing) and preprocess IRMA; skipped if `out_dir` is already done unless `force`."""
+    metadata = Path(out_dir) / "metadata.csv"
+    if metadata.exists() and not force:
+        print(f"{out_dir} already preprocessed, skipping (pass force=True to redo)")
+        return pd.read_csv(metadata, dtype=str)
+    download_irma(raw_dir)
+    return preprocess_all(raw_dir, out_dir, size)
 
 
 if __name__ == "__main__":
-    main()
+    prepare_irma()

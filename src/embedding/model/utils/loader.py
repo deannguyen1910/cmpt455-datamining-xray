@@ -11,9 +11,8 @@ from embedding.model.utils.augmentation import TwoViews, contrastive_augment, ev
 class XRayDataset(Dataset):
     """Preprocessed IRMA x-rays listed in `<data_dir>/metadata.csv`, as written by `embedding.io.xray`.
 
-    Labels are never returned, so the same dataset serves unsupervised training and
-    encoding; use `.metadata` to look up an item's region / IRMA code afterwards.
-    Mammograms ("breast") are excluded by default since they are not skeletal x-rays.
+    Unlabelled: items are images only, so the same dataset serves unsupervised training and
+    encoding. `.metadata` maps each item back to its IRMA image id.
     """
 
     def __init__(
@@ -21,14 +20,11 @@ class XRayDataset(Dataset):
         data_dir: str | Path,
         transform: Callable | None = None,
         splits: list[str] | None = None,
-        exclude_regions: list[str] | None = ("breast",),
     ):
         self.data_dir = Path(data_dir)
         meta = pd.read_csv(self.data_dir / "metadata.csv", dtype=str)
         if splits:
             meta = meta[meta.split.isin(splits)]
-        if exclude_regions:
-            meta = meta[~meta.region.isin(exclude_regions)]
         self.metadata = meta.reset_index(drop=True)
         self.paths = [self.data_dir / p for p in self.metadata.path]
         self.transform = transform or eval_transform()
