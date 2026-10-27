@@ -39,8 +39,8 @@ class TrainConfig:
     projection_hidden_dim: int = 2048
     freeze_backbone: bool = False
 
-    # same folder given to `prepare_irma`; images are read from `<data_dir>/processed`.
-    # IRMA's "test" split is held out for evaluation
+    # same folder given to `prepare_nih`; images are read from `<data_dir>/processed`.
+    # NIH's official (patient-wise) "test" split is held out for evaluation
     data_dir: str = "data"
     splits: list[str] = field(default_factory=lambda: ["train"])
 
@@ -287,7 +287,7 @@ class Trainer:
 
 
 def train(config: TrainConfig | None = None, resume_from: str | Path | None = None) -> Trainer:
-    """Contrastive (SimCLR) training of the encoder on the preprocessed IRMA images."""
+    """Contrastive (SimCLR) training of the encoder on the preprocessed NIH chest x-rays."""
     config = config or TrainConfig()
     dataset = contrastive_dataset(processed_path(config.data_dir), config.img_size, config.splits)
     val_dataset = None
@@ -296,9 +296,9 @@ def train(config: TrainConfig | None = None, resume_from: str | Path | None = No
         dataset, val_dataset = random_split(
             dataset, [len(dataset) - n_val, n_val], generator=torch.Generator().manual_seed(config.seed)
         )
-        print(f"training on {len(dataset)} IRMA images from split(s) {config.splits}, {n_val} held out for early stopping")
+        print(f"training on {len(dataset)} NIH images from split(s) {config.splits}, {n_val} held out for early stopping")
     else:
-        print(f"training on {len(dataset)} IRMA images from split(s) {config.splits}")
+        print(f"training on {len(dataset)} NIH images from split(s) {config.splits}")
     trainer = Trainer(config)
     trainer.fit(dataset, val_dataset, resume_from=resume_from)
     return trainer

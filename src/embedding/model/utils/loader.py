@@ -9,10 +9,10 @@ from embedding.model.utils.augmentation import TwoViews, contrastive_augment, ev
 
 
 class XRayDataset(Dataset):
-    """Preprocessed IRMA x-rays listed in `<data_dir>/metadata.csv`, as written by `embedding.io.xray`.
+    """Preprocessed NIH chest x-rays listed in `<data_dir>/metadata.csv`, as written by `embedding.io.xray`.
 
     Unlabelled: items are images only, so the same dataset serves unsupervised training and
-    encoding. `.metadata` maps each item back to its IRMA image id.
+    encoding. `.metadata` maps each item back to its NIH image id.
     """
 
     def __init__(

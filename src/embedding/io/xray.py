@@ -1,13 +1,15 @@
 # preprocess dataset
-"""Convert the raw IRMA x-rays (ImageCLEFmed 2009) in `<data_dir>/raw/IRMA` into one format under
+"""Convert the raw NIH ChestX-ray14 images in `<data_dir>/raw/NIH` into one format under
 `<data_dir>/processed` (`data_dir` defaults to `data`, e.g. a mounted cloud disk instead):
 
 - 8-bit grayscale PNG
 - contrast stretched between the 1st and 99th intensity percentiles
 - resized with aspect ratio kept and padded with black to `size x size`
-- one `metadata.csv` listing every image's path, split, IRMA image id and source file (no labels)
+- one `metadata.csv` listing every image's path, split, image id and source file (no labels)
 
-Use from a notebook:  from embedding.io.xray import prepare_irma; prepare_irma("path/to/data")
+Splits follow the dataset's official patient-wise `train_val_list.txt` ("train") and `test_list.txt` ("test").
+
+Use from a notebook:  from embedding.io.xray import prepare_nih; prepare_nih("path/to/data")
 or a terminal:       python src/embedding/io/xray.py
 """
 import os
@@ -18,20 +20,21 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-KAGGLE_DATASET = "raddar/irma-xray-dataset"
-SPLITS = {"train": "ImageCLEFmed2009_train.02", "test": "ImageCLEFmed2009_test.03"}
+KAGGLE_DATASET = "nih-chest-xrays/data"
+SPLITS = {"train": "train_val_list.txt", "test": "test_list.txt"}
 
 
 def raw_path(data_dir: str | Path = "data") -> Path:
-    return Path(data_dir).expanduser() / "raw" / "IRMA"
+    return Path(data_dir).expanduser() / "raw" / "NIH"
 
 
 def processed_path(data_dir: str | Path = "data") -> Path:
     return Path(data_dir).expanduser() / "processed"
 
 
-def download_irma(raw_dir: str | Path = "data/raw/IRMA") -> Path:
-    """Download the IRMA mirror from Kaggle (~1.4 GB, no Kaggle account needed); skipped if already present."""
+def download_nih(raw_dir: str | Path = "data/raw/NIH") -> Path:
+    """Download NIH ChestX-ray14 from Kaggle (~45 GB); skipped if already present. If Kaggle refuses
+    the anonymous download, put your API token in `~/.kaggle/kaggle.json` (or set KAGGLE_USERNAME/KAGGLE_KEY)."""
     import kagglehub
 
     return Path(kagglehub.dataset_download(KAGGLE_DATASET, output_dir=str(raw_dir)))
@@ -61,17 +64,19 @@ def preprocess_image(a: np.ndarray, size: int = 256, percentiles=(1, 99)) -> Ima
     return canvas
 
 
-def collect_irma(raw_dir: str | Path) -> pd.DataFrame:
-    """One row per image: split, IRMA image id and source path. Only the PNGs are used; the
-    extra .tif files in the train folder are not part of the ImageCLEFmed 2009 release."""
+def collect_nih(raw_dir: str | Path) -> pd.DataFrame:
+    """One row per image: split, image id (file name without `.png`) and source path. The images are
+    spread over `images_001/images` ... `images_012/images`; the split lists name them by file name."""
     raw_dir = Path(raw_dir)
+    sources = {p.name: p for p in raw_dir.glob("images_*/**/*.png")}
+    if not sources:
+        raise FileNotFoundError(f"no NIH images under {raw_dir}; run prepare_nih to download them")
     rows = [
-        {"image_id": p.stem, "split": split, "source": str(p)}
-        for split, folder in SPLITS.items()
-        for p in sorted((raw_dir / folder).rglob("*.png"))
+        {"image_id": Path(name).stem, "split": split, "source": str(sources[name])}
+        for split, list_file in SPLITS.items()
+        for name in (raw_dir / list_file).read_text().split()
+        if name in sources
     ]
-    if not rows:
-        raise FileNotFoundError(f"no IRMA images under {raw_dir}; run with --download")
     return pd.DataFrame(rows)
 
 
@@ -81,13 +86,13 @@ def _process(job: tuple[str, str, int]) -> None:
 
 
 def preprocess_all(
-    raw_dir: str | Path = "data/raw/IRMA",
+    raw_dir: str | Path = "data/raw/NIH",
     out_dir: str | Path = "data/processed",
     size: int = 256,
     workers: int | None = None,
 ) -> pd.DataFrame:
     raw_dir, out_dir = Path(raw_dir), Path(out_dir)
-    meta = collect_irma(raw_dir)
+    meta = collect_nih(raw_dir)
     meta.insert(0, "path", [f"{split}/{image_id}.png" for split, image_id in zip(meta.split, meta.image_id)])
     for split in meta.split.unique():
         (out_dir / split).mkdir(parents=True, exist_ok=True)
@@ -102,20 +107,20 @@ def preprocess_all(
     return meta
 
 
-def prepare_irma(data_dir: str | Path = "data", size: int = 256, force: bool = False) -> pd.DataFrame:
-    """Get IRMA ready under `data_dir`: download into `raw/IRMA` unless the images are already
+def prepare_nih(data_dir: str | Path = "data", size: int = 256, force: bool = False) -> pd.DataFrame:
+    """Get NIH ChestX-ray14 ready under `data_dir`: download into `raw/NIH` unless the images are already
     there (e.g. copied in by hand), then preprocess into `processed/` unless already done or `force`."""
     raw, out = raw_path(data_dir), processed_path(data_dir)
     metadata = out / "metadata.csv"
     if metadata.exists() and not force:
         print(f"{out} already preprocessed, skipping (pass force=True to redo)")
         return pd.read_csv(metadata, dtype=str)
-    if next((raw / SPLITS["train"]).rglob("*.png"), None) is None:
-        download_irma(raw)
+    if next(raw.glob("images_*/**/*.png"), None) is None:
+        download_nih(raw)
     else:
-        print(f"using IRMA images already in {raw}")
+        print(f"using NIH images already in {raw}")
     return preprocess_all(raw, out, size)
 
 
 if __name__ == "__main__":
-    prepare_irma()
+    prepare_nih()

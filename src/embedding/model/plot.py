@@ -10,29 +10,24 @@ from sklearn.manifold import TSNE
 from embedding.io.xray import processed_path, raw_path
 from embedding.model.inference import encode_images, load_encoder
 
-# main body region = first digit of the anatomy axis in the IRMA code (TTTT-DDD-AAA-BBB)
-IRMA_REGIONS = {
-    "1": "whole body",
-    "2": "cranium",
-    "3": "spine",
-    "4": "upper extremity",
-    "5": "chest",
-    "6": "breast",
-    "7": "abdomen",
-    "8": "pelvis",
-    "9": "lower extremity",
-}
-LABEL_FILES = {"train": "ImageCLEFmed2009_train_codes.02.csv", "test": "ImageCLEFmed2009_test_codes.03.csv"}
+LABEL_FILE = "Data_Entry_2017.csv"
 
 
-def load_irma_labels(data_dir: str | Path = "data") -> pd.DataFrame:
-    """`image_id`, `split`, `irma_code` and body `region` for every image, from the raw IRMA code files."""
-    frames = []
-    for split, name in LABEL_FILES.items():
-        codes = pd.read_csv(raw_path(data_dir) / name, sep=";", dtype=str, usecols=["image_id", "irma_code"])
-        frames.append(codes.assign(split=split))
-    labels = pd.concat(frames, ignore_index=True)
-    labels["region"] = labels.irma_code.str.split("-").str[2].str[0].map(IRMA_REGIONS).fillna("unknown")
+def load_nih_labels(data_dir: str | Path = "data") -> pd.DataFrame:
+    """`image_id`, `patient_id`, `findings` (all labels, `|`-separated), `finding` (the single label, or
+    "multiple" if there are several), chest x-ray `view` (PA/AP), `sex` and `age` for every image,
+    from the raw NIH `Data_Entry_2017.csv`."""
+    columns = {
+        "Image Index": "image_id",
+        "Patient ID": "patient_id",
+        "Finding Labels": "findings",
+        "View Position": "view",
+        "Patient Gender": "sex",
+        "Patient Age": "age",
+    }
+    labels = pd.read_csv(raw_path(data_dir) / LABEL_FILE, dtype=str, usecols=list(columns)).rename(columns=columns)
+    labels["image_id"] = labels.image_id.str.removesuffix(".png")
+    labels["finding"] = labels.findings.where(~labels.findings.str.contains("|", regex=False), "multiple")
     return labels
 
 
@@ -51,10 +46,11 @@ def _scatter_2d(points: np.ndarray, labels: list[str] | np.ndarray | None, ax: p
         ax.scatter(points[:, 0], points[:, 1], s=4, alpha=0.6)
     else:
         labels = np.asarray(labels)
-        cmap = plt.get_cmap("tab10")
-        for i, name in enumerate(sorted(set(labels))):
+        names = sorted(set(labels))
+        cmap = plt.get_cmap("tab10" if len(names) <= 10 else "tab20")
+        for i, name in enumerate(names):
             mask = labels == name
-            ax.scatter(points[mask, 0], points[mask, 1], s=4, alpha=0.6, color=cmap(i % 10), label=f"{name} ({mask.sum()})")
+            ax.scatter(points[mask, 0], points[mask, 1], s=4, alpha=0.6, color=cmap(i % cmap.N), label=f"{name} ({mask.sum()})")
         ax.legend(markerscale=3, fontsize=8, loc="best")
     return ax
 
@@ -125,8 +121,8 @@ def embed_split(
     meta = meta[meta.split.isin(splits)]
     if max_images and len(meta) > max_images:
         meta = meta.sample(max_images, random_state=seed)
-    meta = meta.merge(load_irma_labels(data_dir), on=["image_id", "split"], how="left").reset_index(drop=True)
-    meta["region"] = meta.region.fillna("unknown")
+    meta = meta.merge(load_nih_labels(data_dir), on="image_id", how="left").reset_index(drop=True)
+    meta["finding"] = meta.finding.fillna("unknown")
 
     model = load_encoder(checkpoint)
     embeddings = encode_images(model, [processed_path(data_dir) / p for p in meta.path])
