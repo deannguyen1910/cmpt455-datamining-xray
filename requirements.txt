@@ -5,5 +5,7 @@ numpy
 pandas
 pillow
 matplotlib
+scikit-learn
 tqdm
 kagglehub
+scikit-learn
