@@ -1,3 +1,4 @@
+from collections.abc import Collection
 from pathlib import Path
 from typing import Callable
 
@@ -12,7 +13,8 @@ class XRayDataset(Dataset):
     """Preprocessed NIH chest x-rays listed in `<data_dir>/metadata.csv`, as written by `embedding.io.xray`.
 
     Unlabelled: items are images only, so the same dataset serves unsupervised training and
-    encoding. `.metadata` maps each item back to its NIH image id.
+    encoding. `.metadata` maps each item back to its NIH image id. `image_ids` keeps only those images
+    (e.g. a random subset of a split).
     """
 
     def __init__(
@@ -20,11 +22,14 @@ class XRayDataset(Dataset):
         data_dir: str | Path,
         transform: Callable | None = None,
         splits: list[str] | None = None,
+        image_ids: Collection[str] | None = None,
     ):
         self.data_dir = Path(data_dir)
         meta = pd.read_csv(self.data_dir / "metadata.csv", dtype=str)
         if splits:
             meta = meta[meta.split.isin(splits)]
+        if image_ids is not None:
+            meta = meta[meta.image_id.isin(image_ids)]
         self.metadata = meta.reset_index(drop=True)
         self.paths = [self.data_dir / p for p in self.metadata.path]
         self.transform = transform or eval_transform()

@@ -1,5 +1,6 @@
 import json
 import os
+from collections.abc import Collection
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -286,17 +287,28 @@ class Trainer:
         self.bad_epochs = state.get("bad_epochs", 0)
 
 
-def train(config: TrainConfig | None = None, resume_from: str | Path | None = None) -> Trainer:
-    """Contrastive (SimCLR) training of the encoder on the preprocessed NIH chest x-rays."""
+def train(
+    config: TrainConfig | None = None,
+    resume_from: str | Path | None = None,
+    train_ids: Collection[str] | None = None,
+    val_ids: Collection[str] | None = None,
+) -> Trainer:
+    """Contrastive (SimCLR) training of the encoder on the preprocessed NIH chest x-rays.
+    `train_ids` / `val_ids` (NIH image ids) restrict training / early stopping to those images of `config.splits`;
+    without `val_ids`, a random `val_fraction` of the training images is held out instead."""
     config = config or TrainConfig()
-    dataset = contrastive_dataset(processed_path(config.data_dir), config.img_size, config.splits)
+    data_dir = processed_path(config.data_dir)
+    dataset = contrastive_dataset(data_dir, config.img_size, config.splits, image_ids=train_ids)
     val_dataset = None
-    if config.val_fraction > 0:
+    if val_ids is not None:
+        val_dataset = contrastive_dataset(data_dir, config.img_size, config.splits, image_ids=val_ids)
+    elif config.val_fraction > 0:
         n_val = round(len(dataset) * config.val_fraction)
         dataset, val_dataset = random_split(
             dataset, [len(dataset) - n_val, n_val], generator=torch.Generator().manual_seed(config.seed)
         )
-        print(f"training on {len(dataset)} NIH images from split(s) {config.splits}, {n_val} held out for early stopping")
+    if val_dataset is not None:
+        print(f"training on {len(dataset)} NIH images from split(s) {config.splits}, {len(val_dataset)} held out for early stopping")
     else:
         print(f"training on {len(dataset)} NIH images from split(s) {config.splits}")
     trainer = Trainer(config)

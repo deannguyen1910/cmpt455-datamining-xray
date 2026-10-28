@@ -114,11 +114,14 @@ def embed_split(
     splits: list[str] = ("test",),
     max_images: int | None = None,
     seed: int = 0,
+    image_ids: list[str] | pd.Series | None = None,
 ) -> tuple[np.ndarray, pd.DataFrame]:
-    """Encode the preprocessed images of `splits` with the encoder in `checkpoint`
+    """Encode the preprocessed images of `splits` (only those in `image_ids`, if given) with the encoder in `checkpoint`
     (None = the pretrained backbone before any x-ray training). Returns `(embeddings, metadata with labels)`."""
     meta = pd.read_csv(processed_path(data_dir) / "metadata.csv", dtype=str)
     meta = meta[meta.split.isin(splits)]
+    if image_ids is not None:
+        meta = meta[meta.image_id.isin(image_ids)]
     if max_images and len(meta) > max_images:
         meta = meta.sample(max_images, random_state=seed)
     meta = meta.merge(load_nih_labels(data_dir), on="image_id", how="left").reset_index(drop=True)
