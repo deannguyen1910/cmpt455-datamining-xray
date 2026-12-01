@@ -1,5 +1,7 @@
+import csv
 import json
 import os
+import time
 from collections.abc import Collection
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -17,6 +19,8 @@ from embedding.model.loss import NTXentLoss
 from embedding.model.network import XRayViTEncoder
 from embedding.model.scheduler import warmup_cosine
 from embedding.model.utils.loader import contrastive_dataset
+
+LOG_FIELDS = ("epoch", "loss", "val_loss", "lr", "best", "seconds", "finished_at")
 
 MODEL_FIELDS = (
     "model_name",
@@ -138,6 +142,8 @@ class Trainer:
         self.epoch = 0
         self.history: list[float] = []
         self.val_history: list[float] = []
+        self.log: list[dict] = []  # one row per epoch, see `_write_log`
+        self.log_started = False
         self.best_loss = float("inf")
         self.bad_epochs = 0
 
@@ -175,7 +181,8 @@ class Trainer:
         self.model.eval()
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(self.config.seed)
-            loader = self._loader(dataset, shuffle=False, generator=torch.Generator().manual_seed(self.config.seed))
+            # shuffled (same order every call): the file order puts images of the same patient in the same batch
+            loader = self._loader(dataset, shuffle=True, generator=torch.Generator().manual_seed(self.config.seed))
             total, n = 0.0, 0
             for x1, x2 in loader:
                 with self._autocast():
@@ -197,7 +204,7 @@ class Trainer:
             drop_last=True,
             num_workers=cfg.num_workers,
             pin_memory=self.device.type == "cuda",
-            persistent_workers=shuffle and cfg.num_workers > 0,
+            persistent_workers=shuffle and generator is None and cfg.num_workers > 0,
             prefetch_factor=4 if cfg.num_workers > 0 else None,
             generator=generator,
         )
@@ -224,7 +231,9 @@ class Trainer:
         if val_dataset is not None and len(self._loader(val_dataset, shuffle=False)) == 0:
             raise ValueError(f"validation set has {len(val_dataset)} samples, fewer than batch_size={cfg.batch_size}")
 
+        print(f"loss of every epoch is logged to {self.checkpoint_dir / 'log.csv'}")
         while self.epoch < cfg.epochs:
+            start = time.time()
             loss = self.train_one_epoch(loader)
             self.epoch += 1
             self.history.append(loss)
@@ -241,6 +250,7 @@ class Trainer:
                 self.best_loss, self.bad_epochs = monitored, 0
             else:
                 self.bad_epochs += 1
+            self._write_log(loss, monitored if val_dataset is not None else None, lr, improved, time.time() - start)
             print(f"{msg}  lr {lr:.2e}" + ("  *best*" if improved else f"  (no improvement {self.bad_epochs}/{cfg.patience})"))
 
             self.save_checkpoint(self.checkpoint_dir / "last.pt")
@@ -252,6 +262,27 @@ class Trainer:
                 print(f"early stopping: no improvement for {cfg.patience} epochs, best loss {self.best_loss:.4f} in best.pt")
                 break
         return self.history
+
+    def _write_log(self, loss: float, val_loss: float | None, lr: float, best: bool, seconds: float) -> None:
+        """Add this epoch to `<checkpoint_dir>/log.csv`. The file is started over at the first epoch of a run (including the
+        earlier epochs of a resumed run), then appended to, so it can be followed with `tail -F`."""
+        row = {
+            "epoch": self.epoch,
+            "loss": round(loss, 5),
+            "val_loss": "" if val_loss is None else round(val_loss, 5),
+            "lr": f"{lr:.3e}",
+            "best": int(best),
+            "seconds": round(seconds),
+            "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        }
+        self.log.append(row)
+        rows = [row] if self.log_started else self.log
+        with open(self.checkpoint_dir / "log.csv", "a" if self.log_started else "w", newline="") as f:
+            writer = csv.DictWriter(f, LOG_FIELDS)
+            if not self.log_started:
+                writer.writeheader()
+            writer.writerows(rows)
+        self.log_started = True
 
     def save_checkpoint(self, path: str | Path) -> None:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -266,23 +297,43 @@ class Trainer:
                 "epoch": self.epoch,
                 "history": self.history,
                 "val_history": self.val_history,
+                "log": self.log,
                 "best_loss": self.best_loss,
                 "bad_epochs": self.bad_epochs,
             },
             path,
         )
 
+    def _set_base_lrs(self, base_lrs: list[float]) -> None:
+        """Switch to other base lrs (one per param group) at the scheduler's current position in the schedule."""
+        if base_lrs == self.scheduler.base_lrs:
+            return
+        print(f"lr changed from the checkpoint's {max(self.scheduler.base_lrs):.2e} to {max(base_lrs):.2e}")
+        self.scheduler.base_lrs = base_lrs
+        lrs = [lr * f(self.scheduler.last_epoch) for lr, f in zip(base_lrs, self.scheduler.lr_lambdas)]
+        for group, base_lr, lr in zip(self.optimizer.param_groups, base_lrs, lrs):
+            group["initial_lr"], group["lr"] = base_lr, lr
+        self.scheduler._last_lr = lrs
+
     def load_checkpoint(self, path: str | Path) -> None:
         state = torch.load(path, map_location=self.device)
         self.model.load_state_dict(state["model"])
+        # the optimizer and scheduler states below contain the checkpoint's lr; keep this config's
+        base_lrs = list(self.scheduler.base_lrs) if self.scheduler is not None else None
         self.optimizer.load_state_dict(state["optimizer"])
         if self.scheduler is not None and state["scheduler"] is not None:
             self.scheduler.load_state_dict(state["scheduler"])
+            self._set_base_lrs(base_lrs)
         if state.get("scaler"):
             self.scaler.load_state_dict(state["scaler"])
         self.epoch = state["epoch"]
         self.history = state["history"]
         self.val_history = state.get("val_history", [])
+        # checkpoints from before the log existed only have the losses
+        self.log = state.get("log") or [
+            {"epoch": i, "loss": round(loss, 5), "val_loss": round(self.val_history[i - 1], 5) if i <= len(self.val_history) else ""}
+            for i, loss in enumerate(self.history, 1)
+        ]
         self.best_loss = state.get("best_loss", float("inf"))
         self.bad_epochs = state.get("bad_epochs", 0)
 
