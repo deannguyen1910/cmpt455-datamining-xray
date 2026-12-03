@@ -1,5 +1,7 @@
 data/*
-pretrains/*
+checkpoints/**/*.pt
+checkpoints/**/*.json
+checkpoints/**/*.pkl
 __pycache__/*
 *.pyc
 *.pyo
@@ -15,4 +17,5 @@ __pycache__/*
 .env*
 idea.txt
 
+.tex
 src/xray_embedding.egg-info/*

@@ -10,7 +10,7 @@ from embedding.model.initializer import initialize
 class ProjectionHead(nn.Module):
     """MLP that maps encoder features into the space the self-supervised loss is computed in."""
 
-    def __init__(self, in_dim: int, hidden_dim: int = 2048, out_dim: int = 128):
+    def __init__(self, in_dim: int, hidden_dim: int = 2048, out_dim: int = 128, dropout: float = 0.0):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(in_dim, hidden_dim),
@@ -18,9 +18,11 @@ class ProjectionHead(nn.Module):
             nn.GELU(),
             nn.Linear(hidden_dim, out_dim),
         )
+        # not inside `net`: it would renumber the last Linear and checkpoints from before dropout wouldn't load
+        self.dropout = nn.Dropout(dropout)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.net(x)
+        return self.net[-1](self.dropout(self.net[:-1](x)))
 
 
 class XRayViTEncoder(nn.Module):
@@ -29,6 +31,10 @@ class XRayViTEncoder(nn.Module):
     Input: (B, 1, H, W) or (B, 3, H, W) float tensor with pixel values in [0, 1].
     `encode` returns the backbone embedding (use this for clustering / PCA),
     `forward` returns the projection-head output (use this for the training loss).
+
+    `dropout` is applied in the projection head and after the attention / MLP of every ViT block, `drop_path`
+    (stochastic depth) skips a block's attention or MLP branch for random images, with a probability rising linearly
+    from 0 in the first block to `drop_path` in the last. Both only act in train mode.
     """
 
     def __init__(
@@ -40,6 +46,8 @@ class XRayViTEncoder(nn.Module):
         projection_dim: int | None = 128,
         projection_hidden_dim: int = 2048,
         freeze_backbone: bool = False,
+        dropout: float = 0.0,
+        drop_path: float = 0.0,
     ):
         super().__init__()
         if pooling not in ("token", "avg"):
@@ -52,6 +60,8 @@ class XRayViTEncoder(nn.Module):
             img_size=img_size,
             num_classes=0,
             global_pool=pooling,
+            proj_drop_rate=dropout,
+            drop_path_rate=drop_path,
         )
         self.img_size = img_size
         self.embed_dim = self.backbone.num_features
@@ -63,7 +73,7 @@ class XRayViTEncoder(nn.Module):
         self.register_buffer("pixel_std", torch.tensor(std).view(1, 1, 1, 1), persistent=False)
 
         self.projection = (
-            ProjectionHead(self.embed_dim, projection_hidden_dim, projection_dim)
+            ProjectionHead(self.embed_dim, projection_hidden_dim, projection_dim, dropout)
             if projection_dim
             else nn.Identity()
         )

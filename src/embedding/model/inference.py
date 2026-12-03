@@ -44,5 +44,6 @@ def encode_images(
     out = []
     for i in range(0, len(paths), batch_size):
         batch = torch.stack([load_xray(p, model.img_size) for p in paths[i : i + batch_size]]).to(device)
+        # INFERENCE: images -> backbone output, 384 numbers each (the projection head is not used)
         out.append(model.encode(batch, normalize=normalize).cpu())
     return torch.cat(out).numpy() if out else np.empty((0, model.embed_dim), dtype=np.float32)

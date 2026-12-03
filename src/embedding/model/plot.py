@@ -127,6 +127,74 @@ def embed_split(
     meta = meta.merge(load_nih_labels(data_dir), on="image_id", how="left").reset_index(drop=True)
     meta["finding"] = meta.finding.fillna("unknown")
 
+    # INFERENCE: load the checkpoint (None = pretrained backbone), then turn every image into one embedding vector
     model = load_encoder(checkpoint)
     embeddings = encode_images(model, [processed_path(data_dir) / p for p in meta.path])
     return embeddings, meta
+
+
+def embed_cached(
+    cache_file: str | Path,
+    checkpoint: str | Path | None,
+    data_dir: str | Path = "data",
+    splits: list[str] = ("test",),
+    max_images: int | None = None,
+    image_ids: list[str] | pd.Series | None = None,
+) -> tuple[np.ndarray, pd.DataFrame]:
+    """`embed_split`, saved to `cache_file` (.pkl) the first time and read from it afterwards, as long as the same images
+    are asked for and the checkpoint file hasn't changed since (otherwise it encodes again and overwrites the file)."""
+    key = {
+        "checkpoint": None if checkpoint is None else str(Path(checkpoint).resolve()),
+        "modified": None if checkpoint is None else Path(checkpoint).stat().st_mtime,
+        "splits": sorted(splits),
+        "max_images": max_images,
+        "image_ids": None if image_ids is None else sorted(image_ids),
+    }
+    cache_file = Path(cache_file)
+    if cache_file.exists():
+        saved = pd.read_pickle(cache_file)
+        if saved["key"] == key:
+            return saved["embeddings"], saved["meta"]
+    embeddings, meta = embed_split(checkpoint, data_dir, list(splits), max_images, image_ids=image_ids)
+    cache_file.parent.mkdir(parents=True, exist_ok=True)
+    pd.to_pickle({"key": key, "embeddings": embeddings, "meta": meta}, cache_file)
+    return embeddings, meta
+
+
+# one-hue sequential ramp, light (near 0) -> dark
+_BLUES = ["#f7fbff", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+
+
+def plot_cluster_profiles(predicted: np.ndarray, true_share: np.ndarray, sizes: np.ndarray, columns: list[str],
+                          healthy: np.ndarray | None = None, title: str = "",
+                          predicted_name: str = "mean predicted probability") -> plt.Figure:
+    """What each cluster means: two heatmaps, one row per cluster (largest first), one column per finding.
+    Left: `predicted` (k, 14), e.g. the mean predicted probability of each finding over the cluster's training images;
+    right: `true_share` (k, 14), the share of them that really have it. `sizes` (k,): training images per cluster;
+    `healthy` (k,), optional: the share of them with "No Finding", shown in the row labels."""
+    from matplotlib.colors import LinearSegmentedColormap
+    from matplotlib.ticker import PercentFormatter
+
+    cmap = LinearSegmentedColormap.from_list("blues", _BLUES)
+    order = np.argsort(-sizes)
+    vmax = max(float(np.max(predicted)), float(np.max(true_share)), 1e-6)
+    fig, axes = plt.subplots(1, 2, figsize=(2 + 0.62 * 2 * len(columns), 1.5 + 0.36 * len(order)), layout="constrained",
+                             sharey=True)
+    for ax, values, name in zip(axes, (predicted, true_share), (predicted_name, "share that really have it")):
+        v = values[order]
+        im = ax.imshow(v, cmap=cmap, vmin=0, vmax=vmax, aspect="auto")
+        for (i, j), value in np.ndenumerate(v):
+            if value >= 0.005:
+                ax.text(j, i, f"{value:.0%}", ha="center", va="center", fontsize=7,
+                        color="white" if value > 0.55 * vmax else "#1f1f1f")
+        ax.set_xticks(range(len(columns)), columns, rotation=45, ha="right")
+        ax.set_title(name)
+        ax.tick_params(length=0)
+        for side in ax.spines.values():
+            side.set_visible(False)
+    labels = [f"cluster {c}: {sizes[c]:,} x-rays" + ("" if healthy is None else f", {healthy[c]:.0%} No Finding") for c in order]
+    axes[0].set_yticks(range(len(order)), labels)
+    fig.colorbar(im, ax=axes, shrink=0.6, format=PercentFormatter(1.0, decimals=0))
+    if title:
+        fig.suptitle(title)
+    return fig

@@ -1,0 +1,49 @@
+Sizes are per x-ray (the batch dimension is left out).
+ViT-S/16 = the ViT used now: 16 x 16 pixel patches, 384 numbers wide, 12 layers, 6 attention heads, 21.5M parameters.
+
+
+1) proposed:  X-ray ──▶ ViT ──▶ 384 numbers ──▶ 14 classifiers ──▶ 14 scores ──▶ k-means
+
+   X-ray            1 x 224 x 224             grayscale image
+   ViT-S/16         196 patches + 1 CLS token, 384 numbers each
+                    (224 / 16 = 14, 14 x 14 = 196 patches); the self-supervised checkpoints/best.pt
+   embedding        384                       the CLS token
+   14 classifiers   384 ──▶ 1, one per disease (logistic regression: 384 weights + 1 bias each, 5.4k in total)
+   14 scores        14                        probability of each disease, 0 to 1
+   k-means          on 14 numbers
+   parameters       21.5M (ViT) + 5.4k (classifiers)
+
+
+2) same shape:   X-ray ──▶ 1 ViT ──▶ 14 small heads (one per disease, e.g. 8 numbers each) ──▶ concat (112) ──▶ k-means
+
+   X-ray            1 x 224 x 224
+   ViT-S/16         same as 1): 196 patches + CLS, 384 numbers each
+   embedding        384
+   14 small heads   384 ──▶ 8, one per disease (LayerNorm + Linear: 3.9k parameters each, 54k in total)
+                    training only: 8 ──▶ 1 score (has the disease or not), so each 8 numbers are about its disease
+   concat           14 x 8 = 112
+   k-means          on 112 numbers
+   parameters       21.5M (ViT) + 54k (heads) = 21.5M
+
+
+3) X-ray ──▶ 14 ViTs (one per disease) ──▶ 14 small embeddings ──▶ concat ──▶ k-means
+   for this one, make sure the 14 ViT should be smaller so that they will have compaabel model size
+
+   X-ray            1 x 224 x 224             the same image goes into all 14 ViTs
+   14 small ViTs    one per disease, each:    196 patches + CLS, 144 numbers each (ViT-S: 384)
+                                              6 layers (ViT-S: 12), 4 attention heads (ViT-S: 6)
+                                              1.57M parameters, trained from scratch (no pretrained ViT this small)
+   embedding        144 per ViT
+   14 small heads   144 ──▶ 8, one per ViT (1.5k parameters each)
+                    training only: 8 ──▶ 1 score, as in 2)
+   concat           14 x 8 = 112
+   k-means          on 112 numbers
+   parameters       14 x 1.57M = 22.0M, about the 21.5M of 1) and 2)
+   computation      about 1.1x one ViT-S per x-ray; about 2.6x its activation memory in training (smaller batches)
+
+
+Summary
+                    ViT(s)                              features per x-ray   into k-means   parameters
+   1) 14 scores     1 ViT-S  (384 wide, 12 layers)      384  ──▶ 14          14             21.5M
+   2) 14 heads      1 ViT-S  (384 wide, 12 layers)      384  ──▶ 14 x 8      112            21.5M
+   3) 14 ViTs       14 small (144 wide,  6 layers)      14 x 144 ──▶ 14 x 8  112            22.0M
