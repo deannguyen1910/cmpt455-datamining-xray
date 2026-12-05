@@ -5,6 +5,7 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from embedding.model.cluster import KMeansClassifier
+from embedding.model.probe import FINDINGS
 
 
 def has_finding(findings: pd.Series | np.ndarray, disease: str) -> np.ndarray:
@@ -20,6 +21,7 @@ def disease_or_healthy(findings: pd.Series | np.ndarray, disease: str) -> np.nda
 
 def yes_no_scores(y: np.ndarray, pred: np.ndarray) -> dict[str, float]:
     """Scores of yes/no predictions `pred` against the truth `y` (both (N,) bool):
+    - accuracy: share of all x-rays answered right (compare with always answering no: the share without the disease)
     - sensitivity (recall): share of the x-rays with the disease that are predicted yes
     - specificity: share of those without it that are predicted no
     - balanced accuracy: (sensitivity + specificity) / 2; 50% = chance, however rare the disease
@@ -31,6 +33,7 @@ def yes_no_scores(y: np.ndarray, pred: np.ndarray) -> dict[str, float]:
     sensitivity = tp / max(y.sum(), 1)
     specificity = (~y & ~pred).sum() / max((~y).sum(), 1)
     return {
+        "accuracy": float((y == pred).mean()),
         "sensitivity": float(sensitivity),
         "specificity": float(specificity),
         "balanced accuracy": float((sensitivity + specificity) / 2),
@@ -93,3 +96,46 @@ def cluster_profile(km: KMeansClassifier, meta_train: pd.DataFrame, disease: str
     table.loc["all training x-rays"] = describe(m)
     table.insert(3, "x overall", table[f"with {disease}"] / m.disease.mean())
     return table
+
+
+def per_disease_table(km: KMeansClassifier, y_train: np.ndarray, x_test: np.ndarray, y_test: np.ndarray,
+                      findings=FINDINGS) -> pd.DataFrame:
+    """Each disease as its own yes/no question, answered by the clusters of `km` (k-means fitted on the training x-rays,
+    whose labels are `y_train`, (N, n) 0/1 with one column per disease of `findings`): a test x-ray (`x_test`, labels
+    `y_test`) is a yes when the disease is more common among its cluster's training x-rays than among all training
+    x-rays (the rule of "balanced accuracy per disease" of `cluster.kmeans_report`).
+
+    One row per disease and a last row with the mean: test x-rays with it, AUC of the cluster's share, accuracy, accuracy
+    of always answering no, balanced accuracy (50% = chance), sensitivity and specificity."""
+    y_train, y_test = np.asarray(y_train, bool), np.asarray(y_test, bool)
+    share = km.cluster_means(y_train.astype(np.float64))[km.kmeans.predict(x_test)]  # (N_test, n)
+    yes = share > y_train.mean(axis=0)
+    rows = {}
+    for j, disease in enumerate(findings):
+        y, scores = y_test[:, j], yes_no_scores(y_test[:, j], yes[:, j])
+        rows[disease] = {
+            "test x-rays with it": int(y.sum()),
+            "AUC": float(roc_auc_score(y, share[:, j])) if 0 < y.sum() < len(y) else np.nan,
+            "accuracy": scores["accuracy"],
+            "always no": float(1 - y.mean()),
+            "balanced accuracy": scores["balanced accuracy"],
+            "sensitivity": scores["sensitivity"],
+            "specificity": scores["specificity"],
+        }
+    table = pd.DataFrame(rows).T
+    table.loc[f"mean of the {len(findings)}"] = table.mean()
+    table.loc[f"mean of the {len(findings)}", "test x-rays with it"] = np.nan
+    return table
+
+
+def confusion_counts(km: KMeansClassifier, y_train: np.ndarray, x_test: np.ndarray, y_test: np.ndarray,
+                     findings=FINDINGS) -> pd.DataFrame:
+    """The confusion matrix of each disease as counts, with the yes/no rule of `per_disease_table` (same arguments): one
+    row per disease, with "found" (has it, yes), "missed" (has it, no), "false alarm" (doesn't, yes) and "cleared"
+    (doesn't, no)."""
+    y_train, y_test = np.asarray(y_train, bool), np.asarray(y_test, bool)
+    yes = km.cluster_means(y_train.astype(np.float64))[km.kmeans.predict(x_test)] > y_train.mean(axis=0)
+    return pd.DataFrame({
+        "found": (y_test & yes).sum(axis=0), "missed": (y_test & ~yes).sum(axis=0),
+        "false alarm": (~y_test & yes).sum(axis=0), "cleared": (~y_test & ~yes).sum(axis=0),
+    }, index=list(findings))

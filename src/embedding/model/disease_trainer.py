@@ -26,6 +26,7 @@ from embedding.model.utils.augmentation import contrastive_augment, eval_transfo
 from embedding.model.utils.loader import XRayDataset
 
 DESIGNS = ("shared", "separate")
+DEFAULT_MODEL = "vit_small_patch16_224.dino"  # the ViT of checkpoints/best.pt
 LOG_FIELDS = ("epoch", "loss", "val_auc", "lr", "best", "seconds", "finished_at")
 # settings that can change between an interrupted run and its continuation (they don't change what is learned)
 _FREE_SETTINGS = ("patience", "min_delta", "num_workers")
@@ -38,6 +39,9 @@ class DiseaseTrainConfig:
     # the findings to learn, by name from `FINDINGS`, e.g. ("Infiltration",) for one head on one disease; None = all 14
     findings: tuple[str, ...] | None = None
     init_from: str | None = "checkpoints/best.pt"  # shared only: the self-supervised ViT to start from (None = DINO)
+    # shared, with init_from None only: the pretrained DINO ViT to start from (timm name). The default cuts a 224 x 224
+    # x-ray into a 14 x 14 grid of 16-pixel patches; "vit_small_patch8_224.dino" into a 28 x 28 grid of 8-pixel patches
+    model_name: str = DEFAULT_MODEL
     head_dim: int = 8  # numbers per finding in the embedding; the 14 * head_dim together go to k-means
     # separate only: size of each small ViT. The defaults give 1.57M parameters each, 22.0M for the 14 together,
     # about the 21.5M of the one ViT-S of "shared"
@@ -72,6 +76,8 @@ class DiseaseTrainConfig:
     name: str = ""
 
     def __post_init__(self):
+        if self.init_from is not None and self.model_name != DEFAULT_MODEL:
+            raise ValueError(f"model_name={self.model_name!r} needs init_from=None: {self.init_from} already sets the ViT")
         if self.findings is not None:
             self.findings = tuple(self.findings)  # a list (e.g. from config.json) means the same run
             unknown = [f for f in self.findings if f not in FINDINGS]
@@ -102,6 +108,8 @@ def build_model(cfg: DiseaseTrainConfig, pretrained: bool = True, encoder_kwargs
     findings = learned_findings(cfg)
     if cfg.design == "shared":
         init_from = cfg.init_from if pretrained else None
+        if encoder_kwargs is None and cfg.init_from is None:
+            encoder_kwargs = {"model_name": cfg.model_name}  # saved with the model, so it is rebuilt with the same ViT
         model = SharedViTHeads(init_from, cfg.head_dim, cfg.drop_path, pretrained=pretrained, encoder_kwargs=encoder_kwargs,
                                n_findings=len(findings))
     elif cfg.design == "separate":

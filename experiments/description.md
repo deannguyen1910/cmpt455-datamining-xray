@@ -79,13 +79,36 @@ Data: 40,000 training x-rays, with labels (the ViT and the heads learn together)
 | fine-tuned, 14 scores | 0.745 | 46.5% | 9.1% | 68.4% |
 | self-supervised 384 numbers, same 40,000 x-rays | 0.613 | 41.1% | 7.0% | 58.8% |
 
-## `cluster5_supervised_all.ipynb` (not run yet)
+## `cluster5_supervised_all.ipynb`
 ```
 X-ray ──▶ ViT (from best.pt, fine-tuned) ──▶ 384 numbers ──▶ 14 heads ──▶ 14 scores ──▶ k-means
 ```
 Data: all 73,549 training x-rays, with labels
 
-No results yet.
+| k-means on | mean AUC | accuracy | balanced accuracy | balanced accuracy per disease |
+|---|---|---|---|---|
+| fine-tuned, 14 scores | 0.745 | 46.7% | 8.4% | 67.6% |
+| fine-tuned, 384 numbers | 0.741 | 46.3% | 8.4% | 67.6% |
+| fine-tuned, 14 x 8 = 112 numbers from the heads | 0.745 | 46.9% | 9.4% | 68.0% |
+| design 1 (frozen best.pt + 14 classifiers), all labels | 0.720 | 45.3% | 8.0% | 65.5% |
+| self-supervised 384 numbers | 0.616 | 41.7% | 7.1% | 58.3% |
+
+Training was stopped during epoch 5; the best epoch was 3 (validation AUC 0.795). With all the labels instead of 20,000, the fine-tuned 14 scores go from 0.739 to 0.745 mean AUC, and design 1 from 0.709 to 0.720.
+
+## `cluster5_supervised_all_grid28.ipynb`
+```
+X-ray ──▶ ViT-S/8 (from DINO, fine-tuned; 28 x 28 grid of 8-pixel patches) ──▶ 384 numbers ──▶ 14 heads ──▶ 14 scores ──▶ k-means
+```
+Data: all 73,549 training x-rays, with labels
+
+| k-means on | mean AUC | accuracy | balanced accuracy | balanced accuracy per disease |
+|---|---|---|---|---|
+| 28 x 28 grid, 14 scores | 0.752 | 47.1% | 8.6% | 68.3% |
+| 28 x 28 grid, 384 numbers | 0.753 | 47.3% | 8.6% | 67.9% |
+| 28 x 28 grid, 112 numbers from the heads | 0.754 | 47.0% | 8.6% | 68.4% |
+| 14 x 14 grid (`cluster5_supervised_all`), 14 scores | 0.746 | 46.4% | 8.3% | 68.0% |
+
+Training was stopped during epoch 3; the best epoch was 2 (validation AUC 0.802, against 0.795 for the 14 x 14 grid). Each epoch takes about 4 times as long (~690 s against ~170 s).
 
 ## `cluster_infiltration_unsupervised.ipynb` (Infiltration only)
 ```

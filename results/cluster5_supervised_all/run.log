@@ -1,0 +1,249 @@
+2026-12-05 16:02:22  train 73,545 of 73,549 reserved, validation 8,652 images
+2026-12-05 16:02:33  fine-tuning on 73,549 x-rays; every epoch is logged to checkpoints/supervised_all
+2026-12-05 16:02:33  ERROR
+2026-12-05 16:02:33  Traceback (most recent call last):
+2026-12-05 16:02:33    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:02:33      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:02:33      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:02:33    File "/tmp/ipykernel_352966/2468505823.py", line 19, in <module>
+2026-12-05 16:02:33      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 16:02:33    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 221, in train_disease_model
+2026-12-05 16:02:33      model = build_model(cfg).to(device)
+2026-12-05 16:02:33              ~~~~~~~~~~~^^^^^
+2026-12-05 16:02:33    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 113, in build_model
+2026-12-05 16:02:33      model = SharedViTHeads(init_from, cfg.head_dim, cfg.drop_path, pretrained=pretrained, encoder_kwargs=encoder_kwargs,
+2026-12-05 16:02:33                             n_findings=len(findings))
+2026-12-05 16:02:33    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease.py", line 57, in __init__
+2026-12-05 16:02:33      raise FileNotFoundError(f"init_from={str(init_from)!r} doesn't exist (None = start from DINO)")
+2026-12-05 16:02:33  FileNotFoundError: init_from='checkpoints/best.pt' doesn't exist (None = start from DINO)
+2026-12-05 16:04:46  train 73,545 of 73,549 reserved, validation 8,652 images
+2026-12-05 16:04:58  fine-tuning on 73,549 x-rays; every epoch is logged to checkpoints/supervised_all
+2026-12-05 16:16:55  ERROR
+2026-12-05 16:16:55  Traceback (most recent call last):
+2026-12-05 16:16:55    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:16:55      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:16:55      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:16:55    File "/tmp/ipykernel_353763/2468505823.py", line 19, in <module>
+2026-12-05 16:16:55      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 16:16:55    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 257, in train_disease_model
+2026-12-05 16:16:55      loss = loss_fn(logits.float(), y.to(device))
+2026-12-05 16:16:55                                     ~~~~^^^^^^^^
+2026-12-05 16:16:55  KeyboardInterrupt
+2026-12-05 16:17:00  ERROR
+2026-12-05 16:17:00  Traceback (most recent call last):
+2026-12-05 16:17:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:17:00      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:17:00      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:17:00    File "/tmp/ipykernel_353763/3534066109.py", line 15, in <module>
+2026-12-05 16:17:00      f_train, z_train, p_train, m_train = encode_disease(model, DATA_DIR, train_ids, features=True)
+2026-12-05 16:17:00                                                          ^^^^^
+2026-12-05 16:17:00  NameError: name 'model' is not defined
+2026-12-05 16:17:14  ERROR
+2026-12-05 16:17:14  Traceback (most recent call last):
+2026-12-05 16:17:14    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:17:14      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:17:14      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:17:14    File "/tmp/ipykernel_353763/3534066109.py", line 15, in <module>
+2026-12-05 16:17:14      f_train, z_train, p_train, m_train = encode_disease(model, DATA_DIR, train_ids, features=True)
+2026-12-05 16:17:14                                                          ^^^^^
+2026-12-05 16:17:14  NameError: name 'model' is not defined
+2026-12-05 16:17:34  train 73,545 of 73,549 reserved, validation 8,652 images
+2026-12-05 16:17:49  ERROR
+2026-12-05 16:17:49  Traceback (most recent call last):
+2026-12-05 16:17:49    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:17:49      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:17:49      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:17:49    File "/tmp/ipykernel_356864/2758212435.py", line 8, in <module>
+2026-12-05 16:17:49      train_log = pd.read_csv(checkpoint_file(TRAIN_CONFIG, "log.csv"))
+2026-12-05 16:17:49                                              ^^^^^^^^^^^^
+2026-12-05 16:17:49  NameError: name 'TRAIN_CONFIG' is not defined
+2026-12-05 16:17:55  fine-tuning on 73,549 x-rays; every epoch is logged to checkpoints/supervised_all
+2026-12-05 16:18:00  ERROR
+2026-12-05 16:18:00  Traceback (most recent call last):
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:18:00      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:18:00      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:18:00    File "/tmp/ipykernel_356864/2468505823.py", line 19, in <module>
+2026-12-05 16:18:00      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 16:18:00    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 256, in train_disease_model
+2026-12-05 16:18:00      _, logits = model(x.to(device, non_blocking=True))
+2026-12-05 16:18:00                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+2026-12-05 16:18:00      return self._call_impl(*args, **kwargs)
+2026-12-05 16:18:00             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+2026-12-05 16:18:00      return forward_call(*args, **kwargs)
+2026-12-05 16:18:00    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease.py", line 76, in forward
+2026-12-05 16:18:00      return self.heads(self.encoder.encode(x))
+2026-12-05 16:18:00                        ~~~~~~~~~~~~~~~~~~~^^^
+2026-12-05 16:18:00    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/network.py", line 96, in encode
+2026-12-05 16:18:00      z = self.backbone(self._prepare(x))
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+2026-12-05 16:18:00      return self._call_impl(*args, **kwargs)
+2026-12-05 16:18:00             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+2026-12-05 16:18:00      return forward_call(*args, **kwargs)
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/timm/models/vision_transformer.py", line 1308, in forward
+2026-12-05 16:18:00      x = self.forward_features(x, attn_mask=attn_mask, is_causal=is_causal)
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/timm/models/vision_transformer.py", line 1258, in forward_features
+2026-12-05 16:18:00      x = self.blocks(x)
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+2026-12-05 16:18:00      return self._call_impl(*args, **kwargs)
+2026-12-05 16:18:00             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+2026-12-05 16:18:00      return forward_call(*args, **kwargs)
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/container.py", line 253, in forward
+2026-12-05 16:18:00      input = module(input)
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+2026-12-05 16:18:00      return self._call_impl(*args, **kwargs)
+2026-12-05 16:18:00             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+2026-12-05 16:18:00      return forward_call(*args, **kwargs)
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/timm/models/vision_transformer.py", line 215, in forward
+2026-12-05 16:18:00      x = x + self.drop_path1(self.ls1(self.attn(self.norm1(x), attn_mask=attn_mask, is_causal=is_causal)))
+2026-12-05 16:18:00                                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+2026-12-05 16:18:00      return self._call_impl(*args, **kwargs)
+2026-12-05 16:18:00             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+2026-12-05 16:18:00      return forward_call(*args, **kwargs)
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/timm/layers/attention.py", line 119, in forward
+2026-12-05 16:18:00      qkv = self.qkv(x).reshape(B, N, 3, self.num_heads, self.head_dim).permute(2, 0, 3, 1, 4)
+2026-12-05 16:18:00            ~~~~~~~~^^^
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+2026-12-05 16:18:00      return self._call_impl(*args, **kwargs)
+2026-12-05 16:18:00             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+2026-12-05 16:18:00      return forward_call(*args, **kwargs)
+2026-12-05 16:18:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/linear.py", line 134, in forward
+2026-12-05 16:18:00      return F.linear(input, self.weight, self.bias)
+2026-12-05 16:18:00             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:18:00  KeyboardInterrupt
+2026-12-05 16:18:08  ERROR
+2026-12-05 16:18:08  Traceback (most recent call last):
+2026-12-05 16:18:08    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:18:08      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:18:08      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:18:08    File "/tmp/ipykernel_356864/3534066109.py", line 15, in <module>
+2026-12-05 16:18:08      f_train, z_train, p_train, m_train = encode_disease(model, DATA_DIR, train_ids, features=True)
+2026-12-05 16:18:08                                                          ^^^^^
+2026-12-05 16:18:08  NameError: name 'model' is not defined
+2026-12-05 16:19:39  fine-tuning on 73,549 x-rays; every epoch is logged to checkpoints/supervised_all
+2026-12-05 16:19:43  ERROR
+2026-12-05 16:19:43  Traceback (most recent call last):
+2026-12-05 16:19:43    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:19:43      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:19:43      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:19:43    File "/tmp/ipykernel_356864/4001776593.py", line 3, in <module>
+2026-12-05 16:19:43      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 16:19:43    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 257, in train_disease_model
+2026-12-05 16:19:43      loss = loss_fn(logits.float(), y.to(device))
+2026-12-05 16:19:43                                     ~~~~^^^^^^^^
+2026-12-05 16:19:43  KeyboardInterrupt
+2026-12-05 16:21:25  ERROR
+2026-12-05 16:21:25  Traceback (most recent call last):
+2026-12-05 16:21:25    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:21:25      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:21:25      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:21:25    File "/tmp/ipykernel_356864/3534066109.py", line 15, in <module>
+2026-12-05 16:21:25      f_train, z_train, p_train, m_train = encode_disease(model, DATA_DIR, train_ids, features=True)
+2026-12-05 16:21:25                                                          ^^^^^
+2026-12-05 16:21:25  NameError: name 'model' is not defined
+2026-12-05 16:21:51  train 73,545 of 73,549 reserved, validation 8,652 images
+2026-12-05 16:22:08  ERROR
+2026-12-05 16:22:08  Traceback (most recent call last):
+2026-12-05 16:22:08    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:22:08      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:22:08      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:22:08    File "/tmp/ipykernel_358559/3534066109.py", line 15, in <module>
+2026-12-05 16:22:08      f_train, z_train, p_train, m_train = encode_disease(model, DATA_DIR, train_ids, features=True)
+2026-12-05 16:22:08                                                          ^^^^^
+2026-12-05 16:22:08  NameError: name 'model' is not defined
+2026-12-05 16:22:47  train 73,545 of 73,549 reserved, validation 8,652 images
+2026-12-05 16:22:58  fine-tuning on 73,549 x-rays; every epoch is logged to checkpoints/supervised_all
+2026-12-05 16:23:02  ERROR
+2026-12-05 16:23:02  Traceback (most recent call last):
+2026-12-05 16:23:02    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:23:02      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:23:02      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:23:02    File "/tmp/ipykernel_359659/4185331826.py", line 4, in <module>
+2026-12-05 16:23:02      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 16:23:02    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 263, in train_disease_model
+2026-12-05 16:23:02      scaler.step(optimizer)
+2026-12-05 16:23:02      ~~~~~~~~~~~^^^^^^^^^^^
+2026-12-05 16:23:02    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/amp/grad_scaler.py", line 400, in step
+2026-12-05 16:23:02      return optimizer.step(*args, **kwargs)
+2026-12-05 16:23:02             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-05 16:23:02    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/optim/lr_scheduler.py", line 166, in wrapper
+2026-12-05 16:23:02      return func.__get__(opt, opt.__class__)(*args, **kwargs)
+2026-12-05 16:23:02             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-05 16:23:02    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/optim/optimizer.py", line 533, in wrapper
+2026-12-05 16:23:02      out = func(*args, **kwargs)
+2026-12-05 16:23:02    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/optim/optimizer.py", line 81, in _use_grad
+2026-12-05 16:23:02      ret = func(*args, **kwargs)
+2026-12-05 16:23:02    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/optim/adam.py", line 248, in step
+2026-12-05 16:23:02      adam(
+2026-12-05 16:23:02      ~~~~^
+2026-12-05 16:23:02          params_with_grad,
+2026-12-05 16:23:02          ^^^^^^^^^^^^^^^^^
+2026-12-05 16:23:02      ...<19 lines>...
+2026-12-05 16:23:02          decoupled_weight_decay=group["decoupled_weight_decay"],
+2026-12-05 16:23:02          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:23:02      )
+2026-12-05 16:23:02      ^
+2026-12-05 16:23:02    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/optim/optimizer.py", line 151, in maybe_fallback
+2026-12-05 16:23:02      return func(*args, **kwargs)
+2026-12-05 16:23:02    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/optim/adam.py", line 971, in adam
+2026-12-05 16:23:02      func(
+2026-12-05 16:23:02      ~~~~^
+2026-12-05 16:23:02          params,
+2026-12-05 16:23:02          ^^^^^^^
+2026-12-05 16:23:02      ...<17 lines>...
+2026-12-05 16:23:02          decoupled_weight_decay=decoupled_weight_decay,
+2026-12-05 16:23:02          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:23:02      )
+2026-12-05 16:23:02      ^
+2026-12-05 16:23:02    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/optim/adam.py", line 791, in _multi_tensor_adam
+2026-12-05 16:23:02      exp_avg_sq_sqrt = torch._foreach_sqrt(device_exp_avg_sqs)
+2026-12-05 16:23:02  KeyboardInterrupt
+2026-12-05 16:23:07  using checkpoints/supervised_all/supervised_all_best.pt: epoch 3 of the run, val AUC 0.7948
+2026-12-05 16:23:35  ERROR
+2026-12-05 16:23:35  Traceback (most recent call last):
+2026-12-05 16:23:35    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:23:35      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:23:35      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:23:35    File "/tmp/ipykernel_359659/556766446.py", line 24, in <module>
+2026-12-05 16:23:35      f_train, z_train, p_train, m_train = encode_disease(model, DATA_DIR, train_ids, features=True)
+2026-12-05 16:23:35                                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:23:35    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 315, in encode_disease
+2026-12-05 16:23:35      out = predict(model, ds, batch_size, num_workers, features=features)
+2026-12-05 16:23:35    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+2026-12-05 16:23:35      return func(*args, **kwargs)
+2026-12-05 16:23:35    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 155, in predict
+2026-12-05 16:23:35      feats.append(F.normalize(h.float(), dim=-1).cpu())
+2026-12-05 16:23:35                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+2026-12-05 16:23:35  KeyboardInterrupt
+2026-12-05 16:24:00  train 73,545 of 73,549 reserved, validation 8,652 images
+2026-12-05 16:24:11  using checkpoints/supervised_all/supervised_all_best.pt: epoch 3 of the run, val AUC 0.7948
+2026-12-05 16:28:03  saved results/cluster5_supervised_all/kmeans.csv
+2026-12-05 16:28:06  saved results/cluster5_supervised_all/auc_per_disease_k50.csv
+2026-12-05 16:28:06  saved results/cluster5_supervised_all/accuracy_per_disease_k50_384_numbers_self_supervised.csv
+2026-12-05 16:28:06  k=50, k-means on 384 numbers (self-supervised): mean accuracy 50.1%, mean balanced accuracy 58.1%
+2026-12-05 16:28:06  saved results/cluster5_supervised_all/accuracy_per_disease_k50_384_numbers_fine_tuned.csv
+2026-12-05 16:28:06  k=50, k-means on 384 numbers (fine-tuned): mean accuracy 59.4%, mean balanced accuracy 67.6%
+2026-12-05 16:28:06  saved results/cluster5_supervised_all/accuracy_per_disease_k50_14_scores_fine_tuned.csv
+2026-12-05 16:28:06  k=50, k-means on 14 scores (fine-tuned): mean accuracy 60.8%, mean balanced accuracy 68.0%
+2026-12-05 16:28:06  saved results/cluster5_supervised_all/accuracy_per_disease_k50_112_numbers_fine_tuned_heads.csv
+2026-12-05 16:28:06  k=50, k-means on 112 numbers (fine-tuned heads): mean accuracy 59.8%, mean balanced accuracy 67.9%
+2026-12-05 16:28:06  saved results/cluster5_supervised_all/accuracy_per_disease_k50_all_inputs.csv
+2026-12-05 16:30:32  saved results/cluster5_supervised_all/comparison.csv
+2026-12-05 16:30:32  k=50, test split:
+2026-12-05 16:30:32                                        mean AUC, k-means  balanced accuracy per disease  accuracy (16 classes)  balanced accuracy (16 classes)
+2026-12-05 16:30:32                                                                                                                                               
+2026-12-05 16:30:32  self-supervised, 384 numbers                      0.616                          0.583                  0.417                           0.071
+2026-12-05 16:30:32  design 1, 20,000 labels                           0.709                          0.649                  0.455                           0.081
+2026-12-05 16:30:32  design 1, all labels                              0.720                          0.655                  0.453                           0.080
+2026-12-05 16:30:32  fine-tuned, 20,000 labels, 14 scores              0.739                          0.675                  0.463                           0.083
+2026-12-05 16:30:32  fine-tuned, all labels, 384 numbers               0.741                          0.676                  0.463                           0.084
+2026-12-05 16:30:32  fine-tuned, all labels, 14 scores                 0.745                          0.676                  0.467                           0.084
+2026-12-05 16:30:32  fine-tuned, all labels, 112 numbers               0.745                          0.680                  0.469                           0.094

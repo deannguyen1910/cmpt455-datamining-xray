@@ -1,0 +1,38 @@
+2026-12-05 16:02:11  train 73,545 of 73,549 reserved, validation 8,652 images
+2026-12-05 16:02:25  fine-tuning on 73,549 x-rays; every epoch is logged to checkpoints/supervised_all_grid28
+2026-12-05 16:25:37  ERROR
+2026-12-05 16:25:37  Traceback (most recent call last):
+2026-12-05 16:25:37    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:25:37      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:25:37      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:25:37    File "/tmp/ipykernel_36415/2721120123.py", line 20, in <module>
+2026-12-05 16:25:37      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 16:25:37    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 257, in train_disease_model
+2026-12-05 16:25:37      loss = loss_fn(logits.float(), y.to(device))
+2026-12-05 16:25:37                                     ~~~~^^^^^^^^
+2026-12-05 16:25:37  KeyboardInterrupt
+2026-12-05 16:26:36  train 73,545 of 73,549 reserved, validation 8,652 images
+2026-12-05 16:26:52  using checkpoints/supervised_all_grid28/supervised_all_grid28_best.pt: epoch 2 of the run, val AUC 0.8017
+2026-12-05 16:34:22  saved results/cluster5_supervised_all_grid28/kmeans.csv
+2026-12-05 16:34:25  saved results/cluster5_supervised_all_grid28/auc_per_disease_k50.csv
+2026-12-05 16:34:26  saved results/cluster5_supervised_all_grid28/accuracy_per_disease_k50_384_numbers_self_supervised.csv
+2026-12-05 16:34:26  k=50, k-means on 384 numbers (self-supervised): mean accuracy 50.1%, mean balanced accuracy 58.1%
+2026-12-05 16:34:26  saved results/cluster5_supervised_all_grid28/accuracy_per_disease_k50_384_numbers_fine_tuned.csv
+2026-12-05 16:34:26  k=50, k-means on 384 numbers (fine-tuned): mean accuracy 59.0%, mean balanced accuracy 67.9%
+2026-12-05 16:34:26  saved results/cluster5_supervised_all_grid28/accuracy_per_disease_k50_14_scores_fine_tuned.csv
+2026-12-05 16:34:26  k=50, k-means on 14 scores (fine-tuned): mean accuracy 60.5%, mean balanced accuracy 68.3%
+2026-12-05 16:34:26  saved results/cluster5_supervised_all_grid28/accuracy_per_disease_k50_112_numbers_fine_tuned_heads.csv
+2026-12-05 16:34:26  k=50, k-means on 112 numbers (fine-tuned heads): mean accuracy 58.6%, mean balanced accuracy 68.2%
+2026-12-05 16:34:26  saved results/cluster5_supervised_all_grid28/accuracy_per_disease_k50_all_inputs.csv
+2026-12-05 16:38:05  saved results/cluster5_supervised_all_grid28/comparison.csv
+2026-12-05 16:38:05  k=50, test split:
+2026-12-05 16:38:05                                                    mean AUC, k-means  balanced accuracy per disease  accuracy (16 classes)  balanced accuracy (16 classes)
+2026-12-05 16:38:05                                                                                                                                                           
+2026-12-05 16:38:05  self-supervised, 384 numbers                                  0.616                          0.582                  0.417                           0.072
+2026-12-05 16:38:05  design 1, 20,000 labels                                       0.709                          0.649                  0.455                           0.081
+2026-12-05 16:38:05  design 1, all labels                                          0.720                          0.655                  0.453                           0.080
+2026-12-05 16:38:05  fine-tuned, 20,000 labels, 14 scores                          0.739                          0.675                  0.463                           0.083
+2026-12-05 16:38:05  fine-tuned 14 x 14 grid, all labels, 14 scores                0.746                          0.680                  0.464                           0.083
+2026-12-05 16:38:05  fine-tuned 28 x 28 grid, all labels, 384 numbers              0.753                          0.679                  0.473                           0.086
+2026-12-05 16:38:05  fine-tuned 28 x 28 grid, all labels, 14 scores                0.752                          0.683                  0.471                           0.086
+2026-12-05 16:38:05  fine-tuned 28 x 28 grid, all labels, 112 numbers              0.754                          0.684                  0.470                           0.086
