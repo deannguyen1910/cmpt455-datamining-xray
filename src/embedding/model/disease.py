@@ -1,7 +1,8 @@
 # per-disease embeddings: a small embedding for each of the 14 findings, concatenated for k-means
 # - design 2 `SharedViTHeads`: one ViT, 14 small heads reading its output
 # - design 3 `PerDiseaseViTs`: 14 small ViTs trained from scratch, one per finding, about the size of the one ViT together
-# Both return (embedding (B, 14 * head_dim), logits (B, 14)); the logits train each part to recognize its finding.
+# Both return (embedding (B, n * head_dim), logits (B, n)); the logits train each part to recognize its finding.
+# n = `n_findings`: 14 by default, fewer to learn only some findings (e.g. 1 for Infiltration alone).
 from pathlib import Path
 
 import numpy as np
@@ -29,11 +30,11 @@ class DiseaseHead(nn.Module):
 
 
 class DiseaseHeads(nn.Module):
-    """14 `DiseaseHead`s reading the same features (one per finding in `FINDINGS`)."""
+    """`n` `DiseaseHead`s reading the same features: one per finding, by default the 14 of `FINDINGS`."""
 
-    def __init__(self, in_dim: int, dim: int = 8):
+    def __init__(self, in_dim: int, dim: int = 8, n: int = len(FINDINGS)):
         super().__init__()
-        self.heads = nn.ModuleList(DiseaseHead(in_dim, dim) for _ in FINDINGS)
+        self.heads = nn.ModuleList(DiseaseHead(in_dim, dim) for _ in range(n))
 
     def forward(self, h: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         outs = [head(h) for head in self.heads]
@@ -44,10 +45,10 @@ class SharedViTHeads(nn.Module):
     """Design 2: one ViT and 14 heads on its output. The ViT starts from the self-supervised checkpoint `init_from`
     (its contrastive projection head is dropped), or from DINO when `init_from` is None (`pretrained=False`: random,
     used when the weights come from a saved model anyway). `encoder_kwargs` (model name, pooling, ...) are kept in
-    `self.encoder_kwargs` so a saved model can be rebuilt."""
+    `self.encoder_kwargs` so a saved model can be rebuilt. `n_findings`: number of heads (14, or fewer findings)."""
 
     def __init__(self, init_from: str | Path | None = None, head_dim: int = 8, drop_path: float = 0.1,
-                 pretrained: bool = True, encoder_kwargs: dict | None = None):
+                 pretrained: bool = True, encoder_kwargs: dict | None = None, n_findings: int = len(FINDINGS)):
         super().__init__()
         kwargs = dict(encoder_kwargs or {})
         state = None
@@ -66,7 +67,7 @@ class SharedViTHeads(nn.Module):
             if missing:
                 raise ValueError(f"{init_from} is missing ViT weights: {missing[:3]} ...")
         self.img_size = self.encoder.img_size
-        self.heads = DiseaseHeads(self.encoder.embed_dim, head_dim)
+        self.heads = DiseaseHeads(self.encoder.embed_dim, head_dim, n_findings)
 
     def backbone_parameters(self):
         return self.encoder.parameters()
@@ -81,15 +82,15 @@ class PerDiseaseViTs(nn.Module):
     about the 21.5M of the one ViT-S of design 2, with about the same computation per image."""
 
     def __init__(self, head_dim: int = 8, embed_dim: int = 144, depth: int = 6, num_heads: int = 4,
-                 img_size: int = 224, drop_path: float = 0.1):
+                 img_size: int = 224, drop_path: float = 0.1, n_findings: int = len(FINDINGS)):
         super().__init__()
         self.img_size = img_size
         self.vits = nn.ModuleList(
             timm.create_model("vit_small_patch16_224", pretrained=False, num_classes=0, in_chans=1, img_size=img_size,
                               embed_dim=embed_dim, depth=depth, num_heads=num_heads, drop_path_rate=drop_path)
-            for _ in FINDINGS
+            for _ in range(n_findings)
         )
-        self.heads = nn.ModuleList(DiseaseHead(embed_dim, head_dim) for _ in FINDINGS)
+        self.heads = nn.ModuleList(DiseaseHead(embed_dim, head_dim) for _ in range(n_findings))
 
     def backbone_parameters(self):
         return self.vits.parameters()

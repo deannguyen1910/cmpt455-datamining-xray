@@ -1,0 +1,159 @@
+2026-12-05 14:30:30  Infiltration, no labels: k-means fitted on 34,610 training x-rays, scored on 25,596 test x-rays
+2026-12-05 14:32:17  self-supervised (best.pt): training (34610, 384), test (25596, 384)
+2026-12-05 14:32:25  ERROR
+2026-12-05 14:32:25  Traceback (most recent call last):
+2026-12-05 14:32:25    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 14:32:25      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 14:32:25      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 14:32:25    File "/tmp/ipykernel_11187/1662265554.py", line 15, in <module>
+2026-12-05 14:32:25      x_train, m_train = embed_cached(CACHE / f"{stem}_supervised_40k_train.pkl", ckpt, DATA_DIR, ["train"], image_ids=train_ids)
+2026-12-05 14:32:25                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 14:32:25    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/plot.py", line 158, in embed_cached
+2026-12-05 14:32:25      embeddings, meta = embed_split(checkpoint, data_dir, list(splits), max_images, image_ids=image_ids)
+2026-12-05 14:32:25                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 14:32:25    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/plot.py", line 132, in embed_split
+2026-12-05 14:32:25      embeddings = encode_images(model, [processed_path(data_dir) / p for p in meta.path])
+2026-12-05 14:32:25    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+2026-12-05 14:32:25      return func(*args, **kwargs)
+2026-12-05 14:32:25    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/inference.py", line 46, in encode_images
+2026-12-05 14:32:25      batch = torch.stack([load_xray(p, model.img_size) for p in paths[i : i + batch_size]]).to(device)
+2026-12-05 14:32:25                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+2026-12-05 14:32:25    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/inference.py", line 31, in load_xray
+2026-12-05 14:32:25      img = Image.open(path).convert("L").resize((img_size, img_size), Image.BILINEAR)
+2026-12-05 14:32:25    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/PIL/Image.py", line 2437, in resize
+2026-12-05 14:32:25      im = self.im.resize(size, resample, box)
+2026-12-05 14:32:25  KeyboardInterrupt
+2026-12-05 14:37:32  Infiltration, no labels: k-means fitted on 34,610 training x-rays, scored on 25,596 test x-rays
+2026-12-05 14:37:33  self-supervised (best.pt): training (34610, 384), test (25596, 384)
+2026-12-05 14:39:10  DINO (no x-ray training): training (34610, 384), test (25596, 384)
+2026-12-05 14:39:10  with Infiltration: 15.4% of the training x-rays, 23.9% of the test x-rays; healthy (No Finding): 38.5% of the test x-rays
+2026-12-05 14:39:13  k-means on self-supervised (best.pt), k=2: AUC 0.515
+2026-12-05 14:39:13  k-means on self-supervised (best.pt), k=4: AUC 0.564
+2026-12-05 14:39:14  k-means on self-supervised (best.pt), k=8: AUC 0.608
+2026-12-05 14:39:15  k-means on self-supervised (best.pt), k=16: AUC 0.622
+2026-12-05 14:39:18  k-means on self-supervised (best.pt), k=50: AUC 0.638
+2026-12-05 14:39:24  k-means on self-supervised (best.pt), k=100: AUC 0.641
+2026-12-05 14:39:35  k-means on self-supervised (best.pt), k=200: AUC 0.642
+2026-12-05 14:39:35  k-means on DINO (no x-ray training), k=2: AUC 0.603
+2026-12-05 14:39:35  k-means on DINO (no x-ray training), k=4: AUC 0.620
+2026-12-05 14:39:36  k-means on DINO (no x-ray training), k=8: AUC 0.638
+2026-12-05 14:39:37  k-means on DINO (no x-ray training), k=16: AUC 0.636
+2026-12-05 14:39:40  k-means on DINO (no x-ray training), k=50: AUC 0.636
+2026-12-05 14:39:46  k-means on DINO (no x-ray training), k=100: AUC 0.639
+2026-12-05 14:39:56  k-means on DINO (no x-ray training), k=200: AUC 0.637
+2026-12-05 14:39:56  saved results/cluster_infiltration_unsupervised/kmeans.csv
+2026-12-05 14:39:57  saved results/cluster_infiltration_unsupervised/clusters_k16.csv
+2026-12-05 14:40:02  saved results/cluster_infiltration_unsupervised/reference.csv
+2026-12-05 14:40:02  Infiltration, test AUC:
+2026-12-05 14:40:02                             k-means (k=50) AUC  k-means (k=50) AUC vs healthy  kNN AUC  kNN AUC vs healthy  linear AUC  linear AUC vs healthy
+2026-12-05 14:40:02  self-supervised (best.pt)               0.638                          0.681    0.644               0.676       0.683                  0.728
+2026-12-05 14:40:02  DINO (no x-ray training)                0.636                          0.667    0.633               0.666       0.673                  0.715
+2026-12-05 14:44:23  Infiltration, no labels: k-means fitted on 34,610 training x-rays, scored on 25,596 test x-rays
+2026-12-05 14:44:23  self-supervised training from DINO; every epoch is logged to checkpoints/infiltration_unsupervised/log.csv
+2026-12-05 14:45:01  ERROR
+2026-12-05 14:45:01  Traceback (most recent call last):
+2026-12-05 14:45:01    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 14:45:01      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 14:45:01      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 14:45:01    File "/tmp/ipykernel_19360/1967083216.py", line 23, in <module>
+2026-12-05 14:45:01      train(SSL_CONFIG, resume_from=resume, train_ids=train_ids, val_ids=val_subset.image_id)
+2026-12-05 14:45:01      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 14:45:01    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/trainer.py", line 454, in train
+2026-12-05 14:45:01      trainer.fit(dataset, val_dataset, resume_from=resume_from, probe=probe)
+2026-12-05 14:45:01      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 14:45:01    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/trainer.py", line 285, in fit
+2026-12-05 14:45:01      loss = self.train_one_epoch(loader)
+2026-12-05 14:45:01    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/trainer.py", line 197, in train_one_epoch
+2026-12-05 14:45:01      x = torch.cat([x1, x2]).to(self.device, non_blocking=True)
+2026-12-05 14:45:01  KeyboardInterrupt
+2026-12-05 14:45:33  Infiltration, no labels: k-means fitted on 34,610 training x-rays, scored on 25,596 test x-rays
+2026-12-05 14:45:34  self-supervised training from DINO; every epoch is logged to checkpoints/infiltration_unsupervised/infiltration_unsupervised_log.csv
+2026-12-05 15:01:45  ERROR
+2026-12-05 15:01:45  Traceback (most recent call last):
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:01:45      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:01:45      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:01:45    File "/tmp/ipykernel_20207/3543549483.py", line 24, in <module>
+2026-12-05 15:01:45      train(SSL_CONFIG, resume_from=resume, train_ids=train_ids, val_ids=val_subset.image_id)
+2026-12-05 15:01:45      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:01:45    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/trainer.py", line 454, in train
+2026-12-05 15:01:45      trainer.fit(dataset, val_dataset, resume_from=resume_from, probe=probe)
+2026-12-05 15:01:45      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:01:45    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/trainer.py", line 296, in fit
+2026-12-05 15:01:45      aucs = probe.score(self.model, self._autocast())
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+2026-12-05 15:01:45      return func(*args, **kwargs)
+2026-12-05 15:01:45    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/probe.py", line 179, in score
+2026-12-05 15:01:45      val = self.encode(model, self.val, autocast)
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+2026-12-05 15:01:45      return func(*args, **kwargs)
+2026-12-05 15:01:45    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/probe.py", line 169, in encode
+2026-12-05 15:01:45      out.append(model.encode(x.to(device, non_blocking=True), normalize=True).float())
+2026-12-05 15:01:45                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:01:45    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/network.py", line 96, in encode
+2026-12-05 15:01:45      z = self.backbone(self._prepare(x))
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+2026-12-05 15:01:45      return self._call_impl(*args, **kwargs)
+2026-12-05 15:01:45             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+2026-12-05 15:01:45      return forward_call(*args, **kwargs)
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/timm/models/vision_transformer.py", line 1308, in forward
+2026-12-05 15:01:45      x = self.forward_features(x, attn_mask=attn_mask, is_causal=is_causal)
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/timm/models/vision_transformer.py", line 1258, in forward_features
+2026-12-05 15:01:45      x = self.blocks(x)
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+2026-12-05 15:01:45      return self._call_impl(*args, **kwargs)
+2026-12-05 15:01:45             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+2026-12-05 15:01:45      return forward_call(*args, **kwargs)
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/container.py", line 253, in forward
+2026-12-05 15:01:45      input = module(input)
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+2026-12-05 15:01:45      return self._call_impl(*args, **kwargs)
+2026-12-05 15:01:45             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+2026-12-05 15:01:45      return forward_call(*args, **kwargs)
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/timm/models/vision_transformer.py", line 215, in forward
+2026-12-05 15:01:45      x = x + self.drop_path1(self.ls1(self.attn(self.norm1(x), attn_mask=attn_mask, is_causal=is_causal)))
+2026-12-05 15:01:45                                                 ~~~~~~~~~~^^^
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+2026-12-05 15:01:45      return self._call_impl(*args, **kwargs)
+2026-12-05 15:01:45             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+2026-12-05 15:01:45      return forward_call(*args, **kwargs)
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/timm/layers/norm.py", line 89, in forward
+2026-12-05 15:01:45      x = F.layer_norm(x, self.normalized_shape, self.weight, self.bias, self.eps)
+2026-12-05 15:01:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/nn/functional.py", line 2935, in layer_norm
+2026-12-05 15:01:45      return torch.layer_norm(
+2026-12-05 15:01:45             ~~~~~~~~~~~~~~~~^
+2026-12-05 15:01:45          input, normalized_shape, weight, bias, eps, torch.backends.cudnn.enabled
+2026-12-05 15:01:45          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:01:45      )
+2026-12-05 15:01:45      ^
+2026-12-05 15:01:45  KeyboardInterrupt
+2026-12-05 15:01:50  continuing the interrupted run from checkpoints/infiltration_unsupervised/infiltration_unsupervised_last.pt; every epoch is logged to checkpoints/infiltration_unsupervised/infiltration_unsupervised_log.csv
+2026-12-05 15:21:20  done: 2026-12-05 15:21:20: 10 epochs, best knn_auc 0.5425 in infiltration_unsupervised_best.pt
+2026-12-05 15:27:06  self-supervised (this notebook): training (34610, 384), test (25596, 384)
+2026-12-05 15:27:07  DINO (no x-ray training): training (34610, 384), test (25596, 384)
+2026-12-05 15:27:07  with Infiltration: 15.4% of the training x-rays, 23.9% of the test x-rays; healthy (No Finding): 38.5% of the test x-rays
+2026-12-05 15:27:10  k-means on self-supervised (this notebook), k=2: AUC 0.538
+2026-12-05 15:27:11  k-means on self-supervised (this notebook), k=4: AUC 0.601
+2026-12-05 15:27:12  k-means on self-supervised (this notebook), k=8: AUC 0.624
+2026-12-05 15:27:13  k-means on self-supervised (this notebook), k=16: AUC 0.634
+2026-12-05 15:27:16  k-means on self-supervised (this notebook), k=50: AUC 0.644
+2026-12-05 15:27:22  k-means on self-supervised (this notebook), k=100: AUC 0.648
+2026-12-05 15:27:32  k-means on self-supervised (this notebook), k=200: AUC 0.648
+2026-12-05 15:27:32  k-means on DINO (no x-ray training), k=2: AUC 0.603
+2026-12-05 15:27:33  k-means on DINO (no x-ray training), k=4: AUC 0.620
+2026-12-05 15:27:33  k-means on DINO (no x-ray training), k=8: AUC 0.638
+2026-12-05 15:27:34  k-means on DINO (no x-ray training), k=16: AUC 0.636
+2026-12-05 15:27:37  k-means on DINO (no x-ray training), k=50: AUC 0.636
+2026-12-05 15:27:43  k-means on DINO (no x-ray training), k=100: AUC 0.639
+2026-12-05 15:27:53  k-means on DINO (no x-ray training), k=200: AUC 0.637
+2026-12-05 15:27:53  saved results/cluster_infiltration_unsupervised/kmeans.csv
+2026-12-05 15:27:53  saved results/cluster_infiltration_unsupervised/clusters_k16.csv
+2026-12-05 15:27:59  saved results/cluster_infiltration_unsupervised/reference.csv
+2026-12-05 15:27:59  Infiltration, test AUC:
+2026-12-05 15:27:59                                   k-means (k=50) AUC  k-means (k=50) AUC vs healthy  kNN AUC  kNN AUC vs healthy  linear AUC  linear AUC vs healthy
+2026-12-05 15:27:59  self-supervised (this notebook)               0.644                          0.684    0.634               0.668       0.685                  0.725
+2026-12-05 15:27:59  DINO (no x-ray training)                      0.636                          0.667    0.633               0.666       0.673                  0.715

@@ -3,7 +3,7 @@
 # - kNN: measures distances, the same thing k-means uses
 # - linear: can use small directions of the embedding that k-means never sees, so a high linear AUC with a low kNN AUC
 #   means the findings are there but buried (e.g. under view)
-from collections.abc import Collection
+from collections.abc import Collection, Sequence
 from pathlib import Path
 
 import numpy as np
@@ -128,7 +128,8 @@ def probe_table(
 
 
 class Probe:
-    """Mean AUC of the 14 findings on validation images, from labelled training images (`reference`), two ways:
+    """Mean AUC of the 14 findings (or only of `findings`, e.g. ["Infiltration"]) on validation images, from labelled
+    training images (`reference`), two ways:
     - "knn_auc": each validation image scored by its `k` nearest reference images (`knn_scores`). Distances, as k-means uses
     - "linear_auc": a logistic regression per finding fitted on the reference images (`linear_probe_scores`, with `C`)
 
@@ -146,13 +147,15 @@ class Probe:
         C: float = 0.1,
         batch_size: int = 256,
         num_workers: int = 0,
+        findings: Sequence[str] | None = None,
     ):
-        findings = load_nih_labels(data_dir).set_index("image_id").findings
+        columns = list(range(len(FINDINGS))) if findings is None else [FINDINGS.index(f) for f in findings]
+        labels = load_nih_labels(data_dir).set_index("image_id").findings
         processed = Path(data_dir).expanduser() / "processed"
         self.reference = eval_dataset(processed, img_size, image_ids=reference_ids)
         self.val = eval_dataset(processed, img_size, image_ids=val_ids)
-        self.reference_y = finding_matrix(findings.loc[self.reference.metadata.image_id])
-        self.val_y = finding_matrix(findings.loc[self.val.metadata.image_id])
+        self.reference_y = finding_matrix(labels.loc[self.reference.metadata.image_id])[:, columns]
+        self.val_y = finding_matrix(labels.loc[self.val.metadata.image_id])[:, columns]
         self.k, self.C, self.batch_size, self.num_workers = k, C, batch_size, num_workers
 
     @torch.no_grad()

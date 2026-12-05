@@ -93,6 +93,8 @@ class TrainConfig:
     #   (unlabelled) are held out for it, and with val_fraction=0 the training loss is monitored instead
     # Training stops once the monitored value hasn't improved by more than `min_delta` for `patience` epochs (None disables)
     select_by: str = "knn_auc"
+    # the findings whose AUC (mean, if several) picks best.pt, e.g. ["Infiltration"]; None = the mean of all 14
+    probe_findings: list[str] | None = None
     knn_k: int = 20
     linear_C: float = 0.1
     probe_reference_size: int = 10_000
@@ -102,6 +104,10 @@ class TrainConfig:
 
     # checkpointing: `epoch_XXX.pt` every `save_every` epochs (0 disables), plus `last.pt` and `best.pt`
     checkpoint_dir: str = "checkpoints"
+    # prefix of the file names in checkpoint_dir, so runs never overwrite each other's files: "infiltration_unsupervised"
+    # gives infiltration_unsupervised_best.pt, ..._last.pt, ..._log.csv, ..._config.json, ..._finished.txt;
+    # "" gives best.pt, last.pt, ... (the main run in checkpoints/)
+    name: str = ""
     save_every: int = 10
     # start from the weights of a previous checkpoint (e.g. its best.pt) with a fresh optimizer, lr schedule
     # and epoch count; the model fields above must match it. To continue an interrupted run, use `resume_from`
@@ -113,6 +119,12 @@ class TrainConfig:
     @classmethod
     def from_json(cls, path: str | Path) -> "TrainConfig":
         return cls(**json.loads(Path(path).read_text()))
+
+
+def checkpoint_file(config: TrainConfig, file: str) -> Path:
+    """Where the run of `config` keeps `file` ("best.pt", "last.pt", "log.csv", "config.json", "finished.txt", ...),
+    with `config.name` as prefix."""
+    return Path(config.checkpoint_dir) / (f"{config.name}_{file}" if config.name else file)
 
 
 def build_optimizer(
@@ -261,12 +273,13 @@ class Trainer:
             self.load_checkpoint(resume_from)
 
         self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
-        (self.checkpoint_dir / "config.json").write_text(json.dumps(asdict(cfg), indent=2))
+        checkpoint_file(cfg, "config.json").write_text(json.dumps(asdict(cfg), indent=2))
+        checkpoint_file(cfg, "finished.txt").unlink(missing_ok=True)  # written again once this run is done
 
         if val_dataset is not None and len(self._loader(val_dataset, shuffle=False)) == 0:
             raise ValueError(f"validation set has {len(val_dataset)} samples, fewer than batch_size={cfg.batch_size}")
 
-        print(f"loss of every epoch is logged to {self.checkpoint_dir / 'log.csv'}")
+        print(f"loss of every epoch is logged to {checkpoint_file(cfg, 'log.csv')}")
         while self.epoch < cfg.epochs:
             start = time.time()
             loss = self.train_one_epoch(loader)
@@ -296,18 +309,21 @@ class Trainer:
             self._write_log(loss, val_loss, aucs, lr, improved, time.time() - start)
             print(f"{msg}  lr {lr:.2e}" + ("  *best*" if improved else f"  (no improvement {self.bad_epochs}/{cfg.patience})"))
 
-            self.save_checkpoint(self.checkpoint_dir / "last.pt")
+            self.save_checkpoint(checkpoint_file(cfg, "last.pt"))
             if improved:
-                self.save_checkpoint(self.checkpoint_dir / "best.pt")
+                self.save_checkpoint(checkpoint_file(cfg, "best.pt"))
             if cfg.save_every and self.epoch % cfg.save_every == 0:
-                self.save_checkpoint(self.checkpoint_dir / f"epoch_{self.epoch:03d}.pt")
+                self.save_checkpoint(checkpoint_file(cfg, f"epoch_{self.epoch:03d}.pt"))
             if cfg.patience is not None and self.bad_epochs >= cfg.patience:
-                print(f"early stopping: no improvement for {cfg.patience} epochs, best {cfg.select_by} {self.best:.4f} in best.pt")
+                print(f"early stopping: no improvement for {cfg.patience} epochs, best {cfg.select_by} {self.best:.4f} in {checkpoint_file(cfg, 'best.pt').name}")
                 break
+        # the run is done (stopped early or all epochs): a notebook can check this file instead of training again
+        checkpoint_file(cfg, "finished.txt").write_text(f"{time.strftime('%Y-%m-%d %H:%M:%S')}: {self.epoch} epochs, "
+                                                        f"best {cfg.select_by} {self.best:.4f} in {checkpoint_file(cfg, 'best.pt').name}\n")
         return self.history
 
     def _write_log(self, loss: float, val_loss: float | None, aucs: dict[str, float], lr: float, best: bool, seconds: float) -> None:
-        """Add this epoch to `<checkpoint_dir>/log.csv`. The file is started over at the first epoch of a run (including the
+        """Add this epoch to `<checkpoint_dir>/<name>_log.csv` (`checkpoint_file`). The file is started over at the first epoch of a run (including the
         earlier epochs of a resumed run), then appended to, so it can be followed with `tail -F`."""
         row = {
             "epoch": self.epoch,
@@ -321,7 +337,7 @@ class Trainer:
         }
         self.log.append(row)
         rows = [row] if self.log_started else self.log
-        with open(self.checkpoint_dir / "log.csv", "a" if self.log_started else "w", newline="") as f:
+        with open(checkpoint_file(self.config, "log.csv"), "a" if self.log_started else "w", newline="") as f:
             writer = csv.DictWriter(f, LOG_FIELDS)
             if not self.log_started:
                 writer.writeheader()
@@ -430,8 +446,9 @@ def train(
     if config.select_by != "val_loss":
         reference = dataset.metadata.image_id.sample(min(config.probe_reference_size, len(dataset)), random_state=config.seed)
         probe = Probe(config.data_dir, reference, val_ids, config.img_size, config.knn_k, config.linear_C,
-                      num_workers=config.num_workers)
-        print(f"best.pt: highest {config.select_by} (mean AUC of the 14 findings on {len(probe.val)} validation images, from "
+                      num_workers=config.num_workers, findings=config.probe_findings)
+        scored = "the 14 findings" if config.probe_findings is None else ", ".join(config.probe_findings)
+        print(f"{checkpoint_file(config, 'best.pt').name}: highest {config.select_by} (mean AUC of {scored} on {len(probe.val)} validation images, from "
               f"{len(probe.reference)} training images; kNN k={config.knn_k}, linear C={config.linear_C})")
     trainer = Trainer(config)
     trainer.fit(dataset, val_dataset, resume_from=resume_from, probe=probe)

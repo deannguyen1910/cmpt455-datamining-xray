@@ -1,8 +1,9 @@
 # k-means on the embeddings, used as a classifier
 import numpy as np
 import pandas as pd
-from sklearn.cluster import KMeans
+from sklearn.cluster import DBSCAN, KMeans
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, roc_auc_score
+from sklearn.neighbors import NearestNeighbors
 
 from embedding.model.probe import FINDINGS, finding_matrix, jaccard, per_finding_auc, per_finding_balanced_accuracy, set_scores
 
@@ -70,6 +71,77 @@ class KMeansClassifier:
         return self.finding_sets[self.kmeans.predict(x)]
 
 
+def core_distances(x: np.ndarray, min_samples: int = 10, metric: str = "cosine") -> np.ndarray:
+    """(N,): the distance of every image to its `min_samples`-th nearest image, itself included (as DBSCAN counts).
+    An image is a DBSCAN core image when this is at most `eps`."""
+    return NearestNeighbors(n_neighbors=min_samples, metric=metric).fit(x).kneighbors(x)[0][:, -1]
+
+
+class DBSCANClassifier:
+    """DBSCAN on the embeddings, used like `KMeansClassifier`: every cluster predicts its most common training label.
+
+    DBSCAN has no number of clusters to choose. An image with at least `min_samples` images (itself included) within
+    distance `eps` is a core image; core images within `eps` of each other, with the images within `eps` of them, form a
+    cluster; every other image is noise. The noise is kept as one more group (the last), named like the clusters.
+    DBSCAN can't place new images, so a new image joins the cluster of its nearest core training image if that one is
+    within `eps`, and the noise otherwise.
+
+    Give `eps`, or `eps_quantile`: the share of training images that become core images (eps = that quantile of their
+    `core_distances`), which means the same for embeddings with different distance scales. Labels only name the clusters."""
+
+    def __init__(self, eps: float | None = None, min_samples: int = 10, eps_quantile: float | None = None,
+                 metric: str = "cosine"):
+        if (eps is None) == (eps_quantile is None):
+            raise ValueError("give either eps or eps_quantile")
+        self.eps, self.min_samples, self.eps_quantile, self.metric = eps, min_samples, eps_quantile, metric
+
+    def fit(self, x: np.ndarray, y: np.ndarray | pd.Series) -> "DBSCANClassifier":
+        if self.eps_quantile is not None:
+            self.eps = float(np.quantile(core_distances(x, self.min_samples, self.metric), self.eps_quantile))
+        db = DBSCAN(eps=self.eps, min_samples=self.min_samples, metric=self.metric, n_jobs=-1).fit(x)  # CLUSTER, no labels
+        self.n_clusters = int(db.labels_.max() + 1)
+        self.groups_ = np.where(db.labels_ < 0, self.n_clusters, db.labels_)  # group of every training image; noise last
+        core = db.core_sample_indices_
+        self._core_groups = self.groups_[core]
+        self._nearest_core = NearestNeighbors(n_neighbors=1, metric=self.metric).fit(x[core]) if len(core) else None
+        return self.set_labels(y)
+
+    def assign(self, x: np.ndarray) -> np.ndarray:
+        """(N,): the group of new images: their nearest core image's cluster if within `eps`, else `n_clusters` (noise)."""
+        if self._nearest_core is None:
+            return np.full(len(x), self.n_clusters)
+        dist, idx = self._nearest_core.kneighbors(x)
+        return np.where(dist[:, 0] <= self.eps, self._core_groups[idx[:, 0]], self.n_clusters)
+
+    def set_labels(self, y: np.ndarray | pd.Series) -> "DBSCANClassifier":
+        """Name the groups with labels of the same training images, without clustering again. An empty group (e.g. no
+        noise) gets the shares of all training images."""
+        y = np.asarray(y)
+        share = pd.crosstab(self.groups_, y, normalize="index")
+        self.classes = share.columns.to_numpy()
+        overall = pd.Series(y).value_counts(normalize=True).reindex(self.classes).to_numpy()
+        share = share.reindex(range(self.n_clusters + 1))
+        self.share = np.where(share.isna().to_numpy(), overall, share.to_numpy())  # (clusters + noise, n_classes)
+        return self
+
+    def predict_proba(self, x: np.ndarray) -> np.ndarray:
+        """(N, n_classes): the share of each training label in the image's cluster (or in the noise)."""
+        return self.share[self.assign(x)]
+
+    def predict(self, x: np.ndarray) -> np.ndarray:
+        return self.classes[self.predict_proba(x).argmax(axis=1)]
+
+    def noise_share(self, x: np.ndarray | None = None) -> float:
+        """Share of the training images (or of the images `x`) that are noise."""
+        groups = self.groups_ if x is None else self.assign(x)
+        return float(np.mean(groups == self.n_clusters))
+
+    def largest_share(self) -> float:
+        """Share of the training images in the largest cluster (noise not counted as a cluster)."""
+        clusters = self.groups_[self.groups_ < self.n_clusters]
+        return float(np.bincount(clusters).max() / len(self.groups_)) if len(clusters) else 0.0
+
+
 def kmeans_scores(clf: KMeansClassifier, x: np.ndarray, y: np.ndarray | pd.Series, y_train: np.ndarray | pd.Series) -> dict:
     """Scores of `clf` on held-out images. `baseline` is the accuracy of always predicting the most common training label;
     `balanced accuracy` is the mean recall over the classes (1 / number of classes is chance). `AUC` only for two classes."""
@@ -103,6 +175,8 @@ def kmeans_report(x_fit: np.ndarray, meta_fit: pd.DataFrame, x_test: np.ndarray,
         it says yes often (about half the diseases per image), so it compares designs, not a usable diagnosis
       - accuracy and balanced accuracy of the 16 classes (14 findings, "No Finding", "multiple"; each cluster predicts
         its most common): all or nothing, and any two x-rays with several findings count as the same class
+      - balanced accuracy of the 16 classes when each cluster predicts its most over-represented class instead (best
+        for balanced accuracy; plain accuracy then drops, since "No Finding" is rarely predicted)
     - the fitted `KMeansClassifier` (named with the 16 classes and with sets of findings)."""
     km = KMeansClassifier(k, seed).fit(x_fit, meta_fit.finding)  # CLUSTER (no labels), then NAME with the 16 classes
     km.set_finding_sets(meta_fit.findings, max_findings)  # ... and with sets of findings
@@ -113,6 +187,10 @@ def kmeans_report(x_fit: np.ndarray, meta_fit: pd.DataFrame, x_test: np.ndarray,
     aucs = pd.Series(per_finding_auc(y_test, share), index=FINDINGS)
     has_any = km.cluster_means((meta_fit.findings != "No Finding").to_numpy())[cluster, 0]
     pred = km.classes[km.share[cluster].argmax(axis=1)]
+    # the class most over-represented in the cluster (its share / its share among all training images): the naming
+    # with the best balanced accuracy, where "most common" mostly gives "No Finding" or "multiple"
+    prior = pd.Series(np.asarray(meta_fit.finding)).value_counts(normalize=True).reindex(km.classes).to_numpy()
+    pred_over = km.classes[(km.share / prior).argmax(axis=1)][cluster]
     summary = {
         "mean AUC of the 14 findings": float(aucs.mean()),
         "AUC finding or not": roc_auc_score(meta_test.findings != "No Finding", has_any),
@@ -120,5 +198,6 @@ def kmeans_report(x_fit: np.ndarray, meta_fit: pd.DataFrame, x_test: np.ndarray,
         "balanced accuracy per disease": float(np.nanmean(per_finding_balanced_accuracy(y_test, over))),
         "accuracy (16 classes)": accuracy_score(meta_test.finding, pred),
         "balanced accuracy (16 classes)": balanced_accuracy_score(meta_test.finding, pred),
+        "balanced accuracy (16 classes, over-represented)": balanced_accuracy_score(meta_test.finding, pred_over),
     }
     return aucs, summary, km

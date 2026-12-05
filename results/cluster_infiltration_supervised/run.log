@@ -1,0 +1,137 @@
+2026-12-05 15:00:42  Infiltration, with labels: 34,610 training, 8,652 validation, 25,596 test x-rays
+2026-12-05 15:00:42  with Infiltration: 15.4% of the training, 23.1% of the validation, 23.9% of the test x-rays
+2026-12-05 15:00:44  logistic regression on the self-supervised 384 numbers: training AUC 0.721, validation 0.561, test 0.683
+2026-12-05 15:00:44  fine-tuning; every epoch is logged to checkpoints/infiltration_supervised/infiltration_supervised_log.csv
+2026-12-05 15:00:53  ERROR
+2026-12-05 15:00:53  Traceback (most recent call last):
+2026-12-05 15:00:53    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:00:53      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:00:53      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:00:53    File "/tmp/ipykernel_330083/3542444714.py", line 17, in <module>
+2026-12-05 15:00:53      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 15:00:53    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 249, in train_disease_model
+2026-12-05 15:00:53      loss = loss_fn(logits.float(), y.to(device))
+2026-12-05 15:00:53                                     ~~~~^^^^^^^^
+2026-12-05 15:00:53  KeyboardInterrupt
+2026-12-05 15:01:19  Infiltration, with labels: 34,610 training, 8,652 validation, 25,596 test x-rays
+2026-12-05 15:01:20  with Infiltration: 15.4% of the training, 23.1% of the validation, 23.9% of the test x-rays
+2026-12-05 15:01:23  logistic regression on the self-supervised 384 numbers: training AUC 0.721, validation 0.561, test 0.683
+2026-12-05 15:01:23  fine-tuning; every epoch is logged to checkpoints/infiltration_supervised/infiltration_supervised_log.csv
+2026-12-05 15:05:37  ERROR
+2026-12-05 15:05:37  Traceback (most recent call last):
+2026-12-05 15:05:37    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:05:37      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:05:37      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:05:37    File "/tmp/ipykernel_330355/3542444714.py", line 17, in <module>
+2026-12-05 15:05:37      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 15:05:37    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 249, in train_disease_model
+2026-12-05 15:05:37      loss = loss_fn(logits.float(), y.to(device))
+2026-12-05 15:05:37                                     ~~~~^^^^^^^^
+2026-12-05 15:05:37  KeyboardInterrupt
+2026-12-05 15:05:42  fine-tuning; every epoch is logged to checkpoints/infiltration_supervised/infiltration_supervised_log.csv
+2026-12-05 15:05:45  ERROR
+2026-12-05 15:05:45  Traceback (most recent call last):
+2026-12-05 15:05:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:05:45      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:05:45      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:05:45    File "/tmp/ipykernel_330355/2958369121.py", line 17, in <module>
+2026-12-05 15:05:45      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 15:05:45    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 200, in train_disease_model
+2026-12-05 15:05:45      raise ValueError(f"{out} holds a run with other settings or images ({', '.join(changed)}): "
+2026-12-05 15:05:45                       f"give another checkpoint_dir, or delete {out} to start over")
+2026-12-05 15:05:45  ValueError: checkpoints/infiltration_supervised holds a run with other settings or images (lr): give another checkpoint_dir, or delete checkpoints/infiltration_supervised to start over
+2026-12-05 15:06:47  fine-tuning; every epoch is logged to checkpoints/infiltration_supervised/infiltration_supervised_log.csv
+2026-12-05 15:06:47  ERROR
+2026-12-05 15:06:47  Traceback (most recent call last):
+2026-12-05 15:06:47    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:06:47      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:06:47      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:06:47    File "/tmp/ipykernel_330355/2958369121.py", line 17, in <module>
+2026-12-05 15:06:47      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 15:06:47    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 200, in train_disease_model
+2026-12-05 15:06:47      raise ValueError(f"{out} holds a run with other settings or images ({', '.join(changed)}): "
+2026-12-05 15:06:47                       f"give another checkpoint_dir, or delete {out} to start over")
+2026-12-05 15:06:47  ValueError: checkpoints/infiltration_supervised holds a run with other settings or images (lr): give another checkpoint_dir, or delete checkpoints/infiltration_supervised to start over
+2026-12-05 15:07:07  fine-tuning; every epoch is logged to checkpoints/infiltration_supervised/infiltration_supervised_log.csv
+2026-12-05 15:07:33  ERROR
+2026-12-05 15:07:33  Traceback (most recent call last):
+2026-12-05 15:07:33    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:07:33      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:07:33      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:07:33    File "/tmp/ipykernel_330355/3542444714.py", line 17, in <module>
+2026-12-05 15:07:33      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 15:07:33    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 249, in train_disease_model
+2026-12-05 15:07:33      loss = loss_fn(logits.float(), y.to(device))
+2026-12-05 15:07:33                                     ~~~~^^^^^^^^
+2026-12-05 15:07:33    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/torch/utils/data/_utils/signal_handling.py", line 73, in handler
+2026-12-05 15:07:33      _error_if_any_worker_fails()
+2026-12-05 15:07:33      ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+2026-12-05 15:07:33  RuntimeError: DataLoader worker (pid 331361) is killed by signal: Aborted.
+2026-12-05 15:07:42  fine-tuning; every epoch is logged to checkpoints/infiltration_supervised/infiltration_supervised_log.csv
+2026-12-05 15:07:52  ERROR
+2026-12-05 15:07:52  Traceback (most recent call last):
+2026-12-05 15:07:52    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:07:52      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:07:52      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:07:52    File "/tmp/ipykernel_330355/3542444714.py", line 17, in <module>
+2026-12-05 15:07:52      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 15:07:52    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 249, in train_disease_model
+2026-12-05 15:07:52      loss = loss_fn(logits.float(), y.to(device))
+2026-12-05 15:07:52                                     ~~~~^^^^^^^^
+2026-12-05 15:07:52  KeyboardInterrupt
+2026-12-05 15:20:58  Infiltration, with labels: 34,610 training, 8,652 validation, 25,596 test x-rays
+2026-12-05 15:20:58  with Infiltration: 15.4% of the training, 23.1% of the validation, 23.9% of the test x-rays
+2026-12-05 15:21:00  logistic regression on the self-supervised 384 numbers: training AUC 0.721, validation 0.561, test 0.683
+2026-12-05 15:21:00  this run: checkpoints/infiltration_supervised_frac0.40_lr0.0001_e10581
+2026-12-05 15:26:04  Infiltration, with labels: 34,610 training, 8,652 validation, 25,596 test x-rays
+2026-12-05 15:26:07  with Infiltration: 15.4% of the training, 23.1% of the validation, 23.9% of the test x-rays
+2026-12-05 15:26:10  logistic regression on the self-supervised 384 numbers: training AUC 0.721, validation 0.561, test 0.683
+2026-12-05 15:26:15  ERROR
+2026-12-05 15:26:15  Traceback (most recent call last):
+2026-12-05 15:26:15    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:26:15      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:26:15      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:26:15    File "/tmp/ipykernel_342060/2488573288.py", line 4, in <module>
+2026-12-05 15:26:15      f_train, z_train, p_train, m_train = encode_disease(model, DATA_DIR, train_ids, features=True)
+2026-12-05 15:26:15                                                          ^^^^^
+2026-12-05 15:26:15  NameError: name 'model' is not defined
+2026-12-05 15:26:45  ERROR
+2026-12-05 15:26:45  Traceback (most recent call last):
+2026-12-05 15:26:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:26:45      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:26:45      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:26:45    File "/tmp/ipykernel_342060/1051504587.py", line 5, in <module>
+2026-12-05 15:26:45      profile = cluster_profile(fitted[SPACE_SHOW, K_SHOW], m_train, DISEASE)
+2026-12-05 15:26:45                                ^^^^^^
+2026-12-05 15:26:45  NameError: name 'fitted' is not defined. Did you mean: 'filter'?
+2026-12-05 15:26:53  ERROR
+2026-12-05 15:26:53  Traceback (most recent call last):
+2026-12-05 15:26:53    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:26:53      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:26:53      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:26:53    File "/tmp/ipykernel_342060/2770358425.py", line 4, in <module>
+2026-12-05 15:26:53      f"k-means (k={K_COMPARE}) on the self-supervised 384 numbers": (kmeans_table.loc[("384 numbers (self-supervised)", K_COMPARE)], 0),
+2026-12-05 15:26:53                                                                      ^^^^^^^^^^^^
+2026-12-05 15:26:53  NameError: name 'kmeans_table' is not defined
+2026-12-05 15:29:15  Infiltration, with labels: 34,610 training, 8,652 validation, 25,596 test x-rays
+2026-12-05 15:29:15  with Infiltration: 15.4% of the training, 23.1% of the validation, 23.9% of the test x-rays
+2026-12-05 15:29:17  logistic regression on the self-supervised 384 numbers: training AUC 0.721, validation 0.561, test 0.683
+2026-12-05 15:29:22  ERROR
+2026-12-05 15:29:22  Traceback (most recent call last):
+2026-12-05 15:29:22    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:29:22      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:29:22      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:29:22    File "/tmp/ipykernel_346477/178036161.py", line 3, in <module>
+2026-12-05 15:29:22      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 15:29:22              ^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:29:22  NameError: name 'train_disease_model' is not defined
+2026-12-05 15:29:23  ERROR
+2026-12-05 15:29:23  Traceback (most recent call last):
+2026-12-05 15:29:23    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:29:23      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:29:23      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:29:23    File "/tmp/ipykernel_346477/702616989.py", line 4, in <module>
+2026-12-05 15:29:23      train_log = pd.read_csv(checkpoint_file(TRAIN_CONFIG, "log.csv"))
+2026-12-05 15:29:23                              ^^^^^^^^^^^^^^^
+2026-12-05 15:29:23  NameError: name 'checkpoint_file' is not defined
+2026-12-05 15:29:41  this run: checkpoints/infiltration_supervised_frac0.40_lr0.0001_e10581

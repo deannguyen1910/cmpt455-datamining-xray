@@ -1,0 +1,105 @@
+2026-12-05 15:21:00  fine-tuning; every epoch is logged to checkpoints/infiltration_supervised_frac0.40_lr0.0001_e10581/infiltration_supervised_frac0.40_lr0.0001_e10581_log.csv
+2026-12-05 15:25:33  ERROR
+2026-12-05 15:25:33  Traceback (most recent call last):
+2026-12-05 15:25:33    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:25:33      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:25:33      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:25:33    File "/tmp/ipykernel_342060/1684747535.py", line 21, in <module>
+2026-12-05 15:25:33      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 15:25:33    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 249, in train_disease_model
+2026-12-05 15:25:33      loss = loss_fn(logits.float(), y.to(device))
+2026-12-05 15:25:33                                     ~~~~^^^^^^^^
+2026-12-05 15:25:33  KeyboardInterrupt
+2026-12-05 15:25:40  ERROR
+2026-12-05 15:25:40  Traceback (most recent call last):
+2026-12-05 15:25:40    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:25:40      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:25:40      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:25:40    File "/tmp/ipykernel_342060/2488573288.py", line 4, in <module>
+2026-12-05 15:25:40      f_train, z_train, p_train, m_train = encode_disease(model, DATA_DIR, train_ids, features=True)
+2026-12-05 15:25:40                                                          ^^^^^
+2026-12-05 15:25:40  NameError: name 'model' is not defined
+2026-12-05 15:25:41  ERROR
+2026-12-05 15:25:41  Traceback (most recent call last):
+2026-12-05 15:25:41    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:25:41      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:25:41      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:25:41    File "/tmp/ipykernel_342060/2245522566.py", line 6, in <module>
+2026-12-05 15:25:41      for name, ((_, s_val, s_test), _) in SCORES.items():
+2026-12-05 15:25:41                                           ^^^^^^
+2026-12-05 15:25:41  NameError: name 'SCORES' is not defined
+2026-12-05 15:25:43  ERROR
+2026-12-05 15:25:43  Traceback (most recent call last):
+2026-12-05 15:25:43    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:25:43      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:25:43      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:25:43    File "/tmp/ipykernel_342060/903484657.py", line 5, in <module>
+2026-12-05 15:25:43      scale_heads = StandardScaler().fit(z_train)
+2026-12-05 15:25:43                                         ^^^^^^^
+2026-12-05 15:25:43  NameError: name 'z_train' is not defined. Did you mean: 'x_train'?
+2026-12-05 15:25:55  ERROR
+2026-12-05 15:25:55  Traceback (most recent call last):
+2026-12-05 15:25:55    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:25:55      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:25:55      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:25:55    File "/tmp/ipykernel_342060/2488573288.py", line 4, in <module>
+2026-12-05 15:25:55      f_train, z_train, p_train, m_train = encode_disease(model, DATA_DIR, train_ids, features=True)
+2026-12-05 15:25:55                                                          ^^^^^
+2026-12-05 15:25:55  NameError: name 'model' is not defined
+2026-12-05 15:29:41  fine-tuning; every epoch is logged to checkpoints/infiltration_supervised_frac0.40_lr0.0001_e10581/infiltration_supervised_frac0.40_lr0.0001_e10581_log.csv
+2026-12-05 15:29:59  ERROR
+2026-12-05 15:29:59  Traceback (most recent call last):
+2026-12-05 15:29:59    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 15:29:59      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 15:29:59      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 15:29:59    File "/tmp/ipykernel_346477/178036161.py", line 3, in <module>
+2026-12-05 15:29:59      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 15:29:59    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 249, in train_disease_model
+2026-12-05 15:29:59      loss = loss_fn(logits.float(), y.to(device))
+2026-12-05 15:29:59                                     ~~~~^^^^^^^^
+2026-12-05 15:29:59  KeyboardInterrupt
+2026-12-05 15:30:05  scoring with checkpoints/infiltration_supervised_frac0.40_lr0.0001_e10581/infiltration_supervised_frac0.40_lr0.0001_e10581_best.pt: epoch 1, val AUC 0.563
+2026-12-05 15:30:50  encoded with the fine-tuned model: training (34610, 384), validation (8652, 384), test (25596, 384)
+2026-12-05 15:31:14  encoded with checkpoints/supervised/supervised_best.pt
+2026-12-05 15:31:37  encoded with checkpoints/supervised_40k/supervised_40k_best.pt
+2026-12-05 15:31:37  checkpoints/supervised_all/supervised_all_best.pt doesn't exist: 'fine-tuned for the 14 diseases (73,549 labels)' left out
+2026-12-05 15:31:38  saved results/cluster_infiltration_supervised/infiltration_supervised_frac0.40_lr0.0001_e10581/scores_auc.csv
+2026-12-05 15:31:38  Infiltration, AUC of the scores:
+2026-12-05 15:31:38                                                  training AUC  validation AUC  test AUC
+2026-12-05 15:31:38  self-supervised + logistic regression                  0.721           0.561     0.683
+2026-12-05 15:31:38  fine-tuned for Infiltration                            0.688           0.563     0.685
+2026-12-05 15:31:38  fine-tuned for the 14 diseases (20,000 labels)           NaN           0.568     0.703
+2026-12-05 15:31:38  fine-tuned for the 14 diseases (40,000 labels)           NaN           0.568     0.705
+2026-12-05 15:31:54  saved results/cluster_infiltration_supervised/infiltration_supervised_frac0.40_lr0.0001_e10581/classifiers.csv
+2026-12-05 15:31:55  k-means on 384 numbers (self-supervised), k=2: AUC 0.515
+2026-12-05 15:31:56  k-means on 384 numbers (self-supervised), k=4: AUC 0.564
+2026-12-05 15:31:56  k-means on 384 numbers (self-supervised), k=8: AUC 0.608
+2026-12-05 15:31:58  k-means on 384 numbers (self-supervised), k=16: AUC 0.622
+2026-12-05 15:32:01  k-means on 384 numbers (self-supervised), k=50: AUC 0.638
+2026-12-05 15:32:07  k-means on 384 numbers (self-supervised), k=100: AUC 0.641
+2026-12-05 15:32:17  k-means on 384 numbers (self-supervised), k=200: AUC 0.643
+2026-12-05 15:32:17  k-means on 384 numbers (fine-tuned), k=2: AUC 0.628
+2026-12-05 15:32:17  k-means on 384 numbers (fine-tuned), k=4: AUC 0.641
+2026-12-05 15:32:18  k-means on 384 numbers (fine-tuned), k=8: AUC 0.665
+2026-12-05 15:32:19  k-means on 384 numbers (fine-tuned), k=16: AUC 0.669
+2026-12-05 15:32:23  k-means on 384 numbers (fine-tuned), k=50: AUC 0.673
+2026-12-05 15:32:30  k-means on 384 numbers (fine-tuned), k=100: AUC 0.672
+2026-12-05 15:32:42  k-means on 384 numbers (fine-tuned), k=200: AUC 0.669
+2026-12-05 15:32:42  k-means on 8 head numbers (fine-tuned), k=2: AUC 0.604
+2026-12-05 15:32:42  k-means on 8 head numbers (fine-tuned), k=4: AUC 0.659
+2026-12-05 15:32:42  k-means on 8 head numbers (fine-tuned), k=8: AUC 0.663
+2026-12-05 15:32:42  k-means on 8 head numbers (fine-tuned), k=16: AUC 0.673
+2026-12-05 15:32:43  k-means on 8 head numbers (fine-tuned), k=50: AUC 0.678
+2026-12-05 15:32:44  k-means on 8 head numbers (fine-tuned), k=100: AUC 0.677
+2026-12-05 15:32:45  k-means on 8 head numbers (fine-tuned), k=200: AUC 0.673
+2026-12-05 15:32:45  saved results/cluster_infiltration_supervised/infiltration_supervised_frac0.40_lr0.0001_e10581/kmeans.csv
+2026-12-05 15:32:45  saved results/cluster_infiltration_supervised/infiltration_supervised_frac0.40_lr0.0001_e10581/clusters_k16.csv
+2026-12-05 15:32:45  saved results/cluster_infiltration_supervised/infiltration_supervised_frac0.40_lr0.0001_e10581/summary.csv
+2026-12-05 15:32:45  Infiltration, test split, 25,596 x-rays (23.9% with it):
+2026-12-05 15:32:45                                                                            AUC  AUC vs healthy  balanced accuracy  sensitivity  specificity  precision     F1  parameters learned from labels
+2026-12-05 15:32:45  k-means (k=50) on the self-supervised 384 numbers                       0.638           0.681              0.602        0.703        0.501      0.306  0.426                               0
+2026-12-05 15:32:45  logistic regression on the self-supervised 384 numbers                  0.683           0.728              0.643        0.629        0.657      0.365  0.462                             385
+2026-12-05 15:32:45  k-means (k=50) on the fine-tuned 384 numbers                            0.673           0.720              0.619        0.756        0.483      0.314  0.444                        21472913
+2026-12-05 15:32:45  fine-tuned for Infiltration: its score                                  0.685           0.731              0.646        0.652        0.641      0.363  0.466                        21472913
+2026-12-05 15:32:45  fine-tuned for the 14 diseases (20,000 labels): its Infiltration score  0.703           0.748              0.655        0.614        0.696      0.388  0.475                        21523054
+2026-12-05 15:32:45  fine-tuned for the 14 diseases (40,000 labels): its Infiltration score  0.705           0.748              0.658        0.654        0.662      0.378  0.479                        21523054

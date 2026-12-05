@@ -1,0 +1,5 @@
+,training AUC,validation AUC,test AUC
+self-supervised + logistic regression,0.7213511908209239,0.5613278968779419,0.683192889137926
+fine-tuned for Infiltration,0.6880931026172914,0.5634817263912546,0.685302016670142
+"fine-tuned for the 14 diseases (20,000 labels)",,0.567874118482775,0.7032769109584882
+"fine-tuned for the 14 diseases (40,000 labels)",,0.568030120592489,0.7048128738804077
