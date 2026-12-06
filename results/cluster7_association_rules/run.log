@@ -1,0 +1,50 @@
+2026-12-06 14:42:22  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 14:42:22  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 14:42:25  saved results/cluster7_association_rules/baseline_reference.csv
+2026-12-06 14:42:26  saved results/cluster7_association_rules/item_support.csv
+2026-12-06 14:42:27  min support 0.05: 74 itemsets, Apriori 0.02 s, FP-growth 0.43 s, identical
+2026-12-06 14:42:27  min support 0.02: 136 itemsets, Apriori 0.02 s, FP-growth 0.34 s, identical
+2026-12-06 14:42:27  min support 0.01: 227 itemsets, Apriori 0.01 s, FP-growth 0.21 s, identical
+2026-12-06 14:42:27  min support 0.005: 376 itemsets, Apriori 0.02 s, FP-growth 0.17 s, identical
+2026-12-06 14:42:28  min support 0.002: 706 itemsets, Apriori 0.04 s, FP-growth 0.31 s, identical
+2026-12-06 14:42:28  min support 0.001: 1,147 itemsets, Apriori 0.08 s, FP-growth 0.53 s, identical
+2026-12-06 14:42:29  min support 0.0005: 1,762 itemsets, Apriori 0.14 s, FP-growth 0.33 s, identical
+2026-12-06 14:42:30  min support 0.0002: 3,053 itemsets, Apriori 0.47 s, FP-growth 0.45 s, identical
+2026-12-06 14:42:31  min support 0.0001: 4,539 itemsets, Apriori 0.60 s, FP-growth 0.35 s, identical
+2026-12-06 14:42:31  saved results/cluster7_association_rules/apriori_vs_fpgrowth.csv
+2026-12-06 14:42:32  saved results/cluster7_association_rules/pair_lift.csv
+2026-12-06 14:42:33  saved results/cluster7_association_rules/rules_diseases.csv
+2026-12-06 14:42:33  51 disease => disease rules (support >= 0.002, confidence >= 0.1); 92% have lift > 1 on the test x-rays too; correlation of training and test confidence 0.862
+2026-12-06 14:42:33  saved results/cluster7_association_rules/rules_context.csv
+2026-12-06 14:42:33  saved results/cluster7_association_rules/itemsets.csv
+2026-12-06 14:42:34  saved results/cluster7_association_rules/rules_clusters.csv
+2026-12-06 14:42:34  saved results/cluster7_association_rules/cluster_descriptions.csv
+2026-12-06 14:42:42  saved results/cluster7_association_rules/cluster_implied_lift.csv
+2026-12-06 14:42:45  chosen on validation: (cluster only = baseline), min count 30 (0.7739)
+2026-12-06 14:42:45  saved results/cluster7_association_rules/rules_classifier_validation.csv
+2026-12-06 14:42:45  saved results/cluster7_association_rules/rules_classifier.csv
+2026-12-06 14:45:56  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 14:45:56  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 14:45:58  saved results/cluster7_association_rules/baseline_reference.csv
+2026-12-06 14:46:00  saved results/cluster7_association_rules/item_support.csv
+2026-12-06 14:46:00  min support 0.05: 74 itemsets, Apriori 0.01 s, FP-growth 0.13 s, identical
+2026-12-06 14:46:01  min support 0.02: 136 itemsets, Apriori 0.02 s, FP-growth 0.13 s, identical
+2026-12-06 14:46:01  min support 0.01: 227 itemsets, Apriori 0.01 s, FP-growth 0.13 s, identical
+2026-12-06 14:46:01  min support 0.005: 376 itemsets, Apriori 0.01 s, FP-growth 0.13 s, identical
+2026-12-06 14:46:01  min support 0.002: 706 itemsets, Apriori 0.02 s, FP-growth 0.13 s, identical
+2026-12-06 14:46:01  min support 0.001: 1,147 itemsets, Apriori 0.14 s, FP-growth 0.14 s, identical
+2026-12-06 14:46:02  min support 0.0005: 1,762 itemsets, Apriori 0.05 s, FP-growth 0.14 s, identical
+2026-12-06 14:46:02  min support 0.0002: 3,053 itemsets, Apriori 0.12 s, FP-growth 0.14 s, identical
+2026-12-06 14:46:02  min support 0.0001: 4,539 itemsets, Apriori 0.21 s, FP-growth 0.14 s, identical
+2026-12-06 14:46:02  saved results/cluster7_association_rules/apriori_vs_fpgrowth.csv
+2026-12-06 14:46:03  saved results/cluster7_association_rules/pair_lift.csv
+2026-12-06 14:46:03  saved results/cluster7_association_rules/rules_diseases.csv
+2026-12-06 14:46:03  51 disease => disease rules (support >= 0.002, confidence >= 0.1); 92% have lift > 1 on the test x-rays too; correlation of training and test confidence 0.862
+2026-12-06 14:46:03  saved results/cluster7_association_rules/rules_context.csv
+2026-12-06 14:46:03  saved results/cluster7_association_rules/itemsets.csv
+2026-12-06 14:46:04  saved results/cluster7_association_rules/rules_clusters.csv
+2026-12-06 14:46:04  saved results/cluster7_association_rules/cluster_descriptions.csv
+2026-12-06 14:46:06  saved results/cluster7_association_rules/cluster_implied_lift.csv
+2026-12-06 14:46:08  chosen on validation: (cluster only = baseline), min count 30 (0.7739)
+2026-12-06 14:46:08  saved results/cluster7_association_rules/rules_classifier_validation.csv
+2026-12-06 14:46:08  saved results/cluster7_association_rules/rules_classifier.csv

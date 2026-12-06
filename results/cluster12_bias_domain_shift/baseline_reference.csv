@@ -1,0 +1,3 @@
+method,input,mean AUC of the 14 findings,AUC finding or not,Jaccard,exact match,mean F1 of the 14 findings,balanced accuracy per disease,accuracy (16 classes),balanced accuracy (16 classes),"balanced accuracy (16 classes, over-represented)"
+"baseline k-means, k=50, hard",14 scores (fine-tuned),0.7495758510532088,0.7217264538982776,0.40760631812966147,0.3223832831325301,0.1530355972061282,0.6901319484352827,0.48131588855421686,0.0880355329385134,0.2501097714279862
+"baseline k-means, k=50, soft (n=10, temperature=1)",14 scores (fine-tuned),0.777116365625233,0.730086699014177,,,,0.6871472104998944,0.4861634036144578,0.08815552688058065,0.2676429045532669

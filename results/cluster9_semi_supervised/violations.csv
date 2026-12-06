@@ -1,0 +1,17 @@
+input,constraints,w,violated must-links,violated cannot-links
+384 numbers (self-supervised),labels 5%,0.0,0.9760468417317246,0.02067197860366635
+384 numbers (self-supervised),labels 5%,0.5,0.9237047551454932,0.0029531398005237645
+384 numbers (self-supervised),labels 5%,2.0,0.018985095812633072,5.571961887780688e-05
+384 numbers (self-supervised),labels 5%,8.0,0.005943931866572037,0.00011143923775561376
+384 numbers (self-supervised),patients,0.0,0.37011977909006144,
+384 numbers (self-supervised),patients,0.5,0.12649723862576803,
+384 numbers (self-supervised),patients,2.0,0.09381499988045999,
+384 numbers (self-supervised),patients,8.0,0.09261959978004639,
+14 scores (fine-tuned),labels 5%,0.0,0.9638041163946061,0.01927898813172118
+14 scores (fine-tuned),labels 5%,0.5,0.8800567778566359,0.00445756951022455
+14 scores (fine-tuned),labels 5%,2.0,0.02244499645138396,0.0
+14 scores (fine-tuned),labels 5%,8.0,0.009315117104329312,0.0
+14 scores (fine-tuned),patients,0.0,0.7352666937624023,
+14 scores (fine-tuned),patients,0.5,0.5316183326559399,
+14 scores (fine-tuned),patients,2.0,0.31850240275420183,
+14 scores (fine-tuned),patients,8.0,0.19382217228106247,

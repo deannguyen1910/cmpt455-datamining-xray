@@ -1,0 +1,32 @@
+2026-12-06 14:55:56  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 14:55:56  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 14:55:58  saved results/cluster12_bias_domain_shift/baseline_reference.csv
+2026-12-06 14:55:59  saved results/cluster12_bias_domain_shift/groups.csv
+2026-12-06 14:55:59  saved results/cluster12_bias_domain_shift/prevalence.csv
+2026-12-06 15:00:06  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 15:00:06  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 15:00:08  saved results/cluster12_bias_domain_shift/baseline_reference.csv
+2026-12-06 15:00:08  saved results/cluster12_bias_domain_shift/groups.csv
+2026-12-06 15:00:08  saved results/cluster12_bias_domain_shift/prevalence.csv
+2026-12-06 15:02:11  saved results/cluster12_bias_domain_shift/performance_per_group.csv
+2026-12-06 15:02:14  saved results/cluster12_bias_domain_shift/gaps.csv
+2026-12-06 15:02:46  saved results/cluster12_bias_domain_shift/encoded_attributes.csv
+2026-12-06 15:02:47  saved results/cluster12_bias_domain_shift/naming_shift.csv
+2026-12-06 15:02:47  DANN on cuda
+2026-12-06 15:02:54  no adaptation (lambda=0), seed 0: lambda 0.000, PA validation AUC 0.742, final domain accuracy 0.852, AP test AUC (14 outputs) 0.691, PA test AUC (14 outputs) 0.734, AP test AUC (k-means 50, named by PA) 0.626, PA test AUC (k-means 50, named by PA) 0.695, view readable from the 64 numbers (AUC) 0.922
+2026-12-06 15:03:00  no adaptation (lambda=0), seed 1: lambda 0.000, PA validation AUC 0.738, final domain accuracy 0.852, AP test AUC (14 outputs) 0.690, PA test AUC (14 outputs) 0.732, AP test AUC (k-means 50, named by PA) 0.654, PA test AUC (k-means 50, named by PA) 0.692, view readable from the 64 numbers (AUC) 0.917
+2026-12-06 15:03:06  no adaptation (lambda=0), seed 2: lambda 0.000, PA validation AUC 0.741, final domain accuracy 0.856, AP test AUC (14 outputs) 0.689, PA test AUC (14 outputs) 0.728, AP test AUC (k-means 50, named by PA) 0.638, PA test AUC (k-means 50, named by PA) 0.696, view readable from the 64 numbers (AUC) 0.923
+2026-12-06 15:03:12  DANN, lambda=0.1, seed 0: lambda 0.100, PA validation AUC 0.738, final domain accuracy 0.591, AP test AUC (14 outputs) 0.665, PA test AUC (14 outputs) 0.722, AP test AUC (k-means 50, named by PA) 0.626, PA test AUC (k-means 50, named by PA) 0.677, view readable from the 64 numbers (AUC) 0.887
+2026-12-06 15:03:17  DANN, lambda=0.1, seed 1: lambda 0.100, PA validation AUC 0.731, final domain accuracy 0.590, AP test AUC (14 outputs) 0.658, PA test AUC (14 outputs) 0.719, AP test AUC (k-means 50, named by PA) 0.611, PA test AUC (k-means 50, named by PA) 0.668, view readable from the 64 numbers (AUC) 0.943
+2026-12-06 15:03:23  DANN, lambda=0.1, seed 2: lambda 0.100, PA validation AUC 0.734, final domain accuracy 0.575, AP test AUC (14 outputs) 0.659, PA test AUC (14 outputs) 0.720, AP test AUC (k-means 50, named by PA) 0.622, PA test AUC (k-means 50, named by PA) 0.678, view readable from the 64 numbers (AUC) 0.929
+2026-12-06 15:03:28  DANN, lambda=0.3, seed 0: lambda 0.300, PA validation AUC 0.719, final domain accuracy 0.558, AP test AUC (14 outputs) 0.636, PA test AUC (14 outputs) 0.703, AP test AUC (k-means 50, named by PA) 0.588, PA test AUC (k-means 50, named by PA) 0.636, view readable from the 64 numbers (AUC) 0.974
+2026-12-06 15:03:34  DANN, lambda=0.3, seed 1: lambda 0.300, PA validation AUC 0.711, final domain accuracy 0.567, AP test AUC (14 outputs) 0.623, PA test AUC (14 outputs) 0.694, AP test AUC (k-means 50, named by PA) 0.598, PA test AUC (k-means 50, named by PA) 0.645, view readable from the 64 numbers (AUC) 0.907
+2026-12-06 15:03:40  DANN, lambda=0.3, seed 2: lambda 0.300, PA validation AUC 0.718, final domain accuracy 0.558, AP test AUC (14 outputs) 0.627, PA test AUC (14 outputs) 0.695, AP test AUC (k-means 50, named by PA) 0.604, PA test AUC (k-means 50, named by PA) 0.647, view readable from the 64 numbers (AUC) 0.784
+2026-12-06 15:03:46  DANN, lambda=1.0, seed 0: lambda 1.000, PA validation AUC 0.698, final domain accuracy 0.546, AP test AUC (14 outputs) 0.617, PA test AUC (14 outputs) 0.682, AP test AUC (k-means 50, named by PA) 0.591, PA test AUC (k-means 50, named by PA) 0.639, view readable from the 64 numbers (AUC) 0.721
+2026-12-06 15:03:52  DANN, lambda=1.0, seed 1: lambda 1.000, PA validation AUC 0.697, final domain accuracy 0.587, AP test AUC (14 outputs) 0.612, PA test AUC (14 outputs) 0.673, AP test AUC (k-means 50, named by PA) 0.596, PA test AUC (k-means 50, named by PA) 0.608, view readable from the 64 numbers (AUC) 0.983
+2026-12-06 15:03:57  DANN, lambda=1.0, seed 2: lambda 1.000, PA validation AUC 0.690, final domain accuracy 0.533, AP test AUC (14 outputs) 0.610, PA test AUC (14 outputs) 0.652, AP test AUC (k-means 50, named by PA) 0.588, PA test AUC (k-means 50, named by PA) 0.621, view readable from the 64 numbers (AUC) 0.963
+2026-12-06 15:04:03  oracle: AP labels too, seed 0: lambda 0.000, PA validation AUC 0.757, final domain accuracy 0.798, AP test AUC (14 outputs) 0.734, PA test AUC (14 outputs) 0.745, AP test AUC (k-means 50, named by PA) 0.609, PA test AUC (k-means 50, named by PA) 0.704, view readable from the 64 numbers (AUC) 0.992
+2026-12-06 15:04:10  oracle: AP labels too, seed 1: lambda 0.000, PA validation AUC 0.747, final domain accuracy 0.798, AP test AUC (14 outputs) 0.734, PA test AUC (14 outputs) 0.746, AP test AUC (k-means 50, named by PA) 0.610, PA test AUC (k-means 50, named by PA) 0.700, view readable from the 64 numbers (AUC) 0.993
+2026-12-06 15:04:16  oracle: AP labels too, seed 2: lambda 0.000, PA validation AUC 0.750, final domain accuracy 0.799, AP test AUC (14 outputs) 0.733, PA test AUC (14 outputs) 0.745, AP test AUC (k-means 50, named by PA) 0.633, PA test AUC (k-means 50, named by PA) 0.701, view readable from the 64 numbers (AUC) 0.994
+2026-12-06 15:04:17  saved results/cluster12_bias_domain_shift/dann_runs.csv
+2026-12-06 15:04:17  saved results/cluster12_bias_domain_shift/dann.csv

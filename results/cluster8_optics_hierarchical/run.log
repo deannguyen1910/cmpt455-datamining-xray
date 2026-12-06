@@ -1,0 +1,79 @@
+2026-12-06 14:43:27  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 14:43:28  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 14:43:31  saved results/cluster8_optics_hierarchical/baseline_reference.csv
+2026-12-06 14:49:13  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 14:49:13  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 14:49:15  saved results/cluster8_optics_hierarchical/baseline_reference.csv
+2026-12-06 14:51:36  OPTICS min_samples=10, max_eps=4.45: 480 s
+2026-12-06 14:55:41  OPTICS min_samples=10, max_eps=4.45: 383 s
+2026-12-06 14:59:29  ERROR
+2026-12-06 14:59:29  Traceback (most recent call last):
+2026-12-06 14:59:29    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-06 14:59:29      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-06 14:59:29      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 14:59:29    File "/tmp/ipykernel_21100/3305446014.py", line 41, in <module>
+2026-12-06 14:59:29      op = optics[ms] = OPTICS(min_samples=ms, max_eps=max_eps, metric="euclidean", cluster_method="xi", n_jobs=-1).fit(x_s)
+2026-12-06 14:59:29                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+2026-12-06 14:59:29    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/sklearn/base.py", line 1403, in wrapper
+2026-12-06 14:59:29      return fit_method(estimator, *args, **kwargs)
+2026-12-06 14:59:29    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/sklearn/cluster/_optics.py", line 353, in fit
+2026-12-06 14:59:29      ) = memory.cache(compute_optics_graph)(
+2026-12-06 14:59:29          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+2026-12-06 14:59:29          X=X,
+2026-12-06 14:59:29          ^^^^
+2026-12-06 14:59:29      ...<7 lines>...
+2026-12-06 14:59:29          max_eps=self.max_eps,
+2026-12-06 14:59:29          ^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 14:59:29      )
+2026-12-06 14:59:29      ^
+2026-12-06 14:59:29    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/joblib/memory.py", line 331, in __call__
+2026-12-06 14:59:29      return self.func(*args, **kwargs)
+2026-12-06 14:59:29             ~~~~~~~~~^^^^^^^^^^^^^^^^^
+2026-12-06 14:59:29    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+2026-12-06 14:59:29      return func(*args, **kwargs)
+2026-12-06 14:59:29    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/sklearn/cluster/_optics.py", line 650, in compute_optics_graph
+2026-12-06 14:59:29      _set_reach_dist(
+2026-12-06 14:59:29      ~~~~~~~~~~~~~~~^
+2026-12-06 14:59:29          core_distances_=core_distances_,
+2026-12-06 14:59:29          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 14:59:29      ...<9 lines>...
+2026-12-06 14:59:29          max_eps=max_eps,
+2026-12-06 14:59:29          ^^^^^^^^^^^^^^^^
+2026-12-06 14:59:29      )
+2026-12-06 14:59:29      ^
+2026-12-06 14:59:29    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/sklearn/cluster/_optics.py", line 691, in _set_reach_dist
+2026-12-06 14:59:29      indices = nbrs.radius_neighbors(P, radius=max_eps, return_distance=False)[0]
+2026-12-06 14:59:29                ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 14:59:29    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/sklearn/neighbors/_base.py", line 1270, in radius_neighbors
+2026-12-06 14:59:29      chunked_results = Parallel(n_jobs, prefer="threads")(
+2026-12-06 14:59:29          delayed_query(
+2026-12-06 14:59:29      ...<5 lines>...
+2026-12-06 14:59:29          for s in gen_even_slices(X.shape[0], n_jobs)
+2026-12-06 14:59:29      )
+2026-12-06 14:59:29    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/sklearn/utils/parallel.py", line 91, in __call__
+2026-12-06 14:59:29      return super().__call__(iterable_with_config_and_warning_filters)
+2026-12-06 14:59:29             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 14:59:29    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/joblib/parallel.py", line 2098, in __call__
+2026-12-06 14:59:29      return output if self.return_generator else list(output)
+2026-12-06 14:59:29                                                  ~~~~^^^^^^^^
+2026-12-06 14:59:29    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/joblib/parallel.py", line 1704, in _get_outputs
+2026-12-06 14:59:29      yield from self._retrieve()
+2026-12-06 14:59:29    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/joblib/parallel.py", line 1822, in _retrieve
+2026-12-06 14:59:29      time.sleep(0.01)
+2026-12-06 14:59:29      ~~~~~~~~~~^^^^^^
+2026-12-06 14:59:29  KeyboardInterrupt
+2026-12-06 15:02:50  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 15:02:50  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 15:02:51  saved results/cluster8_optics_hierarchical/baseline_reference.csv
+2026-12-06 15:06:03  OPTICS min_samples=10, max_eps=4.60: 189 s
+2026-12-06 15:09:16  OPTICS min_samples=30, max_eps=5.29: 190 s
+2026-12-06 15:12:30  OPTICS min_samples=100, max_eps=6.20: 190 s
+2026-12-06 15:12:32  saved results/cluster8_optics_hierarchical/optics_validation.csv
+2026-12-06 15:12:39  single linkage on 15,000 x-rays: 2 s
+2026-12-06 15:12:43  complete linkage on 15,000 x-rays: 4 s
+2026-12-06 15:12:48  average linkage on 15,000 x-rays: 5 s
+2026-12-06 15:12:52  ward linkage on 15,000 x-rays: 4 s
+2026-12-06 15:13:01  k-means 1000 + Ward on the centres: 9 s
+2026-12-06 15:13:14  saved results/cluster8_optics_hierarchical/hierarchical_validation.csv
+2026-12-06 15:13:27  saved results/cluster8_optics_hierarchical/test.csv
+2026-12-06 15:13:27  saved results/cluster8_optics_hierarchical/validation_criteria.csv

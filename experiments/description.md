@@ -204,3 +204,167 @@ Data: 34,610 training x-rays, with labels
 | 1 logistic regression on the frozen best.pt 384 numbers | 0.683 | 65.0% | 64.3% |
 
 The fine-tuning was stopped at epoch 3. The logistic regression's yes/no threshold was chosen on the validation set for the best balanced accuracy.
+
+## Methods from the course (`cluster6`–`cluster12`), baseline `cluster5_supervised_all_process.ipynb`
+Every notebook below starts from the same baseline: the DINO-start fine-tuned model of `cluster5_supervised_all_process.ipynb`, the same split (60,602 training, 7,195 validation, **21,248 test** x-rays aged 18–65) and its k-means (k = 50). Shared code:
+- `src/embedding/model/baseline.py`: `load_baseline` encodes the x-rays once into `checkpoints/embeddings/supervised_all_process_dino_{train,val,test}.pkl` and builds the same k-means inputs; `baseline_reference` re-runs the baseline's k-means in every notebook
+- `src/embedding/model/membership.py`: `membership_report` scores any clustering (hard labels or soft memberships) with exactly the metrics of `kmeans_report` (checked: identical numbers for k-means), plus the lecture's validation criteria (purity, entropy, Rand index, ARI, NMI, silhouette)
+
+Settings (k, covariance type, temperature, rank, ...) are always chosen on the validation x-rays and the test x-rays are scored once. **Baseline on the test x-rays: mean AUC 0.750 hard, 0.777 soft; the 14 scores without clustering 0.791.** Differences under about 0.003 are noise (the same k-means gives 0.7495 in one notebook and 0.7501 in another).
+
+## `cluster6_gmm.ipynb` (EM / Gaussian mixture, lecture 03)
+```
+X-ray ──▶ fine-tuned ViT (baseline) ──▶ 14 scores / 112 numbers ──▶ Gaussian mixture (EM) ──▶ P(cluster | x) ──▶ named by the training x-rays
+```
+Grid on validation: covariance full / diag / spherical, k ∈ {16, 32, 50, 100}, memberships P(C | x)^(1/T) with T ∈ {1, 2, 4, 8}.
+
+| k-means input | method | mean AUC | accuracy | balanced accuracy | balanced accuracy per disease |
+|---|---|---|---|---|---|
+| 14 scores | baseline k-means, hard | 0.750 | 47.8% | 8.7% | 69.0% |
+| 14 scores | baseline k-means, soft (n = 10, T = 1) | 0.777 | 48.6% | 8.8% | 68.7% |
+| 14 scores | GMM hard (diag, k = 50) | 0.749 | 48.3% | 8.8% | 68.1% |
+| 14 scores | GMM soft, EM's own probabilities (spherical, k = 100, T = 1) | 0.771 | 48.4% | 9.5% | 69.3% |
+| 14 scores | **GMM soft (full, k = 100, T = 4)** | **0.779** | 47.3% | 8.4% | 68.3% |
+| 14 scores | GMM soft at the baseline's k = 50 (full, T = 4) | 0.773 | 46.9% | 8.3% | 67.4% |
+| 112 numbers | baseline k-means, soft (n = 10, T = 2) | 0.775 | 47.6% | 8.5% | 68.0% |
+| 112 numbers | GMM soft (diag, k = 100, T = 8) | 0.773 | 48.6% | 9.4% | 69.4% |
+
+- **A tie with the baseline's soft k-means** (+0.002 on the 14 scores, −0.003 on the 112 numbers)
+- EM's own probabilities are too sure (most test x-rays in one cluster); flattening them (T = 4) is what catches up: the baseline's ad hoc soft assignment was already close to a fitted mixture
+- The BIC (no labels) picks full covariance with k = 50 (14 scores) and diag with k = 100 (112 numbers), close to the validation AUC's choice
+
+## `cluster7_association_rules.ipynb` (Apriori / FP-growth, lecture 05)
+Transactions: one per x-ray, items = its findings (or "No Finding"), `view=AP/PA`, `sex=M/F`, `age=18-35/36-50/51-65`, and in sections 6–8 its k-means cluster (`cluster=c`). Mined on the training x-rays, checked on the test x-rays. Apriori and FP-growth are written out (`src/embedding/model/rules.py`) and find exactly the same itemsets at every support (asserted).
+
+| min support | frequent itemsets | closed | maximal | Apriori | FP-growth |
+|---|---|---|---|---|---|
+| 5% | 74 | 74 | 25 | 0.006 s | 0.13 s |
+| 0.2% | 706 | 706 | 251 | 0.017 s | 0.13 s |
+| 0.02% | 3,053 | 3,043 | 882 | 0.12 s | 0.14 s |
+| 0.01% | 4,539 | 4,435 | 1,068 | 0.21 s | 0.15 s |
+
+- **Apriori vs FP-growth:** Apriori (vectorized bit counting) is faster until 0.02% support; FP-growth's time stays flat and wins below it, as more and longer itemsets appear (the lecture's comparison)
+- **Diseases that go together** (support ≥ 0.2%, by lift): Emphysema ⇒ Pneumothorax (lift 6.8, test 4.2), Consolidation + Effusion ⇒ Atelectasis (4.0, test 3.2), Cardiomegaly ⇒ Effusion (3.6, test 2.4). 51 rules, 92% still have lift > 1 on the test x-rays (correlation of training and test confidence 0.86)
+- **Context ⇒ findings:** `view=AP` ⇒ Edema (lift 2.4, test 1.6), strongest for AP + female + 51–65 (3.0): the AP view is a confounder (see `cluster12`)
+- **Clusters as items:** each cluster's strongest rule describes it, e.g. `cluster=14` ⇒ Emphysema (lift 20.9, test 6.2), `cluster=23` ⇒ Cardiomegaly (15.8, test 10.5), `cluster=4` ⇒ Mass (10.8, test 5.4). Lifts drop on the test x-rays: the model partly memorized its training x-rays
+- **Co-occurrence kept by the clusters:** the pairwise lifts the clusters imply correlate with the true lifts at r = 0.77 (k = 16), 0.80 (k = 50) and 0.83 (k = 200) (log scale)
+- **Rules as a classifier:** adding view, sex or age to the cluster's rules (`cluster=c + view=AP ⇒ finding`) does not beat the cluster alone on validation (0.7739 vs 0.7731 for the best context), so the test score stays the baseline's 0.750
+
+## `cluster8_optics_hierarchical.ipynb` (OPTICS and hierarchical clustering, lecture 03)
+```
+X-ray ──▶ fine-tuned ViT (baseline) ──▶ 14 scores ──▶ OPTICS / agglomerative (15,000 training x-rays) ──▶ others join their nearest sampled x-ray
+```
+OPTICS with min_samples ∈ {10, 30, 100} (about 3 minutes each), cut as DBSCAN at ε = quantiles of the reachability, or with the ξ method; agglomerative with single, complete, average and Ward linkage, cut at k ∈ {16, 50, 100, 200}; and k-means into 1,000 small clusters followed by Ward on their centres (all training x-rays).
+
+| method (chosen on validation) | mean AUC | accuracy | balanced accuracy | balanced accuracy per disease | silhouette |
+|---|---|---|---|---|---|
+| baseline k-means (k = 50), hard / soft | 0.750 / 0.777 | 48.1% / 48.6% | 8.8% / 8.8% | 69.0% / 68.6% | 0.108 |
+| OPTICS, DBSCAN cut (min_samples 30, ε at the median reachability: 3 clusters + 50% noise) | 0.604 | 40.1% | 6.7% | 58.7% | 0.042 |
+| OPTICS, ξ = 0.005 (min_samples 100: 4 clusters + 97% noise) | 0.537 | 40.1% | 7.1% | 53.2% | −0.184 |
+| single linkage, k = 200 | 0.507 | 39.1% | 7.0% | 50.6% | −0.401 |
+| complete linkage, k = 200 | 0.740 | 47.6% | **10.3%** | 68.4% | −0.015 |
+| average linkage, k = 200 | 0.739 | 47.4% | 9.8% | 68.3% | −0.022 |
+| Ward, k = 200 | 0.746 | 47.6% | 9.6% | 69.0% | −0.009 |
+| Ward, k = 50 | 0.739 | 47.2% | 8.7% | 67.6% | 0.035 |
+| k-means 1,000 + Ward, k = 50 | 0.747 | 47.9% | 8.7% | 68.4% | 0.056 |
+
+- **No density clusters:** OPTICS finds no valleys. A DBSCAN cut gives one giant cluster plus noise (at the 90% quantile, 90% of the x-rays in one cluster), and ξ marks 97–99% of the x-rays as noise. The x-rays' disease scores form a continuum, not separate dense groups, which also explains DBSCAN's 0.543 in `cluster1_DBSCAN.ipynb`
+- **Single linkage chains:** 99.9% of the x-rays end up in one cluster at every k (chance AUC)
+- **Ward is k-means' criterion** and comes closest (0.746 at k = 200, 0.747 with 1,000 k-means clusters + Ward at k = 50), still not above the baseline. Complete linkage has the best 16-class balanced accuracy (10.3%): more small clusters named after rare classes
+- Even the baseline's silhouette is 0.108 (lecture: > 0.5 = reasonable structure): no clustering of these x-rays has strong structure
+
+## `cluster9_semi_supervised.ipynb` (semi-supervised clustering: must-link / cannot-link, lecture 03)
+```
+X-ray ──▶ self-supervised best.pt (384 numbers) or fine-tuned (14 scores) ──▶ PCKMeans with constraints, or RCA rescaling + k-means (k = 50)
+```
+Constraints from the labels of 1%, 5%, 20% or 100% of the training x-rays (each paired with 10 others: must-link = exactly the same findings, cannot-link = no finding in common), or from patients (consecutive x-rays of a patient must-linked, no label; only 47% of those pairs really have the same findings). **PCKMeans** (Basu et al. 2004): k-means + w × violated constraints, w chosen on validation. **RCA** (Bar-Hillel et al. 2003): a rescaling learned from the must-links (shrinks the directions that vary inside must-linked groups), then plain k-means; it also applies to new x-rays. Clusters named by all training x-rays (as everywhere) and also by the labelled ones only.
+
+| input | constraints | PCKMeans | RCA + k-means | RCA, named by the labelled only |
+|---|---|---|---|---|
+| self-supervised 384 | none (plain k-means) | 0.627 | | |
+| self-supervised 384 | labels 1% | 0.627 | 0.650 | 0.557 |
+| self-supervised 384 | labels 5% | 0.627 | **0.653** | 0.606 |
+| self-supervised 384 | labels 20% | 0.628 | 0.645 | 0.628 |
+| self-supervised 384 | labels 100% | 0.623 | 0.650 | |
+| self-supervised 384 | patients (no label) | 0.625 | | |
+| fine-tuned 14 scores | none (plain k-means, the baseline) | 0.750 | | |
+| fine-tuned 14 scores | labels 5% | 0.750 | 0.751 | 0.713 |
+| fine-tuned 14 scores | labels 20% | 0.750 | 0.752 | 0.735 |
+| fine-tuned 14 scores | labels 100% | 0.732 | 0.745 | |
+
+(test mean AUC)
+
+- **PCKMeans changes nothing on new x-rays:** with w ≥ 2 it satisfies almost every training constraint (violated must-links 98% → 2%), but it gets there by moving the constrained training x-rays between clusters; the centres barely move, so a test x-ray (nearest centre) gets the same cluster. With all labels it even hurts (0.732): the giant "No Finding" must-link group pulls clusters together
+- **RCA helps the self-supervised embedding a little:** +0.018 to +0.025 mean AUC (0.627 → 0.645–0.653) from 1% of the labels on, but more labels don't add more: the must-links are mostly "No Finding" pairs, so the learned rescaling hardly changes. Still far below fine-tuning (0.750): constraints on 384 frozen numbers can't replace training the ViT with the labels
+- **On the fine-tuned scores, constraints add nothing** (0.745–0.752): those labels are already in the model
+- **Naming needs labels too:** with only the 1% labelled x-rays to name 50 clusters, the self-supervised clusters drop to 0.52–0.56; with 5% of labels the fine-tuned ones keep 0.713 of 0.750
+- New test pairs with the same findings land in the same cluster only 2–3% of the time for every method, close to chance with 50 clusters (2%): the clusters don't group x-rays by their exact set of findings
+
+## `cluster10_ensembles.ipynb` (cluster ensembles, lecture 03)
+25 k-means components on the training x-rays: model-based (14 scores, k ∈ {25, 50, 100}, 3 starts), input-based (112 and 384 numbers), data-based (70% bagging), feature-based (8 of the 14 scores). Combined into 50 clusters by co-association + k-means (exact for the co-association distance, all x-rays), co-association + average linkage (10,000 x-rays), meta-clustering (MCLA, hard and soft), and prediction averaging.
+
+| ensemble (test x-rays) | mean AUC |
+|---|---|
+| baseline k-means, hard / soft | 0.750 / 0.777 |
+| single components (mean, model-based) | 0.749 |
+| all 25, co-association + k-means | 0.750 |
+| all 25, co-association + average linkage | 0.746 |
+| all 25, MCLA hard / soft | 0.747 / 0.770 |
+| all 25, prediction averaging | 0.778 |
+| feature-based, prediction averaging | 0.778 |
+
+| stability over 5 repeats (test mean AUC) | mean | std | ARI between repeats |
+|---|---|---|---|
+| one k-means, `n_init=1` | 0.750 | 0.0028 | 0.60 |
+| one k-means, `n_init=4` (the baseline) | 0.752 | 0.0018 | 0.63 |
+| model-based ensemble, co-association + k-means | 0.747 | 0.0018 | 0.57 |
+
+- **No gain:** every consensus (hard) clustering scores like one k-means; only the soft readings (MCLA soft, prediction averaging) reach the baseline's soft k-means, and none beats it
+- **Not more stable either:** the consensus varies as much between random starts as one k-means with 4 starts
+- Diversity of the components (ARI within a group): feature-based 0.24, model-based 0.41, input-based 0.56, data-based 0.63
+
+## `cluster11_nmf.ipynb` (non-negative matrix factorization, lecture 03)
+NMF of the fine-tuned **14 probabilities** (r ∈ {2..10}) and of the **112 head numbers split into + and − parts** (224 columns, r ∈ {4..40}); approach 1 = k-means (k = 50) on the factors, approach 2 = each factor is a cluster (largest factor, or factors as soft weights); PCA of the same rank for comparison.
+
+| input | method (rank chosen on validation) | mean AUC | accuracy | balanced accuracy per disease |
+|---|---|---|---|---|
+| 14 scores | baseline k-means, hard / soft | 0.750 / 0.777 | 47.8% / 48.6% | 69.0% / 68.7% |
+| 14 probabilities | NMF + k-means, soft (r = 8) | 0.758 | 48.2% | 69.0% |
+| 14 probabilities | NMF, largest factor (r = 8) | 0.682 | 38.9% | 64.6% |
+| 14 probabilities | NMF factors as weights (r = 8) | 0.754 | 39.0% | 68.5% |
+| 14 probabilities | PCA + k-means, soft (r = 4) | 0.755 | 48.5% | 68.7% |
+| 224 head parts | NMF + k-means, soft (r = 40) | 0.779 | 47.2% | 69.1% |
+| 224 head parts | **NMF factors as weights (r = 24)** | **0.781** | 39.0% | 65.6% |
+| 224 head parts | PCA + k-means, soft (r = 14) | 0.777 | 47.5% | 69.0% |
+
+- **About the baseline** at best (+0.004 mean AUC, within noise), and the factors-as-weights variant loses accuracy and balanced accuracy (it never predicts "No Finding")
+- **Readable topics** (14 probabilities, r = 6): Effusion + Consolidation, Mass + Nodule + Infiltration, Infiltration + Edema + Cardiomegaly, Atelectasis + Infiltration, Pleural thickening + Fibrosis, Pneumothorax + Emphysema. PCA of the same rank reconstructs slightly better (error 0.241 vs 0.265 at r = 6) but 43% of its basis entries are negative, so its components can't be read as parts
+- Approach 2 with hard clusters is poor: r ≤ 40 clusters are too few
+
+## `cluster12_bias_domain_shift.ipynb` (bias and domain shift, lectures 06 and 07)
+The baseline per group of patients (sex, age band, view AP/PA), with 95% intervals from a bootstrap over test **patients**; what the embeddings encode; naming the clusters with one view's labels; a domain-adversarial network PA → AP.
+
+**Re-run section 3 (per group) and the gaps:** the run below averaged each group's AUC over the findings present in that group, so groups were compared on different findings. The notebook now uses the same findings for every group (≥ 10 positive test x-rays in each: all but Hernia). In a 30-sample check of the fixed version, the AP − PA gaps stay, and the sex and age AUC gaps are within chance.
+
+| test x-rays (baseline, k = 50) | AUC, scores | AUC, k-means hard | AUC, k-means soft | specificity | predicted / real findings |
+|---|---|---|---|---|---|
+| PA (9,387) | 0.797 | 0.755 | 0.780 | 65.7% | 0.87 |
+| AP (11,861) | 0.757 | 0.714 | 0.742 | 59.6% | 0.92 |
+| AP − PA (95% interval) | −0.039 (−0.061, −0.009) | −0.041 (−0.069, −0.019) | −0.038 (−0.059, −0.019) | −6.2% (−7.8, −4.3) | +0.044 (0.004, 0.080) |
+
+- **The baseline is weaker on AP x-rays** (about −0.04 AUC, lower specificity, over-predicts disease). AP x-rays also have more disease (55% "No Finding" vs 63% for PA), so this may be harder cases rather than unfairness: the data can't separate the two
+- **Every input encodes the view:** a logistic regression reads `view=AP` with test AUC 0.97 (14 scores) to 0.999 (self-supervised 384 numbers); the k-means clusters follow the view more than the findings (NMI with view 0.17–0.21, with the 16 classes 0.09–0.10 for the fine-tuned inputs). The self-supervised clusters follow sex most (NMI 0.19, findings 0.04)
+- **Naming the clusters with PA labels only** costs the AP x-rays 0.039 (hard 0.714 → 0.675); naming within each view gives no gain (AP 0.711, PA 0.756)
+
+Domain-adversarial network on the **self-supervised** 384 numbers (no AP label in them): labelled PA source, unlabelled AP target, 3 seeds each:
+
+| | AP test AUC | PA test AUC | AP, k-means 50 named by PA | final domain accuracy | view readable (probe AUC) |
+|---|---|---|---|---|---|
+| no adaptation (λ = 0) | 0.690 | 0.731 | 0.639 | 0.85 | 0.92 |
+| DANN λ = 0.1 | 0.661 | 0.720 | 0.620 | 0.59 | 0.92 |
+| DANN λ = 0.3 | 0.629 | 0.698 | 0.597 | 0.56 | 0.89 |
+| DANN λ = 1 | 0.613 | 0.669 | 0.592 | 0.56 | 0.89 |
+| oracle: AP labels too | 0.734 | 0.746 | 0.618 | 0.80 | 0.99 |
+
+- **Adaptation hurts:** the domain classifier is fooled (accuracy 0.85 → 0.56), but AP AUC falls 0.077 at λ = 1. The view carries real disease information (AP patients are sicker), so hiding it loses information; a new probe still reads the view (AUC 0.89), so the hiding is also incomplete
+- Not comparable with the baseline's 0.714 / 0.742 on AP: the baseline's ViT was fine-tuned with all labels (AP included); this experiment never sees an AP label

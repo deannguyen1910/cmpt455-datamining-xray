@@ -90,3 +90,165 @@
 2026-12-05 17:10:25  FAIL  less black than the 256 copy
 2026-12-05 17:10:25  OK    every x-ray's age in (18, 65) (found 18 to 65)
 2026-12-05 17:10:25  random shown: 00029357_004 00009614_000 00009305_004 00004090_000
+2026-12-06 14:24:13  112,120 x-rays in /tmp/dvn2/data/processed; new copy: /tmp/dvn2/data_512_age18_65/processed at 512 x 512, trim=True, ages (18, 65)
+2026-12-06 14:24:14  patient age (one row per x-ray):
+2026-12-06 14:24:14           count  mean   std  min   25%   50%   75%    max
+2026-12-06 14:24:14  split                                                   
+2026-12-06 14:24:14  test   25596.0  47.0  16.9  1.0  34.0  49.0  59.0  414.0
+2026-12-06 14:24:14  train  86524.0  46.9  16.8  1.0  35.0  49.0  59.0  413.0
+2026-12-06 14:24:14  
+2026-12-06 14:24:14  x-rays per age group:
+2026-12-06 14:24:14  split          test  train     all
+2026-12-06 14:24:14  age                               
+2026-12-06 14:24:14  0-9             212   1191    1403
+2026-12-06 14:24:14  10-19          1170   4251    5421
+2026-12-06 14:24:14  20-29          2924   9874   12798
+2026-12-06 14:24:14  30-39          3984  12329   16313
+2026-12-06 14:24:14  40-49          4691  17040   21731
+2026-12-06 14:24:14  50-59          6533  20873   27406
+2026-12-06 14:24:14  60-69          4330  14942   19272
+2026-12-06 14:24:14  70-79          1496   5145    6641
+2026-12-06 14:24:14  80-89           250    804    1054
+2026-12-06 14:24:14  90-99             2     63      65
+2026-12-06 14:24:14  100+ (wrong)      4     12      16
+2026-12-06 14:24:14  all           25596  86524  112120
+2026-12-06 14:24:14  saved results/preprocess_512_age18_65/age_distribution.csv
+2026-12-06 14:24:14  ages (18, 65): keeping 92,922 of 112,120 x-rays
+2026-12-06 14:24:14           all   kept  share kept
+2026-12-06 14:24:14  split                          
+2026-12-06 14:24:14  train  86524  71674       0.828
+2026-12-06 14:24:14  test   25596  21248       0.830
+2026-12-06 14:24:14  sample seed 103020 (SEED = 103020 shows the same x-rays again)
+2026-12-06 14:24:18  x-rays with any border                    0.316
+2026-12-06 14:24:18  x-rays with more than 20 px               0.130
+2026-12-06 14:24:18  median px trimmed (all sides)             0.000
+2026-12-06 14:24:18  95th percentile px trimmed               43.050
+2026-12-06 14:24:18  smallest share of the area kept           0.795
+2026-12-06 14:24:18  x-rays where a side hit the 40% limit     0.000
+2026-12-06 14:24:18  saved results/preprocess_512_age18_65/trim_sample.csv
+2026-12-06 14:24:18  most trimmed shown: 00019227_000 00017994_001 00027358_008 00005066_039 00002964_000 00009302_027 00021510_000 00007923_002 00024795_000 00006904_000 00029279_008 00022141_021
+2026-12-06 14:24:20  preprocessing 92,922 x-rays into /tmp/dvn2/data_512_age18_65/processed ...
+2026-12-06 14:24:27  112,120 x-rays in /tmp/dvn2/data/processed; new copy: /tmp/dvn2/data_512_age18_65/processed at 512 x 512, trim=True, ages (18, 65)
+2026-12-06 14:24:28  patient age (one row per x-ray):
+2026-12-06 14:24:28           count  mean   std  min   25%   50%   75%    max
+2026-12-06 14:24:28  split                                                   
+2026-12-06 14:24:28  test   25596.0  47.0  16.9  1.0  34.0  49.0  59.0  414.0
+2026-12-06 14:24:28  train  86524.0  46.9  16.8  1.0  35.0  49.0  59.0  413.0
+2026-12-06 14:24:28  
+2026-12-06 14:24:28  x-rays per age group:
+2026-12-06 14:24:28  split          test  train     all
+2026-12-06 14:24:28  age                               
+2026-12-06 14:24:28  0-9             212   1191    1403
+2026-12-06 14:24:28  10-19          1170   4251    5421
+2026-12-06 14:24:28  20-29          2924   9874   12798
+2026-12-06 14:24:28  30-39          3984  12329   16313
+2026-12-06 14:24:28  40-49          4691  17040   21731
+2026-12-06 14:24:28  50-59          6533  20873   27406
+2026-12-06 14:24:28  60-69          4330  14942   19272
+2026-12-06 14:24:28  70-79          1496   5145    6641
+2026-12-06 14:24:28  80-89           250    804    1054
+2026-12-06 14:24:28  90-99             2     63      65
+2026-12-06 14:24:28  100+ (wrong)      4     12      16
+2026-12-06 14:24:28  all           25596  86524  112120
+2026-12-06 14:24:28  saved results/preprocess_512_age18_65/age_distribution.csv
+2026-12-06 14:24:28  ages (18, 65): keeping 92,922 of 112,120 x-rays
+2026-12-06 14:24:28           all   kept  share kept
+2026-12-06 14:24:28  split                          
+2026-12-06 14:24:28  train  86524  71674       0.828
+2026-12-06 14:24:28  test   25596  21248       0.830
+2026-12-06 14:24:28  sample seed 506007 (SEED = 506007 shows the same x-rays again)
+2026-12-06 14:24:32  x-rays with any border                    0.310
+2026-12-06 14:24:32  x-rays with more than 20 px               0.108
+2026-12-06 14:24:32  median px trimmed (all sides)             0.000
+2026-12-06 14:24:32  95th percentile px trimmed               44.000
+2026-12-06 14:24:32  smallest share of the area kept           0.737
+2026-12-06 14:24:32  x-rays where a side hit the 40% limit     0.000
+2026-12-06 14:24:32  saved results/preprocess_512_age18_65/trim_sample.csv
+2026-12-06 14:24:32  most trimmed shown: 00023127_000 00007809_000 00002529_022 00017714_028 00026993_002 00025543_007 00027292_001 00023190_005 00007157_023 00022902_000 00013633_007 00028795_003
+2026-12-06 14:24:34  preprocessing 92,922 x-rays into /tmp/dvn2/data_512_age18_65/processed ...
+2026-12-06 14:24:39  112,120 x-rays in /tmp/dvn2/data/processed; new copy: /tmp/dvn2/data_512_age18_65/processed at 512 x 512, trim=True, ages (18, 65)
+2026-12-06 14:24:40  patient age (one row per x-ray):
+2026-12-06 14:24:40           count  mean   std  min   25%   50%   75%    max
+2026-12-06 14:24:40  split                                                   
+2026-12-06 14:24:40  test   25596.0  47.0  16.9  1.0  34.0  49.0  59.0  414.0
+2026-12-06 14:24:40  train  86524.0  46.9  16.8  1.0  35.0  49.0  59.0  413.0
+2026-12-06 14:24:40  
+2026-12-06 14:24:40  x-rays per age group:
+2026-12-06 14:24:40  split          test  train     all
+2026-12-06 14:24:40  age                               
+2026-12-06 14:24:40  0-9             212   1191    1403
+2026-12-06 14:24:40  10-19          1170   4251    5421
+2026-12-06 14:24:40  20-29          2924   9874   12798
+2026-12-06 14:24:40  30-39          3984  12329   16313
+2026-12-06 14:24:40  40-49          4691  17040   21731
+2026-12-06 14:24:40  50-59          6533  20873   27406
+2026-12-06 14:24:40  60-69          4330  14942   19272
+2026-12-06 14:24:40  70-79          1496   5145    6641
+2026-12-06 14:24:40  80-89           250    804    1054
+2026-12-06 14:24:40  90-99             2     63      65
+2026-12-06 14:24:40  100+ (wrong)      4     12      16
+2026-12-06 14:24:40  all           25596  86524  112120
+2026-12-06 14:24:40  saved results/preprocess_512_age18_65/age_distribution.csv
+2026-12-06 14:24:40  ages (18, 65): keeping 92,922 of 112,120 x-rays
+2026-12-06 14:24:40           all   kept  share kept
+2026-12-06 14:24:40  split                          
+2026-12-06 14:24:40  train  86524  71674       0.828
+2026-12-06 14:24:40  test   25596  21248       0.830
+2026-12-06 14:24:40  sample seed 637676 (SEED = 637676 shows the same x-rays again)
+2026-12-06 14:24:44  x-rays with any border                    0.312
+2026-12-06 14:24:44  x-rays with more than 20 px               0.124
+2026-12-06 14:24:44  median px trimmed (all sides)             0.000
+2026-12-06 14:24:44  95th percentile px trimmed               51.000
+2026-12-06 14:24:44  smallest share of the area kept           0.768
+2026-12-06 14:24:44  x-rays where a side hit the 40% limit     0.000
+2026-12-06 14:24:44  saved results/preprocess_512_age18_65/trim_sample.csv
+2026-12-06 14:24:44  most trimmed shown: 00021845_006 00008522_008 00008741_006 00022851_001 00009302_018 00004893_009 00028501_000 00025238_017 00010165_000 00002482_000 00029464_011 00000231_000
+2026-12-06 14:24:47  preprocessing 92,922 x-rays into /tmp/dvn2/data_512_age18_65/processed ...
+2026-12-06 14:30:06  done in 5.8 min
+2026-12-06 14:30:12  files by size and mode:
+2026-12-06 14:30:12  512x512 L    92922
+2026-12-06 14:30:14  brightness on 500 x-rays:
+2026-12-06 14:30:14        old mean  old black share  new mean  new black share
+2026-12-06 14:30:14  mean     0.577            0.051     0.576            0.054
+2026-12-06 14:30:14  50%      0.570            0.039     0.567            0.043
+2026-12-06 14:30:14  max      0.809            0.243     0.808            0.243
+2026-12-06 14:30:14  saved results/preprocess_512_age18_65/brightness_sample.csv
+2026-12-06 14:30:14  OK    exactly the x-rays aged (18, 65), same splits and file names as the 256 copy
+2026-12-06 14:30:14  OK    92,922 x-rays (train 71,674, test 21,248)
+2026-12-06 14:30:14  OK    every file is 512 x 512 grayscale (L)
+2026-12-06 14:30:14  OK    mean brightness close to the 256 copy (within 0.05)
+2026-12-06 14:30:14  FAIL  less black than the 256 copy
+2026-12-06 14:30:14  OK    every x-ray's age in (18, 65) (found 18 to 65)
+2026-12-06 14:30:14  random shown: 00007670_018 00017847_001 00014106_018 00027438_000
+2026-12-06 14:30:22  done in 5.8 min
+2026-12-06 14:30:28  files by size and mode:
+2026-12-06 14:30:28  512x512 L    92922
+2026-12-06 14:30:29  brightness on 500 x-rays:
+2026-12-06 14:30:29        old mean  old black share  new mean  new black share
+2026-12-06 14:30:29  mean     0.573            0.053     0.572            0.055
+2026-12-06 14:30:29  50%      0.560            0.039     0.560            0.044
+2026-12-06 14:30:29  max      0.801            0.268     0.772            0.212
+2026-12-06 14:30:29  saved results/preprocess_512_age18_65/brightness_sample.csv
+2026-12-06 14:30:29  OK    exactly the x-rays aged (18, 65), same splits and file names as the 256 copy
+2026-12-06 14:30:29  OK    92,922 x-rays (train 71,674, test 21,248)
+2026-12-06 14:30:29  OK    every file is 512 x 512 grayscale (L)
+2026-12-06 14:30:29  OK    mean brightness close to the 256 copy (within 0.05)
+2026-12-06 14:30:29  FAIL  less black than the 256 copy
+2026-12-06 14:30:29  OK    every x-ray's age in (18, 65) (found 18 to 65)
+2026-12-06 14:30:29  random shown: 00018871_000 00021201_029 00016293_007 00028271_003
+2026-12-06 14:30:31  done in 5.7 min
+2026-12-06 14:30:47  files by size and mode:
+2026-12-06 14:30:47  512x512 L    92922
+2026-12-06 14:30:49  brightness on 500 x-rays:
+2026-12-06 14:30:49        old mean  old black share  new mean  new black share
+2026-12-06 14:30:49  mean     0.578            0.052     0.576            0.054
+2026-12-06 14:30:49  50%      0.570            0.042     0.569            0.044
+2026-12-06 14:30:49  max      0.742            0.270     0.742            0.252
+2026-12-06 14:30:49  saved results/preprocess_512_age18_65/brightness_sample.csv
+2026-12-06 14:30:49  OK    exactly the x-rays aged (18, 65), same splits and file names as the 256 copy
+2026-12-06 14:30:49  OK    92,922 x-rays (train 71,674, test 21,248)
+2026-12-06 14:30:49  OK    every file is 512 x 512 grayscale (L)
+2026-12-06 14:30:49  OK    mean brightness close to the 256 copy (within 0.05)
+2026-12-06 14:30:49  FAIL  less black than the 256 copy
+2026-12-06 14:30:49  OK    every x-ray's age in (18, 65) (found 18 to 65)
+2026-12-06 14:30:49  random shown: 00016191_013 00026828_007 00015394_000 00010165_000

@@ -1,0 +1,145 @@
+2026-12-06 14:48:33  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 14:48:33  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 14:49:43  saved results/cluster9_semi_supervised/baseline_reference.csv
+2026-12-06 14:49:46  saved results/cluster9_semi_supervised/constraints.csv
+2026-12-06 14:51:17  384 numbers (self-supervised): plain k-means 91 s
+2026-12-06 14:51:21  384 numbers (self-supervised), labels 1%, w=0.5: 5 iterations, 3 s, validation mean AUC of the 14 findings 0.6438
+2026-12-06 14:51:41  384 numbers (self-supervised), labels 1%, w=2.0: 30 iterations, 21 s, validation mean AUC of the 14 findings 0.6448
+2026-12-06 14:51:57  384 numbers (self-supervised), labels 1%, w=8.0: 23 iterations, 16 s, validation mean AUC of the 14 findings 0.6443
+2026-12-06 14:52:05  384 numbers (self-supervised), labels 5%, w=0.5: 12 iterations, 9 s, validation mean AUC of the 14 findings 0.6444
+2026-12-06 14:52:27  384 numbers (self-supervised), labels 5%, w=2.0: 33 iterations, 22 s, validation mean AUC of the 14 findings 0.6441
+2026-12-06 14:52:49  384 numbers (self-supervised), labels 5%, w=8.0: 39 iterations, 22 s, validation mean AUC of the 14 findings 0.6407
+2026-12-06 14:52:55  384 numbers (self-supervised), labels 20%, w=0.5: 10 iterations, 6 s, validation mean AUC of the 14 findings 0.6440
+2026-12-06 14:53:14  384 numbers (self-supervised), labels 20%, w=2.0: 27 iterations, 19 s, validation mean AUC of the 14 findings 0.6456
+2026-12-06 14:53:27  384 numbers (self-supervised), labels 20%, w=8.0: 24 iterations, 13 s, validation mean AUC of the 14 findings 0.6443
+2026-12-06 14:53:33  384 numbers (self-supervised), labels 100%, w=0.5: 10 iterations, 6 s, validation mean AUC of the 14 findings 0.6449
+2026-12-06 14:53:45  384 numbers (self-supervised), labels 100%, w=2.0: 19 iterations, 11 s, validation mean AUC of the 14 findings 0.6169
+2026-12-06 14:53:46  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 14:53:46  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 14:53:55  saved results/cluster9_semi_supervised/baseline_reference.csv
+2026-12-06 14:53:55  saved results/cluster9_semi_supervised/constraints.csv
+2026-12-06 14:53:56  384 numbers (self-supervised), labels 100%, w=8.0: 18 iterations, 12 s, validation mean AUC of the 14 findings 0.6139
+2026-12-06 14:53:59  384 numbers (self-supervised), patients, w=0.5: 5 iterations, 3 s, validation mean AUC of the 14 findings 0.6394
+2026-12-06 14:54:02  384 numbers (self-supervised): plain k-means 7 s
+2026-12-06 14:54:02  384 numbers (self-supervised), patients, w=2.0: 5 iterations, 3 s, validation mean AUC of the 14 findings 0.6371
+2026-12-06 14:54:04  384 numbers (self-supervised), labels 1%, w=0.5: 5 iterations, 2 s, validation mean AUC of the 14 findings 0.6438
+2026-12-06 14:54:05  384 numbers (self-supervised), patients, w=8.0: 5 iterations, 3 s, validation mean AUC of the 14 findings 0.6363
+2026-12-06 14:54:08  384 numbers (self-supervised), patients + labels 5%, w=0.5: 5 iterations, 3 s, validation mean AUC of the 14 findings 0.6383
+2026-12-06 14:54:11  384 numbers (self-supervised), patients + labels 5%, w=2.0: 6 iterations, 3 s, validation mean AUC of the 14 findings 0.6363
+2026-12-06 14:54:11  384 numbers (self-supervised), labels 1%, w=2.0: 30 iterations, 7 s, validation mean AUC of the 14 findings 0.6448
+2026-12-06 14:54:16  384 numbers (self-supervised), patients + labels 5%, w=8.0: 13 iterations, 5 s, validation mean AUC of the 14 findings 0.6386
+2026-12-06 14:54:17  384 numbers (self-supervised), labels 1%, w=8.0: 23 iterations, 6 s, validation mean AUC of the 14 findings 0.6443
+2026-12-06 14:54:18  14 scores (fine-tuned): plain k-means 2 s
+2026-12-06 14:54:20  14 scores (fine-tuned), labels 1%, w=0.5: 3 iterations, 1 s, validation mean AUC of the 14 findings 0.7743
+2026-12-06 14:54:20  384 numbers (self-supervised), labels 5%, w=0.5: 12 iterations, 3 s, validation mean AUC of the 14 findings 0.6444
+2026-12-06 14:54:24  14 scores (fine-tuned), labels 1%, w=2.0: 39 iterations, 4 s, validation mean AUC of the 14 findings 0.7736
+2026-12-06 14:54:28  14 scores (fine-tuned), labels 1%, w=8.0: 43 iterations, 4 s, validation mean AUC of the 14 findings 0.7729
+2026-12-06 14:54:28  384 numbers (self-supervised), labels 5%, w=2.0: 33 iterations, 8 s, validation mean AUC of the 14 findings 0.6441
+2026-12-06 14:54:29  14 scores (fine-tuned), labels 5%, w=0.5: 5 iterations, 1 s, validation mean AUC of the 14 findings 0.7740
+2026-12-06 14:54:34  14 scores (fine-tuned), labels 5%, w=2.0: 46 iterations, 5 s, validation mean AUC of the 14 findings 0.7617
+2026-12-06 14:54:39  384 numbers (self-supervised), labels 5%, w=8.0: 39 iterations, 10 s, validation mean AUC of the 14 findings 0.6407
+2026-12-06 14:54:40  14 scores (fine-tuned), labels 5%, w=8.0: 50 iterations, 6 s, validation mean AUC of the 14 findings 0.7717
+2026-12-06 14:54:42  384 numbers (self-supervised), labels 20%, w=0.5: 10 iterations, 3 s, validation mean AUC of the 14 findings 0.6440
+2026-12-06 14:54:42  14 scores (fine-tuned), labels 20%, w=0.5: 13 iterations, 2 s, validation mean AUC of the 14 findings 0.7635
+2026-12-06 14:54:49  384 numbers (self-supervised), labels 20%, w=2.0: 27 iterations, 7 s, validation mean AUC of the 14 findings 0.6456
+2026-12-06 14:54:49  14 scores (fine-tuned), labels 20%, w=2.0: 47 iterations, 7 s, validation mean AUC of the 14 findings 0.7628
+2026-12-06 14:54:55  14 scores (fine-tuned), labels 20%, w=8.0: 50 iterations, 6 s, validation mean AUC of the 14 findings 0.7638
+2026-12-06 14:54:55  384 numbers (self-supervised), labels 20%, w=8.0: 24 iterations, 6 s, validation mean AUC of the 14 findings 0.6443
+2026-12-06 14:54:59  384 numbers (self-supervised), labels 100%, w=0.5: 10 iterations, 3 s, validation mean AUC of the 14 findings 0.6449
+2026-12-06 14:55:02  14 scores (fine-tuned), labels 100%, w=0.5: 48 iterations, 7 s, validation mean AUC of the 14 findings 0.7280
+2026-12-06 14:55:05  14 scores (fine-tuned), labels 100%, w=2.0: 17 iterations, 3 s, validation mean AUC of the 14 findings 0.7400
+2026-12-06 14:55:05  384 numbers (self-supervised), labels 100%, w=2.0: 19 iterations, 6 s, validation mean AUC of the 14 findings 0.6169
+2026-12-06 14:55:08  14 scores (fine-tuned), labels 100%, w=8.0: 18 iterations, 3 s, validation mean AUC of the 14 findings 0.7435
+2026-12-06 14:55:09  14 scores (fine-tuned), patients, w=0.5: 9 iterations, 2 s, validation mean AUC of the 14 findings 0.7632
+2026-12-06 14:55:10  384 numbers (self-supervised), labels 100%, w=8.0: 18 iterations, 6 s, validation mean AUC of the 14 findings 0.6139
+2026-12-06 14:55:11  14 scores (fine-tuned), patients, w=2.0: 6 iterations, 1 s, validation mean AUC of the 14 findings 0.7766
+2026-12-06 14:55:12  14 scores (fine-tuned), patients, w=8.0: 5 iterations, 1 s, validation mean AUC of the 14 findings 0.7734
+2026-12-06 14:55:12  384 numbers (self-supervised), patients, w=0.5: 5 iterations, 2 s, validation mean AUC of the 14 findings 0.6394
+2026-12-06 14:55:13  14 scores (fine-tuned), patients + labels 5%, w=0.5: 9 iterations, 2 s, validation mean AUC of the 14 findings 0.7746
+2026-12-06 14:55:14  384 numbers (self-supervised), patients, w=2.0: 5 iterations, 2 s, validation mean AUC of the 14 findings 0.6371
+2026-12-06 14:55:16  384 numbers (self-supervised), patients, w=8.0: 5 iterations, 2 s, validation mean AUC of the 14 findings 0.6363
+2026-12-06 14:55:16  14 scores (fine-tuned), patients + labels 5%, w=2.0: 12 iterations, 2 s, validation mean AUC of the 14 findings 0.7761
+2026-12-06 14:55:17  384 numbers (self-supervised), patients + labels 5%, w=0.5: 5 iterations, 2 s, validation mean AUC of the 14 findings 0.6383
+2026-12-06 14:55:17  14 scores (fine-tuned), patients + labels 5%, w=8.0: 9 iterations, 2 s, validation mean AUC of the 14 findings 0.7726
+2026-12-06 14:55:17  saved results/cluster9_semi_supervised/validation_grid.csv
+2026-12-06 14:55:18  saved results/cluster9_semi_supervised/violations.csv
+2026-12-06 14:55:20  384 numbers (self-supervised), patients + labels 5%, w=2.0: 6 iterations, 2 s, validation mean AUC of the 14 findings 0.6363
+2026-12-06 14:55:23  384 numbers (self-supervised), patients + labels 5%, w=8.0: 13 iterations, 4 s, validation mean AUC of the 14 findings 0.6386
+2026-12-06 14:55:24  14 scores (fine-tuned): plain k-means 1 s
+2026-12-06 14:55:25  14 scores (fine-tuned), labels 1%, w=0.5: 4 iterations, 1 s, validation mean AUC of the 14 findings 0.7741
+2026-12-06 14:55:30  14 scores (fine-tuned), labels 1%, w=2.0: 50 iterations, 5 s, validation mean AUC of the 14 findings 0.7622
+2026-12-06 14:55:31  saved results/cluster9_semi_supervised/test.csv
+2026-12-06 14:55:33  14 scores (fine-tuned), labels 1%, w=8.0: 50 iterations, 3 s, validation mean AUC of the 14 findings 0.7623
+2026-12-06 14:55:34  14 scores (fine-tuned), labels 5%, w=0.5: 8 iterations, 1 s, validation mean AUC of the 14 findings 0.7734
+2026-12-06 14:55:39  14 scores (fine-tuned), labels 5%, w=2.0: 46 iterations, 4 s, validation mean AUC of the 14 findings 0.7624
+2026-12-06 14:55:43  14 scores (fine-tuned), labels 5%, w=8.0: 49 iterations, 4 s, validation mean AUC of the 14 findings 0.7626
+2026-12-06 14:55:44  14 scores (fine-tuned), labels 20%, w=0.5: 13 iterations, 1 s, validation mean AUC of the 14 findings 0.7628
+2026-12-06 14:55:47  14 scores (fine-tuned), labels 20%, w=2.0: 29 iterations, 2 s, validation mean AUC of the 14 findings 0.7750
+2026-12-06 14:55:51  14 scores (fine-tuned), labels 20%, w=8.0: 50 iterations, 4 s, validation mean AUC of the 14 findings 0.7649
+2026-12-06 14:55:56  14 scores (fine-tuned), labels 100%, w=0.5: 50 iterations, 5 s, validation mean AUC of the 14 findings 0.7296
+2026-12-06 14:55:58  14 scores (fine-tuned), labels 100%, w=2.0: 19 iterations, 2 s, validation mean AUC of the 14 findings 0.7398
+2026-12-06 14:56:00  14 scores (fine-tuned), labels 100%, w=8.0: 16 iterations, 2 s, validation mean AUC of the 14 findings 0.7329
+2026-12-06 14:56:01  14 scores (fine-tuned), patients, w=0.5: 10 iterations, 1 s, validation mean AUC of the 14 findings 0.7735
+2026-12-06 14:56:02  14 scores (fine-tuned), patients, w=2.0: 5 iterations, 1 s, validation mean AUC of the 14 findings 0.7761
+2026-12-06 14:56:03  14 scores (fine-tuned), patients, w=8.0: 6 iterations, 1 s, validation mean AUC of the 14 findings 0.7715
+2026-12-06 14:56:04  14 scores (fine-tuned), patients + labels 5%, w=0.5: 9 iterations, 1 s, validation mean AUC of the 14 findings 0.7739
+2026-12-06 14:56:05  14 scores (fine-tuned), patients + labels 5%, w=2.0: 11 iterations, 1 s, validation mean AUC of the 14 findings 0.7738
+2026-12-06 14:56:06  14 scores (fine-tuned), patients + labels 5%, w=8.0: 8 iterations, 1 s, validation mean AUC of the 14 findings 0.7712
+2026-12-06 14:56:06  saved results/cluster9_semi_supervised/validation_grid.csv
+2026-12-06 14:56:09  saved results/cluster9_semi_supervised/violations.csv
+2026-12-06 14:56:17  saved results/cluster9_semi_supervised/test.csv
+2026-12-06 15:10:22  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 15:10:22  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 15:10:31  saved results/cluster9_semi_supervised/baseline_reference.csv
+2026-12-06 15:10:32  saved results/cluster9_semi_supervised/constraints.csv
+2026-12-06 15:10:38  384 numbers (self-supervised): plain k-means 7 s
+2026-12-06 15:10:40  384 numbers (self-supervised), labels 1%, w=0.5: 5 iterations, 2 s, validation mean AUC of the 14 findings 0.6438
+2026-12-06 15:10:47  384 numbers (self-supervised), labels 1%, w=2.0: 30 iterations, 7 s, validation mean AUC of the 14 findings 0.6448
+2026-12-06 15:10:53  384 numbers (self-supervised), labels 1%, w=8.0: 23 iterations, 5 s, validation mean AUC of the 14 findings 0.6443
+2026-12-06 15:10:56  384 numbers (self-supervised), labels 5%, w=0.5: 12 iterations, 3 s, validation mean AUC of the 14 findings 0.6444
+2026-12-06 15:11:04  384 numbers (self-supervised), labels 5%, w=2.0: 33 iterations, 8 s, validation mean AUC of the 14 findings 0.6441
+2026-12-06 15:11:13  384 numbers (self-supervised), labels 5%, w=8.0: 39 iterations, 9 s, validation mean AUC of the 14 findings 0.6407
+2026-12-06 15:11:15  384 numbers (self-supervised), labels 20%, w=0.5: 10 iterations, 3 s, validation mean AUC of the 14 findings 0.6440
+2026-12-06 15:11:22  384 numbers (self-supervised), labels 20%, w=2.0: 27 iterations, 7 s, validation mean AUC of the 14 findings 0.6456
+2026-12-06 15:11:28  384 numbers (self-supervised), labels 20%, w=8.0: 24 iterations, 6 s, validation mean AUC of the 14 findings 0.6443
+2026-12-06 15:11:31  384 numbers (self-supervised), labels 100%, w=0.5: 10 iterations, 3 s, validation mean AUC of the 14 findings 0.6449
+2026-12-06 15:11:36  384 numbers (self-supervised), labels 100%, w=2.0: 19 iterations, 6 s, validation mean AUC of the 14 findings 0.6169
+2026-12-06 15:11:42  384 numbers (self-supervised), labels 100%, w=8.0: 18 iterations, 5 s, validation mean AUC of the 14 findings 0.6139
+2026-12-06 15:11:43  384 numbers (self-supervised), patients, w=0.5: 5 iterations, 1 s, validation mean AUC of the 14 findings 0.6394
+2026-12-06 15:11:45  384 numbers (self-supervised), patients, w=2.0: 5 iterations, 2 s, validation mean AUC of the 14 findings 0.6371
+2026-12-06 15:11:46  384 numbers (self-supervised), patients, w=8.0: 5 iterations, 2 s, validation mean AUC of the 14 findings 0.6363
+2026-12-06 15:11:48  384 numbers (self-supervised), patients + labels 5%, w=0.5: 5 iterations, 2 s, validation mean AUC of the 14 findings 0.6383
+2026-12-06 15:11:50  384 numbers (self-supervised), patients + labels 5%, w=2.0: 6 iterations, 2 s, validation mean AUC of the 14 findings 0.6363
+2026-12-06 15:11:53  384 numbers (self-supervised), patients + labels 5%, w=8.0: 13 iterations, 3 s, validation mean AUC of the 14 findings 0.6386
+2026-12-06 15:11:54  14 scores (fine-tuned): plain k-means 1 s
+2026-12-06 15:11:55  14 scores (fine-tuned), labels 1%, w=0.5: 5 iterations, 1 s, validation mean AUC of the 14 findings 0.7740
+2026-12-06 15:11:58  14 scores (fine-tuned), labels 1%, w=2.0: 50 iterations, 3 s, validation mean AUC of the 14 findings 0.7627
+2026-12-06 15:12:03  14 scores (fine-tuned), labels 1%, w=8.0: 50 iterations, 5 s, validation mean AUC of the 14 findings 0.7625
+2026-12-06 15:12:04  14 scores (fine-tuned), labels 5%, w=0.5: 6 iterations, 1 s, validation mean AUC of the 14 findings 0.7731
+2026-12-06 15:12:08  14 scores (fine-tuned), labels 5%, w=2.0: 45 iterations, 4 s, validation mean AUC of the 14 findings 0.7625
+2026-12-06 15:12:12  14 scores (fine-tuned), labels 5%, w=8.0: 46 iterations, 4 s, validation mean AUC of the 14 findings 0.7629
+2026-12-06 15:12:14  14 scores (fine-tuned), labels 20%, w=0.5: 13 iterations, 2 s, validation mean AUC of the 14 findings 0.7630
+2026-12-06 15:12:18  14 scores (fine-tuned), labels 20%, w=2.0: 32 iterations, 3 s, validation mean AUC of the 14 findings 0.7756
+2026-12-06 15:12:21  14 scores (fine-tuned), labels 20%, w=8.0: 35 iterations, 4 s, validation mean AUC of the 14 findings 0.7636
+2026-12-06 15:12:27  14 scores (fine-tuned), labels 100%, w=0.5: 50 iterations, 6 s, validation mean AUC of the 14 findings 0.7297
+2026-12-06 15:12:29  14 scores (fine-tuned), labels 100%, w=2.0: 19 iterations, 2 s, validation mean AUC of the 14 findings 0.7399
+2026-12-06 15:12:31  14 scores (fine-tuned), labels 100%, w=8.0: 14 iterations, 2 s, validation mean AUC of the 14 findings 0.7333
+2026-12-06 15:12:33  14 scores (fine-tuned), patients, w=0.5: 9 iterations, 1 s, validation mean AUC of the 14 findings 0.7742
+2026-12-06 15:12:33  14 scores (fine-tuned), patients, w=2.0: 5 iterations, 1 s, validation mean AUC of the 14 findings 0.7765
+2026-12-06 15:12:34  14 scores (fine-tuned), patients, w=8.0: 6 iterations, 1 s, validation mean AUC of the 14 findings 0.7714
+2026-12-06 15:12:35  14 scores (fine-tuned), patients + labels 5%, w=0.5: 8 iterations, 1 s, validation mean AUC of the 14 findings 0.7737
+2026-12-06 15:12:37  14 scores (fine-tuned), patients + labels 5%, w=2.0: 11 iterations, 1 s, validation mean AUC of the 14 findings 0.7746
+2026-12-06 15:12:38  14 scores (fine-tuned), patients + labels 5%, w=8.0: 8 iterations, 1 s, validation mean AUC of the 14 findings 0.7710
+2026-12-06 15:12:38  saved results/cluster9_semi_supervised/validation_grid.csv
+2026-12-06 15:12:41  saved results/cluster9_semi_supervised/violations.csv
+2026-12-06 15:12:49  saved results/cluster9_semi_supervised/test.csv
+2026-12-06 15:13:09  384 numbers (self-supervised), labels 1%: RCA (shrinkage 0.5) + k-means, test mean AUC of the 14 findings 0.6495
+2026-12-06 15:13:27  384 numbers (self-supervised), labels 5%: RCA (shrinkage 0.5) + k-means, test mean AUC of the 14 findings 0.6528
+2026-12-06 15:13:45  384 numbers (self-supervised), labels 20%: RCA (shrinkage 0.1) + k-means, test mean AUC of the 14 findings 0.6451
+2026-12-06 15:14:02  384 numbers (self-supervised), labels 100%: RCA (shrinkage 0.1) + k-means, test mean AUC of the 14 findings 0.6499
+2026-12-06 15:14:06  14 scores (fine-tuned), labels 1%: RCA (shrinkage 0.5) + k-means, test mean AUC of the 14 findings 0.7489
+2026-12-06 15:14:10  14 scores (fine-tuned), labels 5%: RCA (shrinkage 0.5) + k-means, test mean AUC of the 14 findings 0.7511
+2026-12-06 15:14:15  14 scores (fine-tuned), labels 20%: RCA (shrinkage 0.5) + k-means, test mean AUC of the 14 findings 0.7516
+2026-12-06 15:14:19  14 scores (fine-tuned), labels 100%: RCA (shrinkage 0.1) + k-means, test mean AUC of the 14 findings 0.7453
+2026-12-06 15:14:19  saved results/cluster9_semi_supervised/rca_validation.csv
+2026-12-06 15:14:19  saved results/cluster9_semi_supervised/rca.csv

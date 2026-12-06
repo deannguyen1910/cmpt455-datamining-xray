@@ -1,0 +1,707 @@
+,itemset,size,count,support,closed,maximal
+0,view=PA,1,39130,0.6456882611134946,True,False
+1,No Finding,1,36311,0.5991716445001816,True,False
+2,sex=M,1,33491,0.5526385267812943,True,False
+3,sex=F,1,27111,0.4473614732187057,True,False
+4,age=51-65,1,25227,0.41627339031715127,True,False
+5,view=AP,1,21472,0.3543117388865054,True,False
+6,age=36-50,1,20559,0.3392462294973763,True,False
+7,age=18-35,1,14816,0.24448038018547244,True,False
+8,Infiltration,1,9054,0.14940100986766114,True,False
+9,Effusion,1,5847,0.09648196429160753,True,False
+10,Atelectasis,1,5659,0.09337975644368172,True,False
+11,Nodule,1,3314,0.05468466387247946,True,False
+12,Mass,1,2774,0.045774066862479784,True,False
+13,Consolidation,1,1932,0.03188013596910993,True,False
+14,Pneumothorax,1,1783,0.029421471238572985,True,False
+15,Pleural_Thickening,1,1435,0.02367908649879542,True,False
+16,Cardiomegaly,1,1137,0.018761757037721528,True,False
+17,Edema,1,1030,0.016996138741295668,True,False
+18,Fibrosis,1,894,0.014751988383221675,True,False
+19,Emphysema,1,877,0.014471469588462427,True,False
+20,Pneumonia,1,586,0.009669647866407049,True,False
+21,No Finding + view=PA,2,24612,0.40612521038909605,True,False
+22,sex=M + view=PA,2,21102,0.3482063298240982,True,False
+23,No Finding + sex=M,2,19948,0.3291640539916174,True,False
+24,sex=F + view=PA,2,18028,0.2974819312893964,True,False
+25,age=51-65 + view=PA,2,16398,0.2705851292036566,True,False
+26,No Finding + sex=F,2,16363,0.2700075905085641,True,False
+27,age=51-65 + sex=M,2,14436,0.2382099600673245,True,False
+28,No Finding + age=51-65,2,14273,0.23552027985875054,True,False
+29,age=36-50 + view=PA,2,13610,0.22458004686313984,True,False
+30,No Finding + age=36-50,2,12728,0.21002607174680704,True,False
+31,sex=M + view=AP,2,12389,0.20443219695719614,True,False
+32,No Finding + view=AP,2,11699,0.19304643411108544,True,False
+33,age=36-50 + sex=M,2,10919,0.18017557176330815,True,False
+34,age=51-65 + sex=F,2,10791,0.17806343024982674,True,False
+35,age=36-50 + sex=F,2,9640,0.15907065773406817,True,False
+36,No Finding + age=18-35,2,9310,0.15362529289462393,True,False
+37,age=18-35 + view=PA,2,9122,0.15052308504669812,True,False
+38,sex=F + view=AP,2,9083,0.14987954192930927,True,False
+39,age=51-65 + view=AP,2,8829,0.14568826111349462,True,False
+40,age=18-35 + sex=M,2,8136,0.1342529949506617,True,False
+41,age=36-50 + view=AP,2,6949,0.11466618263423649,True,False
+42,age=18-35 + sex=F,2,6680,0.11022738523481074,True,False
+43,age=18-35 + view=AP,2,5694,0.0939572951387743,True,False
+44,Infiltration + sex=M,2,5052,0.08336358536021914,True,False
+45,Infiltration + view=PA,2,4946,0.08161446816936735,True,False
+46,Infiltration + view=AP,2,4108,0.06778654169829379,True,False
+47,Infiltration + sex=F,2,4002,0.066037424507442,True,False
+48,Infiltration + age=51-65,2,3654,0.060295039767664434,True,False
+49,Atelectasis + sex=M,2,3391,0.05595524900168311,True,False
+50,Effusion + view=PA,2,3288,0.05425563512755355,True,False
+51,Effusion + sex=M,2,3136,0.05174746708029438,True,False
+52,Infiltration + age=36-50,2,3029,0.04998184878386852,True,False
+53,Atelectasis + view=PA,2,2989,0.04932180456090558,True,False
+54,Effusion + age=51-65,2,2828,0.04666512656347975,True,False
+55,Atelectasis + age=51-65,2,2811,0.046384607768720505,True,False
+56,Effusion + sex=F,2,2711,0.04473449721131316,True,False
+57,Atelectasis + view=AP,2,2670,0.04405795188277615,True,False
+58,Effusion + view=AP,2,2559,0.04222632916405399,True,False
+59,Infiltration + age=18-35,2,2371,0.039124121316128184,True,False
+60,Nodule + view=PA,2,2300,0.037952542820368966,True,False
+61,Atelectasis + sex=F,2,2268,0.037424507441998614,True,False
+62,Nodule + sex=M,2,1942,0.032045147024850666,True,False
+63,Mass + view=PA,2,1819,0.03001551103923963,True,False
+64,Atelectasis + age=36-50,2,1809,0.029850499983498896,True,False
+65,Effusion + age=36-50,2,1758,0.029008943599221147,True,False
+66,Mass + sex=M,2,1716,0.028315897165110064,True,False
+67,Effusion + Infiltration,2,1618,0.026698788818850863,True,False
+68,Nodule + age=51-65,2,1587,0.026187254546054587,True,False
+69,Atelectasis + Infiltration,2,1413,0.023316062176165803,True,False
+70,Atelectasis + Effusion,2,1391,0.022953037853536185,True,False
+71,Nodule + sex=F,2,1372,0.022639516847628792,True,False
+72,Mass + age=51-65,2,1287,0.021236922873832546,True,False
+73,Pneumothorax + view=PA,2,1284,0.021187419557110326,True,False
+74,Effusion + age=18-35,2,1261,0.020807894128906636,True,False
+75,Consolidation + view=AP,2,1162,0.019174284677073362,True,False
+76,Pleural_Thickening + view=PA,2,1134,0.018712253720999307,True,False
+77,Consolidation + sex=M,2,1094,0.01805220949803637,True,False
+78,Mass + sex=F,2,1058,0.017458169697369724,True,False
+79,Atelectasis + age=18-35,2,1039,0.017144648691462327,True,False
+80,Nodule + age=36-50,2,1038,0.017128147585888254,True,False
+81,Nodule + view=AP,2,1014,0.016732121052110492,True,False
+82,Mass + view=AP,2,955,0.015758555823240157,True,False
+83,Pneumothorax + sex=F,2,929,0.015329527078314246,True,False
+84,Edema + view=AP,2,869,0.014339460743869839,True,False
+85,Pneumothorax + sex=M,2,854,0.014091944160258737,True,False
+86,Pleural_Thickening + sex=M,2,849,0.01400943863238837,True,False
+87,Mass + age=36-50,2,846,0.01395993531566615,True,False
+88,Consolidation + sex=F,2,838,0.013827926471073561,True,False
+89,Consolidation + age=51-65,2,792,0.013068875614666183,True,False
+90,Fibrosis + view=PA,2,784,0.012936866770073595,True,False
+91,Cardiomegaly + view=PA,2,775,0.012788356819906933,True,False
+92,Consolidation + view=PA,2,770,0.012705851292036566,True,False
+93,Pneumothorax + age=51-65,2,766,0.012639846869740273,True,False
+94,Pleural_Thickening + age=51-65,2,729,0.012029305963499555,True,False
+95,Infiltration + Nodule,2,725,0.01196330154120326,True,False
+96,Nodule + age=18-35,2,689,0.011369261740536617,True,False
+97,Cardiomegaly + sex=F,2,649,0.010709217517573677,True,False
+98,Mass + age=18-35,2,641,0.01057720867298109,True,False
+99,Consolidation + age=36-50,2,624,0.01029668987822184,True,False
+100,Pleural_Thickening + sex=F,2,586,0.009669647866407049,True,False
+101,Emphysema + sex=M,2,575,0.009488135705092242,True,False
+102,Pneumothorax + age=36-50,2,562,0.009273621332629286,True,False
+103,Effusion + Mass,2,556,0.009174614699184845,True,False
+104,Consolidation + Effusion,2,552,0.009108610276888552,True,False
+105,Edema + sex=F,2,521,0.008597076004092274,True,False
+106,Infiltration + Mass,2,521,0.008597076004092274,True,False
+107,Emphysema + view=PA,2,517,0.00853107158179598,True,False
+108,Consolidation + age=18-35,2,516,0.008514570476221906,True,False
+109,Edema + sex=M,2,509,0.008399062737203393,True,False
+110,Atelectasis + Consolidation,2,505,0.0083330583149071,True,False
+111,Consolidation + Infiltration,2,504,0.008316557209333025,True,False
+112,Pneumothorax + view=AP,2,499,0.008234051681462658,True,False
+113,Cardiomegaly + sex=M,2,488,0.00805253952014785,True,False
+114,Emphysema + age=51-65,2,487,0.008036038414573777,True,False
+115,Cardiomegaly + age=51-65,2,481,0.007937031781129335,True,False
+116,Fibrosis + sex=M,2,467,0.007706016303092307,True,False
+117,Pneumothorax + age=18-35,2,455,0.007508003036203426,True,False
+118,Fibrosis + age=51-65,2,440,0.007260486452592324,True,False
+119,Edema + Infiltration,2,436,0.00719448203029603,True,False
+120,Edema + age=51-65,2,428,0.007062473185703442,True,False
+121,Fibrosis + sex=F,2,427,0.007045972080129369,True,False
+122,Effusion + Nodule,2,426,0.007029470974555295,True,False
+123,Mass + Nodule,2,426,0.007029470974555295,True,False
+124,Pleural_Thickening + age=36-50,2,422,0.006963466552259001,True,False
+125,Cardiomegaly + Effusion,2,394,0.006501435596184944,True,False
+126,Cardiomegaly + age=36-50,2,371,0.006121910167981255,True,False
+127,Cardiomegaly + view=AP,2,362,0.005973400217814594,True,False
+128,Emphysema + view=AP,2,360,0.005940398006666446,True,False
+129,Effusion + Pleural_Thickening,2,357,0.005890894689944227,True,False
+130,Edema + age=36-50,2,346,0.005709382528629418,True,False
+131,Pneumonia + sex=M,2,339,0.005593874789610904,True,False
+132,Atelectasis + Mass,2,329,0.005428863733870169,True,False
+133,Pneumonia + view=PA,2,320,0.005280353783703508,True,False
+134,Fibrosis + age=36-50,2,304,0.005016336094518333,True,False
+135,Emphysema + sex=F,2,302,0.0049833338833701855,True,False
+136,Pleural_Thickening + view=AP,2,301,0.004966832777796112,True,False
+137,Atelectasis + Nodule,2,292,0.004818322827629451,True,False
+138,Effusion + Pneumothorax,2,290,0.004785320616481304,True,False
+139,Cardiomegaly + age=18-35,2,285,0.004702815088610937,True,False
+140,Pleural_Thickening + age=18-35,2,284,0.004686313983036864,True,False
+141,Pneumonia + view=AP,2,266,0.004389294082703541,True,False
+142,Infiltration + Pleural_Thickening,2,263,0.0043397907659813205,True,False
+143,Edema + Effusion,2,259,0.0042737863436850265,True,False
+144,Infiltration + Pneumothorax,2,259,0.0042737863436850265,True,False
+145,Edema + age=18-35,2,256,0.004224283026962807,True,False
+146,Pneumonia + sex=F,2,247,0.004075773076796145,True,False
+147,Consolidation + Mass,2,245,0.004042770865647999,True,False
+148,Atelectasis + Pneumothorax,2,240,0.0039602653377776315,True,False
+149,Consolidation + Nodule,2,232,0.0038282564931850435,True,False
+150,Pneumonia + age=51-65,2,221,0.0036467443318702352,True,False
+151,Emphysema + age=36-50,2,219,0.0036137421207220882,True,False
+152,Infiltration + Pneumonia,2,214,0.003531236592851721,True,False
+153,Fibrosis + Infiltration,2,201,0.003316722220388766,True,False
+154,Pneumonia + age=36-50,2,199,0.003283720009240619,True,True
+155,Cardiomegaly + Infiltration,2,197,0.003250717798092472,True,True
+156,Atelectasis + Emphysema,2,186,0.003069205636777664,True,False
+157,Atelectasis + Pleural_Thickening,2,184,0.003036203425629517,True,False
+158,Nodule + Pleural_Thickening,2,180,0.002970199003333223,True,False
+159,Emphysema + Pneumothorax,2,176,0.0029041945810369296,True,True
+160,Emphysema + age=18-35,2,171,0.0028216890531665624,True,True
+161,Pneumonia + age=18-35,2,166,0.0027391835252961946,True,True
+162,Mass + Pleural_Thickening,2,163,0.0026896802085739743,True,True
+163,Edema + view=PA,2,161,0.0026566779974258273,True,True
+164,Fibrosis + age=18-35,2,150,0.0024751658361110195,True,True
+165,Mass + Pneumothorax,2,142,0.002343156991518432,True,True
+166,Effusion + Emphysema,2,138,0.002277152569222138,True,True
+167,Emphysema + Infiltration,2,136,0.002244150358073991,True,True
+168,Atelectasis + Pneumonia,2,127,0.0020956404079073296,True,True
+169,No Finding + sex=M + view=PA,3,13205,0.2178970991056401,True,False
+170,No Finding + sex=F + view=PA,3,11407,0.18822811128345598,True,False
+171,No Finding + age=51-65 + view=PA,3,9544,0.15748655159895714,True,False
+172,age=51-65 + sex=M + view=PA,3,9246,0.15256922213788324,True,False
+173,No Finding + age=36-50 + view=PA,3,8933,0.14740437609319823,True,False
+174,No Finding + age=51-65 + sex=M,3,8175,0.13489653806805055,True,False
+175,age=51-65 + sex=F + view=PA,3,7152,0.1180159070657734,True,False
+176,age=36-50 + sex=M + view=PA,3,6959,0.11483119368997723,True,False
+177,No Finding + sex=M + view=AP,3,6743,0.11126695488597736,True,False
+178,No Finding + age=36-50 + sex=M,3,6694,0.11045840071284777,True,False
+179,age=36-50 + sex=F + view=PA,3,6651,0.1097488531731626,True,False
+180,No Finding + age=18-35 + view=PA,3,6135,0.1012342826969407,True,False
+181,No Finding + age=51-65 + sex=F,3,6098,0.10062374179069998,True,False
+182,No Finding + age=36-50 + sex=F,3,6034,0.09956767103395928,True,False
+183,age=51-65 + sex=M + view=AP,3,5190,0.08564073792944127,True,False
+184,No Finding + age=18-35 + sex=M,3,5079,0.08380911521071911,True,False
+185,No Finding + sex=F + view=AP,3,4956,0.08177947922510809,True,False
+186,age=18-35 + sex=M + view=PA,3,4897,0.08080591399623775,True,False
+187,No Finding + age=51-65 + view=AP,3,4729,0.0780337282597934,True,False
+188,No Finding + age=18-35 + sex=F,3,4231,0.06981617768390481,True,False
+189,age=18-35 + sex=F + view=PA,3,4225,0.06971717105046038,True,False
+190,age=36-50 + sex=M + view=AP,3,3960,0.06534437807333092,True,False
+191,No Finding + age=36-50 + view=AP,3,3795,0.0626216956536088,True,False
+192,age=51-65 + sex=F + view=AP,3,3639,0.060047523184053334,True,False
+193,age=18-35 + sex=M + view=AP,3,3239,0.053447080954423944,True,False
+194,No Finding + age=18-35 + view=AP,3,3175,0.052391010197683247,True,False
+195,age=36-50 + sex=F + view=AP,3,2989,0.04932180456090558,True,False
+196,Infiltration + sex=M + view=PA,3,2702,0.044585987261146494,True,False
+197,age=18-35 + sex=F + view=AP,3,2455,0.04051021418435035,True,False
+198,Infiltration + sex=M + view=AP,3,2350,0.038777598099072635,True,False
+199,Infiltration + sex=F + view=PA,3,2244,0.03702848090822085,True,False
+200,Infiltration + age=51-65 + sex=M,3,2097,0.03460281838883205,True,False
+201,Infiltration + age=51-65 + view=PA,3,2061,0.03400877858816541,True,False
+202,Infiltration + sex=F + view=AP,3,1758,0.029008943599221147,True,False
+203,Effusion + sex=M + view=PA,3,1746,0.028810930332332268,True,False
+204,Atelectasis + sex=M + view=PA,3,1745,0.028794429226758192,True,False
+205,Atelectasis + age=51-65 + sex=M,3,1707,0.028167387214943402,True,False
+206,Infiltration + age=36-50 + view=PA,3,1703,0.02810138279264711,True,False
+207,Effusion + age=51-65 + view=PA,3,1688,0.027853866209036005,True,False
+208,Atelectasis + sex=M + view=AP,3,1646,0.02716081977492492,True,False
+209,Infiltration + age=36-50 + sex=M,3,1646,0.02716081977492492,True,False
+210,Infiltration + age=51-65 + view=AP,3,1593,0.026286261179499025,True,False
+211,Effusion + age=51-65 + sex=M,3,1572,0.025939737962443483,True,False
+212,Atelectasis + age=51-65 + view=PA,3,1558,0.025708722484406456,True,False
+213,Infiltration + age=51-65 + sex=F,3,1557,0.025692221378832383,True,False
+214,Effusion + sex=F + view=PA,3,1542,0.02544470479522128,True,False
+215,Effusion + sex=M + view=AP,3,1390,0.022936536747962113,True,False
+216,Infiltration + age=36-50 + sex=F,3,1383,0.0228210290089436,True,False
+217,Infiltration + age=36-50 + view=AP,3,1326,0.021880465991221412,True,False
+218,Nodule + sex=M + view=PA,3,1314,0.02168245272433253,True,False
+219,Infiltration + age=18-35 + sex=M,3,1309,0.021599947196462164,True,False
+220,Effusion + age=51-65 + sex=F,3,1256,0.02072538860103627,True,False
+221,Atelectasis + age=51-65 + view=AP,3,1253,0.02067588528431405,True,False
+222,Atelectasis + sex=F + view=PA,3,1244,0.020527375334147387,True,False
+223,Infiltration + age=18-35 + view=AP,3,1189,0.01961981452757335,True,False
+224,Infiltration + age=18-35 + view=PA,3,1182,0.01950430678855483,True,False
+225,Effusion + sex=F + view=AP,3,1169,0.01928979241609188,True,False
+226,Nodule + age=51-65 + view=PA,3,1165,0.019223787993795583,True,False
+227,Effusion + age=51-65 + view=AP,3,1140,0.01881126035444375,True,False
+228,Mass + sex=M + view=PA,3,1107,0.018266723870499324,True,False
+229,Atelectasis + age=51-65 + sex=F,3,1104,0.018217220553777103,True,False
+230,Atelectasis + age=36-50 + sex=M,3,1084,0.017887198442295634,True,False
+231,Infiltration + age=18-35 + sex=F,3,1062,0.017524174119666017,True,False
+232,Atelectasis + sex=F + view=AP,3,1024,0.016897132107851227,True,False
+233,Nodule + sex=F + view=PA,3,986,0.016270090096036433,True,False
+234,Effusion + age=36-50 + view=PA,3,964,0.01590706577340682,True,False
+235,Nodule + age=51-65 + sex=M,3,929,0.015329527078314246,True,False
+236,Atelectasis + age=36-50 + view=PA,3,927,0.0152965248671661,True,False
+237,Effusion + age=36-50 + sex=F,3,915,0.015098511600277219,True,False
+238,Effusion + Infiltration + sex=M,3,911,0.015032507177980924,True,False
+239,Effusion + Infiltration + view=AP,3,888,0.014652981749777236,True,False
+240,Atelectasis + age=36-50 + view=AP,3,882,0.014553975116332794,True,False
+241,Mass + age=51-65 + view=PA,3,864,0.014256955215999472,True,False
+242,Effusion + age=36-50 + sex=M,3,843,0.013910431998943928,True,False
+243,Atelectasis + Infiltration + sex=M,3,828,0.013662915415332827,True,False
+244,Atelectasis + Infiltration + view=AP,3,824,0.013596910993036533,True,False
+245,Effusion + age=36-50 + view=AP,3,794,0.01310187782581433,True,False
+246,Mass + age=51-65 + sex=M,3,782,0.012903864558925449,True,False
+247,Atelectasis + Effusion + sex=M,3,767,0.012656347975314347,True,False
+248,Atelectasis + Effusion + view=PA,3,739,0.01219431701924029,True,False
+249,Effusion + Infiltration + view=PA,3,730,0.012045807069073627,True,False
+250,Effusion + Infiltration + age=51-65,3,729,0.012029305963499555,True,False
+251,Atelectasis + age=36-50 + sex=F,3,725,0.01196330154120326,True,False
+252,Effusion + age=18-35 + sex=M,3,721,0.011897297118906967,True,False
+253,Pneumothorax + sex=F + view=PA,3,721,0.011897297118906967,True,False
+254,Mass + sex=F + view=PA,3,712,0.011748787168740305,True,False
+255,Effusion + Infiltration + sex=F,3,707,0.011666281640869938,True,False
+256,Nodule + age=36-50 + view=PA,3,706,0.011649780535295865,True,False
+257,Atelectasis + Effusion + age=51-65,3,705,0.011633279429721791,True,False
+258,Consolidation + sex=M + view=AP,3,662,0.010923731890036632,True,False
+259,Atelectasis + Infiltration + age=51-65,3,660,0.010890729678888485,True,False
+260,Nodule + age=51-65 + sex=F,3,658,0.010857727467740339,True,False
+261,Atelectasis + Effusion + view=AP,3,652,0.010758720834295897,True,False
+262,Pleural_Thickening + sex=M + view=PA,3,651,0.010742219728721825,True,False
+263,Effusion + age=18-35 + view=PA,3,636,0.010494703145110723,True,False
+264,Nodule + sex=M + view=AP,3,628,0.010362694300518135,True,False
+265,Effusion + age=18-35 + view=AP,3,625,0.010313190983795914,True,False
+266,Atelectasis + Effusion + sex=F,3,624,0.01029668987822184,True,False
+267,Nodule + age=36-50 + sex=M,3,615,0.01014817992805518,True,False
+268,Mass + sex=M + view=AP,3,609,0.010049173294610738,True,False
+269,Atelectasis + age=18-35 + sex=M,3,600,0.009900663344444078,True,False
+270,Pleural_Thickening + age=51-65 + view=PA,3,593,0.009785155605425564,True,False
+271,Atelectasis + Infiltration + view=PA,3,589,0.00971915118312927,True,False
+272,Atelectasis + Infiltration + sex=F,3,585,0.009653146760832976,True,False
+273,Pneumothorax + age=51-65 + view=PA,3,568,0.009372627966073728,True,False
+274,Pneumothorax + sex=M + view=PA,3,563,0.00929012243820336,True,False
+275,Mass + age=36-50 + view=PA,3,544,0.008976601432295964,True,False
+276,Effusion + age=18-35 + sex=F,3,540,0.00891059700999967,True,False
+277,Atelectasis + age=18-35 + view=AP,3,535,0.008828091482129303,True,False
+278,Mass + age=36-50 + sex=M,3,518,0.008547572687370053,True,False
+279,Effusion + Infiltration + age=36-50,3,509,0.008399062737203393,True,False
+280,Mass + age=51-65 + sex=F,3,505,0.0083330583149071,True,False
+281,Atelectasis + age=18-35 + view=PA,3,504,0.008316557209333025,True,False
+282,Consolidation + sex=F + view=AP,3,500,0.008250552787036732,True,False
+283,Pleural_Thickening + sex=F + view=PA,3,483,0.007970033992277482,True,False
+284,Atelectasis + Effusion + Infiltration,3,480,0.007920530675555263,True,False
+285,Cardiomegaly + sex=F + view=PA,3,475,0.007838025147684894,True,False
+286,Consolidation + age=51-65 + sex=M,3,468,0.007722517408666381,True,False
+287,Pleural_Thickening + age=51-65 + sex=M,3,449,0.007408996402758985,True,False
+288,Edema + sex=F + view=AP,3,441,0.007276987558166397,True,False
+289,Atelectasis + age=18-35 + sex=F,3,439,0.007243985347018251,True,False
+290,Infiltration + Nodule + view=PA,3,436,0.00719448203029603,True,False
+291,Infiltration + Nodule + sex=M,3,434,0.007161479819147883,True,False
+292,Consolidation + sex=M + view=PA,3,432,0.007128477607999736,True,False
+293,Atelectasis + Infiltration + age=36-50,3,429,0.007078974291277516,True,False
+294,Nodule + age=18-35 + view=PA,3,429,0.007078974291277516,True,False
+295,Edema + sex=M + view=AP,3,428,0.007062473185703442,True,False
+296,Mass + age=51-65 + view=AP,3,423,0.006979967657833075,True,False
+297,Nodule + age=36-50 + sex=F,3,423,0.006979967657833075,True,False
+298,Nodule + age=51-65 + view=AP,3,422,0.006963466552259001,True,False
+299,Consolidation + age=51-65 + view=AP,3,421,0.006946965446684928,True,False
+300,Atelectasis + Effusion + age=36-50,3,418,0.006897462129962707,True,False
+301,Mass + age=18-35 + sex=M,3,416,0.006864459918814561,True,False
+302,Mass + age=18-35 + view=PA,3,411,0.0067819543909441934,True,False
+303,Pneumothorax + age=51-65 + sex=F,3,407,0.0067159499686478994,True,False
+304,Consolidation + age=36-50 + view=AP,3,400,0.006600442229629386,True,False
+305,Effusion + Mass + view=PA,3,398,0.006567440018481238,True,False
+306,Nodule + age=18-35 + sex=M,3,398,0.006567440018481238,True,False
+307,Fibrosis + sex=M + view=PA,3,397,0.006550938912907165,True,False
+308,Pneumothorax + age=36-50 + view=PA,3,394,0.006501435596184944,True,False
+309,Fibrosis + age=51-65 + view=PA,3,393,0.006484934490610871,True,False
+310,Fibrosis + sex=F + view=PA,3,387,0.00638592785716643,True,False
+311,Nodule + sex=F + view=AP,3,386,0.006369426751592357,True,False
+312,Effusion + Infiltration + age=18-35,3,380,0.006270420118147916,True,False
+313,Consolidation + age=51-65 + view=PA,3,371,0.006121910167981255,True,False
+314,Edema + Infiltration + view=AP,3,365,0.006022903534536814,True,False
+315,Pneumothorax + age=51-65 + sex=M,3,359,0.005923896901092373,True,False
+316,Emphysema + sex=M + view=PA,3,354,0.005841391373222006,True,False
+317,Edema + age=51-65 + view=AP,3,350,0.005775386950925712,True,False
+318,Emphysema + age=51-65 + sex=M,3,350,0.005775386950925712,True,False
+319,Mass + sex=F + view=AP,3,346,0.005709382528629418,True,False
+320,Consolidation + age=18-35 + view=AP,3,341,0.0056268770007590506,True,False
+321,Effusion + Mass + sex=M,3,341,0.0056268770007590506,True,False
+322,Pleural_Thickening + age=36-50 + view=PA,3,340,0.005610375895184977,True,False
+323,Consolidation + sex=F + view=PA,3,338,0.005577373684036831,True,False
+324,Consolidation + Infiltration + view=AP,3,337,0.005560872578462757,True,False
+325,Cardiomegaly + age=51-65 + view=PA,3,336,0.005544371472888683,True,False
+326,Nodule + age=36-50 + view=AP,3,332,0.005478367050592389,True,False
+327,Consolidation + age=36-50 + sex=M,3,330,0.005445364839444243,True,False
+328,Mass + age=36-50 + sex=F,3,328,0.005412362628296096,True,False
+329,Emphysema + age=51-65 + view=PA,3,326,0.005379360417147949,True,False
+330,Atelectasis + Infiltration + age=18-35,3,324,0.005346358205999802,True,False
+331,Consolidation + age=51-65 + sex=F,3,324,0.005346358205999802,True,False
+332,Pneumothorax + age=18-35 + view=PA,3,322,0.005313355994851655,True,False
+333,Consolidation + Effusion + view=AP,3,315,0.005197848255833141,True,False
+334,Consolidation + Effusion + sex=M,3,313,0.005164846044684994,True,False
+335,Infiltration + Mass + sex=M,3,313,0.005164846044684994,True,False
+336,Infiltration + Nodule + age=51-65,3,313,0.005164846044684994,True,False
+337,Pneumothorax + age=36-50 + sex=F,3,307,0.005065839411240553,True,False
+338,Mass + age=36-50 + view=AP,3,302,0.0049833338833701855,True,False
+339,Atelectasis + Consolidation + view=AP,3,301,0.004966832777796112,True,False
+340,Cardiomegaly + sex=M + view=PA,3,300,0.004950331672222039,True,False
+341,Infiltration + Mass + view=PA,3,297,0.004900828355499818,True,False
+342,Consolidation + age=18-35 + sex=M,3,296,0.004884327249925745,True,False
+343,Edema + age=36-50 + view=AP,3,296,0.004884327249925745,True,False
+344,Consolidation + Infiltration + sex=M,3,294,0.004851325038777598,True,False
+345,Consolidation + age=36-50 + sex=F,3,294,0.004851325038777598,True,False
+346,Infiltration + Nodule + sex=F,3,291,0.004801821722055378,True,False
+347,Mass + Nodule + view=PA,3,291,0.004801821722055378,True,False
+348,Nodule + age=18-35 + sex=F,3,291,0.004801821722055378,True,False
+349,Pneumothorax + sex=M + view=AP,3,291,0.004801821722055378,True,False
+350,Infiltration + Nodule + view=AP,3,289,0.004768819510907231,True,False
+351,Cardiomegaly + age=51-65 + sex=F,3,285,0.004702815088610937,True,False
+352,Effusion + Nodule + view=PA,3,285,0.004702815088610937,True,False
+353,Effusion + Mass + age=51-65,3,280,0.00462030956074057,True,False
+354,Pleural_Thickening + age=51-65 + sex=F,3,280,0.00462030956074057,True,False
+355,Mass + Nodule + sex=M,3,276,0.004554305138444276,True,False
+356,Fibrosis + age=36-50 + view=PA,3,275,0.0045378040328702025,True,False
+357,Effusion + Pleural_Thickening + view=PA,3,274,0.004521302927296129,True,False
+358,Atelectasis + Effusion + age=18-35,3,268,0.004422296293851688,True,False
+359,Cardiomegaly + age=36-50 + view=PA,3,263,0.0043397907659813205,True,False
+360,Nodule + age=18-35 + view=AP,3,260,0.004290287449259101,True,False
+361,Atelectasis + Consolidation + sex=M,3,255,0.004207781921388733,True,False
+362,Pneumothorax + age=36-50 + sex=M,3,255,0.004207781921388733,True,False
+363,Atelectasis + Consolidation + sex=F,3,250,0.004125276393518366,True,False
+364,Effusion + Nodule + sex=M,3,250,0.004125276393518366,True,False
+365,Consolidation + Effusion + age=51-65,3,248,0.004092274182370219,True,False
+366,Cardiomegaly + Effusion + view=PA,3,241,0.003976766443351705,True,False
+367,Pneumothorax + age=18-35 + sex=M,3,240,0.0039602653377776315,True,False
+368,Consolidation + Effusion + sex=F,3,239,0.003943764232203557,True,False
+369,Consolidation + Effusion + view=PA,3,237,0.003910762021055411,True,False
+370,Infiltration + Mass + age=51-65,3,235,0.003877759809907264,True,False
+371,Effusion + Pneumothorax + view=PA,3,234,0.0038612587043331905,True,False
+372,Fibrosis + age=51-65 + sex=M,3,232,0.0038282564931850435,True,False
+373,Mass + age=18-35 + view=AP,3,230,0.0037952542820368965,True,False
+374,Cardiomegaly + Effusion + sex=F,3,229,0.003778753176462823,True,False
+375,Edema + Infiltration + sex=F,3,226,0.0037292498597406025,True,False
+376,Mass + age=18-35 + sex=F,3,225,0.0037127487541665292,True,False
+377,Consolidation + age=36-50 + view=PA,3,224,0.0036962476485924555,True,False
+378,Infiltration + Mass + view=AP,3,224,0.0036962476485924555,True,False
+379,Pleural_Thickening + age=36-50 + sex=M,3,224,0.0036962476485924555,True,False
+380,Edema + age=18-35 + view=AP,3,223,0.0036797465430183822,True,True
+381,Infiltration + Nodule + age=36-50,3,222,0.003663245437444309,True,False
+382,Edema + age=51-65 + sex=F,3,221,0.0036467443318702352,True,False
+383,Emphysema + sex=M + view=AP,3,221,0.0036467443318702352,True,True
+384,Consolidation + age=18-35 + sex=F,3,220,0.003630243226296162,True,False
+385,Atelectasis + Consolidation + age=51-65,3,217,0.0035807399095739417,True,True
+386,Effusion + Mass + sex=F,3,215,0.0035477376984257947,True,False
+387,Pneumothorax + age=18-35 + sex=F,3,215,0.0035477376984257947,True,False
+388,Effusion + Nodule + age=51-65,3,214,0.003531236592851721,True,False
+389,Consolidation + Infiltration + sex=F,3,210,0.0034652321705554274,True,False
+390,Edema + Infiltration + sex=M,3,210,0.0034652321705554274,True,False
+391,Atelectasis + Mass + view=PA,3,208,0.0034322299594072804,True,True
+392,Cardiomegaly + age=36-50 + sex=F,3,208,0.0034322299594072804,True,False
+393,Fibrosis + age=51-65 + sex=F,3,208,0.0034322299594072804,True,False
+394,Infiltration + Mass + sex=F,3,208,0.0034322299594072804,True,False
+395,Pneumothorax + sex=F + view=AP,3,208,0.0034322299594072804,True,True
+396,Edema + age=51-65 + sex=M,3,207,0.0034157288538332066,True,False
+397,Atelectasis + Consolidation + Effusion,3,204,0.0033662255371109864,True,True
+398,Atelectasis + Consolidation + view=PA,3,204,0.0033662255371109864,True,True
+399,Effusion + Pleural_Thickening + sex=M,3,202,0.0033332233259628394,True,False
+400,Pleural_Thickening + age=18-35 + view=PA,3,201,0.003316722220388766,True,True
+401,Pleural_Thickening + sex=M + view=AP,3,198,0.003267218903666546,True,True
+402,Pleural_Thickening + age=36-50 + sex=F,3,198,0.003267218903666546,True,False
+403,Pneumothorax + age=51-65 + view=AP,3,198,0.003267218903666546,True,False
+404,Atelectasis + Nodule + view=PA,3,197,0.003250717798092472,True,True
+405,Atelectasis + Mass + sex=M,3,196,0.003234216692518399,True,True
+406,Cardiomegaly + age=51-65 + sex=M,3,196,0.003234216692518399,True,False
+407,Consolidation + Infiltration + age=51-65,3,195,0.003217715586944325,True,True
+408,Edema + Effusion + view=AP,3,194,0.003201214481370252,True,True
+409,Mass + Nodule + age=51-65,3,194,0.003201214481370252,True,False
+410,Infiltration + Nodule + age=18-35,3,190,0.003135210059073958,True,True
+411,Pneumonia + sex=M + view=PA,3,190,0.003135210059073958,True,True
+412,Cardiomegaly + sex=M + view=AP,3,188,0.0031022078479258112,True,True
+413,Atelectasis + Nodule + sex=M,3,184,0.003036203425629517,True,True
+414,Infiltration + Pleural_Thickening + view=PA,3,184,0.003036203425629517,True,True
+415,Effusion + Pleural_Thickening + age=51-65,3,182,0.00300320121448137,True,False
+416,Edema + age=36-50 + sex=M,3,181,0.002986700108907297,True,False
+417,Cardiomegaly + age=18-35 + view=PA,3,176,0.0029041945810369296,True,True
+418,Effusion + Nodule + sex=F,3,176,0.0029041945810369296,True,False
+419,Pleural_Thickening + age=18-35 + sex=M,3,176,0.0029041945810369296,True,True
+420,Consolidation + age=18-35 + view=PA,3,175,0.002887693475462856,True,True
+421,Cardiomegaly + sex=F + view=AP,3,174,0.0028711923698887826,True,True
+422,Atelectasis + Nodule + age=51-65,3,171,0.0028216890531665624,True,True
+423,Consolidation + Infiltration + age=36-50,3,170,0.0028051879475924886,True,False
+424,Edema + Infiltration + age=51-65,3,170,0.0028051879475924886,True,False
+425,Pneumothorax + age=36-50 + view=AP,3,168,0.0027721857364443416,True,True
+426,Consolidation + Effusion + age=36-50,3,167,0.0027556846308702683,True,True
+427,Consolidation + Infiltration + view=PA,3,167,0.0027556846308702683,True,True
+428,Fibrosis + Infiltration + view=PA,3,167,0.0027556846308702683,True,True
+429,Cardiomegaly + Effusion + sex=M,3,165,0.0027226824197221213,True,True
+430,Edema + age=36-50 + sex=F,3,165,0.0027226824197221213,True,False
+431,Cardiomegaly + Effusion + age=51-65,3,164,0.002706181314148048,True,True
+432,Cardiomegaly + age=36-50 + sex=M,3,163,0.0026896802085739743,True,True
+433,Emphysema + sex=F + view=PA,3,163,0.0026896802085739743,True,True
+434,Infiltration + Pleural_Thickening + sex=M,3,163,0.0026896802085739743,True,True
+435,Atelectasis + Mass + age=51-65,3,162,0.002673179102999901,True,True
+436,Consolidation + Effusion + Infiltration,3,162,0.002673179102999901,True,True
+437,Atelectasis + Consolidation + age=36-50,3,161,0.0026566779974258273,True,True
+438,Effusion + Pneumothorax + sex=M,3,161,0.0026566779974258273,True,False
+439,Emphysema + age=51-65 + view=AP,3,161,0.0026566779974258273,True,True
+440,Effusion + Mass + view=AP,3,158,0.002607174680703607,True,True
+441,Atelectasis + Pneumothorax + view=PA,3,157,0.0025906735751295338,True,True
+442,Cardiomegaly + age=18-35 + sex=F,3,156,0.00257417246955546,True,True
+443,Effusion + Mass + age=36-50,3,156,0.00257417246955546,True,True
+444,Effusion + Pleural_Thickening + sex=F,3,155,0.0025576713639813868,True,True
+445,Cardiomegaly + Effusion + view=AP,3,153,0.0025246691528332398,True,True
+446,Fibrosis + age=36-50 + sex=F,3,153,0.0025246691528332398,True,False
+447,Effusion + Infiltration + Mass,3,152,0.0025081680472591665,True,True
+448,Fibrosis + age=36-50 + sex=M,3,151,0.0024916669416850928,True,False
+449,Infiltration + Mass + age=36-50,3,150,0.0024751658361110195,True,True
+450,Mass + Nodule + sex=F,3,150,0.0024751658361110195,True,True
+451,Pneumonia + sex=M + view=AP,3,149,0.0024586647305369458,True,True
+452,Infiltration + Pneumothorax + view=PA,3,147,0.002425662519388799,True,True
+453,Nodule + Pleural_Thickening + view=PA,3,146,0.0024091614138147255,True,True
+454,Cardiomegaly + age=51-65 + view=AP,3,145,0.002392660308240652,True,True
+455,Effusion + Pneumothorax + age=51-65,3,144,0.0023761592026665785,True,True
+456,Edema + Infiltration + age=36-50,3,143,0.002359658097092505,True,True
+457,Consolidation + Mass + sex=M,3,141,0.002326655885944358,True,True
+458,Effusion + Nodule + view=AP,3,141,0.002326655885944358,True,True
+459,Emphysema + age=36-50 + sex=M,3,140,0.002310154780370285,True,True
+460,Consolidation + Infiltration + age=18-35,3,139,0.002293653674796211,True,True
+461,Emphysema + sex=F + view=AP,3,139,0.002293653674796211,True,True
+462,Consolidation + Nodule + view=PA,3,138,0.002277152569222138,True,True
+463,Consolidation + Nodule + sex=M,3,138,0.002277152569222138,True,True
+464,Consolidation + Effusion + age=18-35,3,137,0.0022606514636480646,True,True
+465,Emphysema + age=51-65 + sex=F,3,137,0.0022606514636480646,True,True
+466,Infiltration + Mass + age=18-35,3,136,0.002244150358073991,True,True
+467,Pleural_Thickening + age=51-65 + view=AP,3,136,0.002244150358073991,True,True
+468,Atelectasis + Pneumothorax + sex=M,3,135,0.0022276492524999176,True,True
+469,Edema + age=18-35 + sex=F,3,135,0.0022276492524999176,True,True
+470,Mass + Nodule + view=AP,3,135,0.0022276492524999176,True,True
+471,Cardiomegaly + Effusion + age=36-50,3,134,0.002211148146925844,True,True
+472,Atelectasis + Mass + sex=F,3,133,0.0021946470413517706,True,True
+473,Edema + Effusion + sex=M,3,133,0.0021946470413517706,True,True
+474,Pneumothorax + age=18-35 + view=AP,3,133,0.0021946470413517706,True,True
+475,Infiltration + Pneumonia + sex=M,3,132,0.002178145935777697,True,True
+476,Infiltration + Pneumothorax + sex=M,3,132,0.002178145935777697,True,True
+477,Consolidation + Mass + view=PA,3,131,0.0021616448302036236,True,True
+478,Pneumonia + sex=F + view=PA,3,130,0.0021451437246295503,True,True
+479,Atelectasis + Pleural_Thickening + view=PA,3,129,0.0021286426190554766,True,True
+480,Cardiomegaly + age=18-35 + sex=M,3,129,0.0021286426190554766,True,True
+481,Effusion + Pneumothorax + sex=F,3,129,0.0021286426190554766,True,True
+482,Atelectasis + Effusion + Mass,3,128,0.0021121415134814033,True,True
+483,Mass + Nodule + age=36-50,3,128,0.0021121415134814033,True,True
+484,Atelectasis + Consolidation + age=18-35,3,127,0.0020956404079073296,True,True
+485,Infiltration + Pneumothorax + sex=F,3,127,0.0020956404079073296,True,True
+486,Atelectasis + Emphysema + sex=M,3,126,0.0020791393023332563,True,True
+487,Edema + Effusion + sex=F,3,126,0.0020791393023332563,True,True
+488,Pneumonia + age=51-65 + sex=M,3,126,0.0020791393023332563,True,True
+489,Infiltration + Pleural_Thickening + age=51-65,3,125,0.002062638196759183,True,True
+490,Edema + Infiltration + age=18-35,3,123,0.002029635985611036,True,True
+491,Pneumonia + age=51-65 + view=PA,3,123,0.002029635985611036,True,True
+492,No Finding + age=51-65 + sex=M + view=PA,4,5416,0.08936998778918187,True,True
+493,No Finding + age=36-50 + sex=M + view=PA,4,4534,0.07481601267284908,True,True
+494,No Finding + age=36-50 + sex=F + view=PA,4,4399,0.07258836342034916,True,True
+495,No Finding + age=51-65 + sex=F + view=PA,4,4128,0.06811656380977525,True,True
+496,No Finding + age=18-35 + sex=M + view=PA,4,3255,0.05371109864360912,True,True
+497,No Finding + age=18-35 + sex=F + view=PA,4,2880,0.04752318405333157,True,True
+498,No Finding + age=51-65 + sex=M + view=AP,4,2759,0.045526550278868684,True,True
+499,No Finding + age=36-50 + sex=M + view=AP,4,2160,0.03564238803999868,True,True
+500,No Finding + age=51-65 + sex=F + view=AP,4,1970,0.03250717798092472,True,True
+501,No Finding + age=18-35 + sex=M + view=AP,4,1824,0.030098016567109996,True,True
+502,No Finding + age=36-50 + sex=F + view=AP,4,1635,0.02697930761361011,True,True
+503,No Finding + age=18-35 + sex=F + view=AP,4,1351,0.022292993630573247,True,True
+504,Infiltration + age=51-65 + sex=M + view=PA,4,1182,0.01950430678855483,True,False
+505,Effusion + age=51-65 + sex=M + view=PA,4,945,0.015593544767499423,True,False
+506,Infiltration + age=51-65 + sex=M + view=AP,4,915,0.015098511600277219,True,False
+507,Atelectasis + age=51-65 + sex=M + view=PA,4,912,0.015049008283554998,True,False
+508,Infiltration + age=36-50 + sex=M + view=PA,4,880,0.014520972905184648,True,True
+509,Infiltration + age=51-65 + sex=F + view=PA,4,879,0.014504471799610574,True,False
+510,Infiltration + age=36-50 + sex=F + view=PA,4,823,0.01358040988746246,True,True
+511,Atelectasis + age=51-65 + sex=M + view=AP,4,795,0.013118378931388404,True,False
+512,Infiltration + age=36-50 + sex=M + view=AP,4,766,0.012639846869740273,True,False
+513,Effusion + age=51-65 + sex=F + view=PA,4,743,0.012260321441536583,True,False
+514,Infiltration + age=51-65 + sex=F + view=AP,4,678,0.011187749579221808,True,False
+515,Infiltration + age=18-35 + sex=M + view=AP,4,669,0.011039239629055148,True,False
+516,Nodule + age=51-65 + sex=M + view=PA,4,666,0.010989736312332927,True,True
+517,Atelectasis + age=51-65 + sex=F + view=PA,4,646,0.010659714200851458,True,False
+518,Infiltration + age=18-35 + sex=M + view=PA,4,640,0.010560707567407016,True,True
+519,Effusion + age=51-65 + sex=M + view=AP,4,627,0.010346193194944061,True,False
+520,Infiltration + age=36-50 + sex=F + view=AP,4,560,0.00924061912148114,True,False
+521,Atelectasis + age=36-50 + sex=M + view=PA,4,554,0.009141612488036698,True,False
+522,Infiltration + age=18-35 + sex=F + view=PA,4,542,0.008943599221147817,True,True
+523,Atelectasis + age=36-50 + sex=M + view=AP,4,530,0.008745585954258936,True,False
+524,Infiltration + age=18-35 + sex=F + view=AP,4,520,0.008580574898518201,True,True
+525,Mass + age=51-65 + sex=M + view=PA,4,514,0.00848156826507376,True,False
+526,Effusion + age=51-65 + sex=F + view=AP,4,513,0.008465067159499686,True,False
+527,Effusion + age=36-50 + sex=F + view=PA,4,507,0.008366060526055246,True,True
+528,Nodule + age=51-65 + sex=F + view=PA,4,499,0.008234051681462658,True,True
+529,Atelectasis + Infiltration + sex=M + view=AP,4,496,0.008184548364740437,True,False
+530,Effusion + Infiltration + sex=M + view=AP,4,489,0.008069040625721923,True,False
+531,Atelectasis + age=51-65 + sex=F + view=AP,4,458,0.007557506352925646,True,False
+532,Effusion + age=36-50 + sex=M + view=PA,4,457,0.007541005247351572,True,False
+533,Effusion + Infiltration + sex=M + view=PA,4,422,0.006963466552259001,True,False
+534,Effusion + Infiltration + age=51-65 + sex=M,4,414,0.006831457707666413,True,False
+535,Effusion + age=36-50 + sex=F + view=AP,4,408,0.006732451074221973,True,False
+536,Effusion + Infiltration + sex=F + view=AP,4,399,0.0065839411240553114,True,False
+537,Atelectasis + Infiltration + age=51-65 + sex=M,4,395,0.006517936701759017,True,False
+538,Nodule + age=36-50 + sex=M + view=PA,4,395,0.006517936701759017,True,True
+539,Atelectasis + Effusion + sex=M + view=PA,4,393,0.006484934490610871,True,False
+540,Atelectasis + Infiltration + age=51-65 + view=AP,4,389,0.006418930068314577,True,False
+541,Effusion + age=36-50 + sex=M + view=AP,4,386,0.006369426751592357,True,False
+542,Atelectasis + Effusion + age=51-65 + sex=M,4,385,0.006352925646018283,True,False
+543,Effusion + Infiltration + age=51-65 + view=AP,4,383,0.006319923434870136,True,False
+544,Atelectasis + Effusion + age=51-65 + view=PA,4,382,0.006303422329296063,True,False
+545,Effusion + age=18-35 + sex=M + view=AP,4,377,0.006220916801425696,True,False
+546,Atelectasis + Effusion + sex=M + view=AP,4,374,0.006171413484703475,True,False
+547,Atelectasis + age=36-50 + sex=F + view=PA,4,373,0.006154912379129402,True,True
+548,Pleural_Thickening + age=51-65 + sex=M + view=PA,4,359,0.005923896901092373,True,True
+549,Atelectasis + age=36-50 + sex=F + view=AP,4,352,0.005808389162073859,True,True
+550,Mass + age=51-65 + sex=F + view=PA,4,350,0.005775386950925712,True,True
+551,Atelectasis + Effusion + sex=F + view=PA,4,346,0.005709382528629418,True,False
+552,Effusion + Infiltration + age=51-65 + view=PA,4,346,0.005709382528629418,True,False
+553,Effusion + age=18-35 + sex=M + view=PA,4,344,0.005676380317481271,True,True
+554,Atelectasis + Infiltration + sex=M + view=PA,4,332,0.005478367050592389,True,False
+555,Pneumothorax + age=51-65 + sex=F + view=PA,4,331,0.005461865945018316,True,True
+556,Atelectasis + Infiltration + sex=F + view=AP,4,328,0.005412362628296096,True,False
+557,Atelectasis + Effusion + age=51-65 + view=AP,4,323,0.005329857100425729,True,False
+558,Mass + age=36-50 + sex=M + view=PA,4,323,0.005329857100425729,True,True
+559,Atelectasis + age=18-35 + sex=M + view=AP,4,321,0.005296854889277581,True,True
+560,Atelectasis + Effusion + age=51-65 + sex=F,4,320,0.005280353783703508,True,False
+561,Effusion + Infiltration + age=51-65 + sex=F,4,315,0.005197848255833141,True,False
+562,Nodule + age=36-50 + sex=F + view=PA,4,311,0.005131843833536847,True,True
+563,Effusion + Infiltration + sex=F + view=PA,4,308,0.005082340516814627,True,False
+564,Effusion + age=18-35 + sex=F + view=PA,4,292,0.004818322827629451,True,True
+565,Effusion + Infiltration + age=36-50 + view=AP,4,287,0.004735817299759084,True,False
+566,Atelectasis + age=18-35 + sex=M + view=PA,4,279,0.0046038084551664965,True,True
+567,Atelectasis + Effusion + sex=F + view=AP,4,278,0.004587307349592422,True,False
+568,Atelectasis + Infiltration + age=51-65 + view=PA,4,271,0.0044717996105739085,True,False
+569,Mass + age=18-35 + sex=M + view=PA,4,270,0.004455298504999835,True,True
+570,Mass + age=51-65 + sex=M + view=AP,4,268,0.004422296293851688,True,True
+571,Atelectasis + Effusion + Infiltration + view=AP,4,266,0.004389294082703541,True,False
+572,Effusion + Infiltration + age=36-50 + sex=M,4,266,0.004389294082703541,True,False
+573,Atelectasis + Infiltration + age=51-65 + sex=F,4,265,0.004372792977129468,True,False
+574,Nodule + age=51-65 + sex=M + view=AP,4,263,0.0043397907659813205,True,True
+575,Atelectasis + Effusion + Infiltration + sex=M,4,260,0.004290287449259101,True,False
+576,Atelectasis + Infiltration + sex=F + view=PA,4,257,0.00424078413253688,True,True
+577,Consolidation + age=51-65 + sex=M + view=AP,4,255,0.004207781921388733,True,True
+578,Nodule + age=18-35 + sex=M + view=PA,4,253,0.004174779710240586,True,True
+579,Infiltration + Nodule + sex=M + view=PA,4,250,0.004125276393518366,True,True
+580,Effusion + age=18-35 + sex=F + view=AP,4,248,0.004092274182370219,True,True
+581,Atelectasis + Infiltration + age=36-50 + view=AP,4,246,0.004059271971222072,True,False
+582,Effusion + Mass + sex=M + view=PA,4,245,0.004042770865647999,True,False
+583,Effusion + Infiltration + age=36-50 + sex=F,4,243,0.004009768654499851,True,False
+584,Emphysema + age=51-65 + sex=M + view=PA,4,241,0.003976766443351705,True,True
+585,Atelectasis + Infiltration + age=36-50 + sex=M,4,238,0.003927263126629484,True,False
+586,Atelectasis + Effusion + Infiltration + age=51-65,4,237,0.003910762021055411,True,False
+587,Pneumothorax + age=36-50 + sex=F + view=PA,4,237,0.003910762021055411,True,True
+588,Pneumothorax + age=51-65 + sex=M + view=PA,4,237,0.003910762021055411,True,True
+589,Pleural_Thickening + age=51-65 + sex=F + view=PA,4,234,0.0038612587043331905,True,True
+590,Effusion + Infiltration + age=18-35 + sex=M,4,231,0.00381175538761097,True,False
+591,Atelectasis + Effusion + age=36-50 + view=PA,4,227,0.0037457509653146762,True,False
+592,Atelectasis + age=18-35 + sex=F + view=PA,4,225,0.0037127487541665292,True,True
+593,Effusion + Infiltration + age=36-50 + view=PA,4,222,0.003663245437444309,True,True
+594,Atelectasis + Effusion + age=36-50 + sex=M,4,221,0.0036467443318702352,True,False
+595,Mass + age=36-50 + sex=F + view=PA,4,221,0.0036467443318702352,True,True
+596,Atelectasis + Effusion + Infiltration + sex=F,4,220,0.003630243226296162,True,False
+597,Nodule + age=36-50 + sex=M + view=AP,4,220,0.003630243226296162,True,True
+598,Effusion + Infiltration + age=18-35 + view=AP,4,218,0.003597241015148015,True,False
+599,Infiltration + Nodule + age=51-65 + view=PA,4,217,0.0035807399095739417,True,True
+600,Effusion + Mass + age=51-65 + view=PA,4,215,0.0035477376984257947,True,False
+601,Atelectasis + Effusion + Infiltration + view=PA,4,214,0.003531236592851721,True,True
+602,Atelectasis + age=18-35 + sex=F + view=AP,4,214,0.003531236592851721,True,True
+603,Consolidation + age=51-65 + sex=M + view=PA,4,213,0.0035147354872776477,True,True
+604,Consolidation + age=36-50 + sex=M + view=AP,4,207,0.0034157288538332066,True,True
+605,Cardiomegaly + age=51-65 + sex=F + view=PA,4,204,0.0033662255371109864,True,True
+606,Consolidation + age=18-35 + sex=M + view=AP,4,200,0.003300221114814693,True,True
+607,Consolidation + Infiltration + sex=M + view=AP,4,198,0.003267218903666546,True,True
+608,Atelectasis + Effusion + age=36-50 + sex=F,4,197,0.003250717798092472,True,True
+609,Fibrosis + age=51-65 + sex=M + view=PA,4,197,0.003250717798092472,True,True
+610,Fibrosis + age=51-65 + sex=F + view=PA,4,196,0.003234216692518399,True,True
+611,Atelectasis + Infiltration + age=18-35 + sex=M,4,195,0.003217715586944325,True,True
+612,Mass + age=36-50 + sex=M + view=AP,4,195,0.003217715586944325,True,True
+613,Consolidation + age=36-50 + sex=F + view=AP,4,193,0.0031847133757961785,True,True
+614,Atelectasis + Effusion + age=36-50 + view=AP,4,191,0.0031517111646480315,True,True
+615,Atelectasis + Infiltration + age=36-50 + sex=F,4,191,0.0031517111646480315,True,True
+616,Atelectasis + Infiltration + age=18-35 + view=AP,4,189,0.0031187089534998845,True,True
+617,Consolidation + Effusion + sex=M + view=AP,4,186,0.003069205636777664,True,True
+618,Edema + Infiltration + sex=F + view=AP,4,186,0.003069205636777664,True,True
+619,Infiltration + Nodule + sex=F + view=PA,4,186,0.003069205636777664,True,True
+620,Edema + age=51-65 + sex=F + view=AP,4,184,0.003036203425629517,True,True
+621,Infiltration + Nodule + sex=M + view=AP,4,184,0.003036203425629517,True,True
+622,Atelectasis + Infiltration + age=36-50 + view=PA,4,183,0.003019702320055444,True,True
+623,Mass + Nodule + sex=M + view=PA,4,183,0.003019702320055444,True,True
+624,Edema + Infiltration + sex=M + view=AP,4,179,0.00295369789775915,True,True
+625,Pleural_Thickening + age=36-50 + sex=M + view=PA,4,177,0.002920695686611003,True,True
+626,Nodule + age=18-35 + sex=F + view=PA,4,176,0.0029041945810369296,True,True
+627,Infiltration + Nodule + age=51-65 + sex=M,4,172,0.0028381901587406356,True,True
+628,Effusion + Mass + age=51-65 + sex=M,4,171,0.0028216890531665624,True,False
+629,Infiltration + Mass + sex=M + view=PA,4,171,0.0028216890531665624,True,True
+630,Pneumothorax + age=18-35 + sex=M + view=PA,4,169,0.0027886868420184154,True,True
+631,Consolidation + age=51-65 + sex=F + view=AP,4,166,0.0027391835252961946,True,True
+632,Edema + age=51-65 + sex=M + view=AP,4,166,0.0027391835252961946,True,True
+633,Pleural_Thickening + age=36-50 + sex=F + view=PA,4,163,0.0026896802085739743,True,True
+634,Effusion + Infiltration + age=18-35 + view=PA,4,162,0.002673179102999901,True,True
+635,Atelectasis + Effusion + age=18-35 + sex=M,4,161,0.0026566779974258273,True,True
+636,Effusion + Nodule + sex=M + view=PA,4,161,0.0026566779974258273,True,True
+637,Effusion + Nodule + age=51-65 + view=PA,4,159,0.0026236757862776808,True,True
+638,Nodule + age=51-65 + sex=F + view=AP,4,159,0.0026236757862776808,True,True
+639,Consolidation + age=51-65 + sex=F + view=PA,4,158,0.002607174680703607,True,True
+640,Atelectasis + Consolidation + sex=M + view=AP,4,157,0.0025906735751295338,True,True
+641,Pneumothorax + age=36-50 + sex=M + view=PA,4,157,0.0025906735751295338,True,True
+642,Cardiomegaly + age=36-50 + sex=F + view=PA,4,156,0.00257417246955546,True,True
+643,Edema + age=36-50 + sex=M + view=AP,4,156,0.00257417246955546,True,True
+644,Mass + age=51-65 + sex=F + view=AP,4,155,0.0025576713639813868,True,True
+645,Effusion + Pleural_Thickening + age=51-65 + view=PA,4,154,0.0025411702584073135,True,True
+646,Cardiomegaly + Effusion + sex=F + view=PA,4,153,0.0025246691528332398,True,True
+647,Effusion + Mass + sex=F + view=PA,4,153,0.0025246691528332398,True,True
+648,Effusion + Pleural_Thickening + sex=M + view=PA,4,153,0.0025246691528332398,True,True
+649,Pneumothorax + age=18-35 + sex=F + view=PA,4,153,0.0025246691528332398,True,True
+650,Infiltration + Mass + age=51-65 + view=PA,4,151,0.0024916669416850928,True,True
+651,Effusion + Infiltration + age=18-35 + sex=F,4,149,0.0024586647305369458,True,True
+652,Infiltration + Nodule + age=36-50 + sex=M,4,149,0.0024586647305369458,True,True
+653,Infiltration + Mass + age=51-65 + sex=M,4,147,0.002425662519388799,True,True
+654,Mass + age=18-35 + sex=M + view=AP,4,146,0.0024091614138147255,True,True
+655,Nodule + age=18-35 + sex=M + view=AP,4,145,0.002392660308240652,True,True
+656,Atelectasis + Consolidation + sex=F + view=AP,4,144,0.0023761592026665785,True,True
+657,Consolidation + Effusion + age=51-65 + sex=M,4,142,0.002343156991518432,True,True
+658,Fibrosis + age=36-50 + sex=F + view=PA,4,142,0.002343156991518432,True,True
+659,Infiltration + Mass + sex=M + view=AP,4,142,0.002343156991518432,True,True
+660,Consolidation + age=18-35 + sex=F + view=AP,4,141,0.002326655885944358,True,True
+661,Infiltration + Nodule + age=51-65 + sex=F,4,141,0.002326655885944358,True,True
+662,Mass + age=18-35 + sex=F + view=PA,4,141,0.002326655885944358,True,True
+663,Edema + Infiltration + age=51-65 + view=AP,4,140,0.002310154780370285,True,True
+664,Edema + age=36-50 + sex=F + view=AP,4,140,0.002310154780370285,True,True
+665,Atelectasis + Effusion + Infiltration + age=36-50,4,139,0.002293653674796211,True,True
+666,Consolidation + Infiltration + sex=F + view=AP,4,139,0.002293653674796211,True,True
+667,Atelectasis + Effusion + age=18-35 + view=AP,4,138,0.002277152569222138,True,True
+668,Mass + Nodule + age=51-65 + view=PA,4,138,0.002277152569222138,True,True
+669,Atelectasis + Infiltration + age=18-35 + view=PA,4,135,0.0022276492524999176,True,True
+670,Fibrosis + age=36-50 + sex=M + view=PA,4,133,0.0021946470413517706,True,True
+671,Cardiomegaly + age=51-65 + sex=M + view=PA,4,132,0.002178145935777697,True,True
+672,Atelectasis + Effusion + age=18-35 + view=PA,4,130,0.0021451437246295503,True,True
+673,Atelectasis + Infiltration + age=18-35 + sex=F,4,129,0.0021286426190554766,True,True
+674,Consolidation + Effusion + sex=F + view=AP,4,129,0.0021286426190554766,True,True
+675,Infiltration + Nodule + age=36-50 + view=PA,4,129,0.0021286426190554766,True,True
+676,Consolidation + Effusion + sex=M + view=PA,4,127,0.0020956404079073296,True,True
+677,Consolidation + Infiltration + age=36-50 + view=AP,4,127,0.0020956404079073296,True,True
+678,Mass + Nodule + age=51-65 + sex=M,4,127,0.0020956404079073296,True,True
+679,Infiltration + Mass + sex=F + view=PA,4,126,0.0020791393023332563,True,True
+680,Consolidation + Effusion + age=51-65 + view=PA,4,125,0.002062638196759183,True,True
+681,Effusion + Nodule + sex=F + view=PA,4,124,0.0020461370911851093,True,True
+682,Effusion + Pneumothorax + sex=M + view=PA,4,124,0.0020461370911851093,True,True
+683,Consolidation + Effusion + age=51-65 + view=AP,4,123,0.002029635985611036,True,True
+684,Consolidation + age=36-50 + sex=M + view=PA,4,123,0.002029635985611036,True,True
+685,Pneumothorax + age=51-65 + sex=M + view=AP,4,122,0.0020131348800369623,True,True
+686,Atelectasis + Infiltration + age=51-65 + sex=M + view=AP,5,239,0.003943764232203557,True,True
+687,Effusion + Infiltration + age=51-65 + sex=M + view=PA,5,212,0.003498234381703574,True,True
+688,Atelectasis + Effusion + age=51-65 + sex=M + view=PA,5,207,0.0034157288538332066,True,True
+689,Effusion + Infiltration + age=51-65 + sex=M + view=AP,5,202,0.0033332233259628394,True,True
+690,Effusion + Infiltration + age=51-65 + sex=F + view=AP,5,181,0.002986700108907297,True,True
+691,Atelectasis + Effusion + age=51-65 + sex=M + view=AP,5,178,0.002937196792185076,True,True
+692,Atelectasis + Effusion + age=51-65 + sex=F + view=PA,5,175,0.002887693475462856,True,True
+693,Atelectasis + Infiltration + age=51-65 + sex=M + view=PA,5,156,0.00257417246955546,True,True
+694,Effusion + Infiltration + age=36-50 + sex=M + view=AP,5,154,0.0025411702584073135,True,True
+695,Atelectasis + Infiltration + age=51-65 + sex=F + view=AP,5,150,0.0024751658361110195,True,True
+696,Atelectasis + Effusion + age=51-65 + sex=F + view=AP,5,145,0.002392660308240652,True,True
+697,Atelectasis + Effusion + Infiltration + sex=M + view=AP,5,143,0.002359658097092505,True,True
+698,Atelectasis + Effusion + Infiltration + age=51-65 + view=AP,5,138,0.002277152569222138,True,True
+699,Atelectasis + Infiltration + age=36-50 + sex=M + view=AP,5,136,0.002244150358073991,True,True
+700,Effusion + Infiltration + age=51-65 + sex=F + view=PA,5,134,0.002211148146925844,True,True
+701,Effusion + Infiltration + age=36-50 + sex=F + view=AP,5,133,0.0021946470413517706,True,True
+702,Effusion + Infiltration + age=18-35 + sex=M + view=AP,5,133,0.0021946470413517706,True,True
+703,Effusion + Mass + age=51-65 + sex=M + view=PA,5,131,0.0021616448302036236,True,True
+704,Atelectasis + Effusion + age=36-50 + sex=M + view=PA,5,124,0.0020461370911851093,True,True
+705,Atelectasis + Effusion + Infiltration + sex=F + view=AP,5,123,0.002029635985611036,True,True

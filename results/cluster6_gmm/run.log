@@ -1,0 +1,70 @@
+2026-12-06 14:38:25  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 14:38:25  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 14:38:30  saved results/cluster6_gmm/baseline_reference.csv
+2026-12-06 14:38:40  14 scores (fine-tuned), full, k=16: 8 s, 41 EM iterations; validation mean AUC hard 0.7478, soft T=1 0.7629
+2026-12-06 14:38:54  14 scores (fine-tuned), full, k=32: 11 s, 37 EM iterations; validation mean AUC hard 0.7636, soft T=1 0.7747
+2026-12-06 14:39:10  14 scores (fine-tuned), full, k=50: 14 s, 34 EM iterations; validation mean AUC hard 0.7529, soft T=1 0.7749
+2026-12-06 14:39:44  14 scores (fine-tuned), full, k=100: 30 s, 38 EM iterations; validation mean AUC hard 0.7613, soft T=1 0.7769
+2026-12-06 14:39:49  14 scores (fine-tuned), diag, k=16: 3 s, 61 EM iterations; validation mean AUC hard 0.7490, soft T=1 0.7609
+2026-12-06 14:39:53  14 scores (fine-tuned), diag, k=32: 2 s, 44 EM iterations; validation mean AUC hard 0.7662, soft T=1 0.7749
+2026-12-06 14:40:00  14 scores (fine-tuned), diag, k=50: 4 s, 50 EM iterations; validation mean AUC hard 0.7682, soft T=1 0.7735
+2026-12-06 14:40:13  14 scores (fine-tuned), diag, k=100: 9 s, 46 EM iterations; validation mean AUC hard 0.7485, soft T=1 0.7762
+2026-12-06 14:40:17  14 scores (fine-tuned), spherical, k=16: 2 s, 23 EM iterations; validation mean AUC hard 0.7466, soft T=1 0.7666
+2026-12-06 14:40:22  14 scores (fine-tuned), spherical, k=32: 2 s, 34 EM iterations; validation mean AUC hard 0.7573, soft T=1 0.7741
+2026-12-06 14:40:29  14 scores (fine-tuned), spherical, k=50: 5 s, 48 EM iterations; validation mean AUC hard 0.7605, soft T=1 0.7772
+2026-12-06 14:40:44  14 scores (fine-tuned), spherical, k=100: 11 s, 50 EM iterations; validation mean AUC hard 0.7638, soft T=1 0.7834
+2026-12-06 14:40:52  112 numbers (fine-tuned heads), diag, k=16: 6 s, 47 EM iterations; validation mean AUC hard 0.7482, soft T=1 0.7526
+2026-12-06 14:41:03  112 numbers (fine-tuned heads), diag, k=32: 9 s, 67 EM iterations; validation mean AUC hard 0.7614, soft T=1 0.7681
+2026-12-06 14:41:13  112 numbers (fine-tuned heads), diag, k=50: 8 s, 89 EM iterations; validation mean AUC hard 0.7595, soft T=1 0.7706
+2026-12-06 14:41:59  112 numbers (fine-tuned heads), diag, k=100: 42 s, 116 EM iterations; validation mean AUC hard 0.7640, soft T=1 0.7754
+2026-12-06 14:42:08  112 numbers (fine-tuned heads), spherical, k=16: 7 s, 66 EM iterations; validation mean AUC hard 0.7482, soft T=1 0.7561
+2026-12-06 14:42:22  112 numbers (fine-tuned heads), spherical, k=32: 11 s, 128 EM iterations; validation mean AUC hard 0.7546, soft T=1 0.7568
+2026-12-06 14:42:37  112 numbers (fine-tuned heads), spherical, k=50: 12 s, 81 EM iterations; validation mean AUC hard 0.7582, soft T=1 0.7632
+2026-12-06 14:43:24  112 numbers (fine-tuned heads), spherical, k=100: 42 s, 106 EM iterations; validation mean AUC hard 0.7529, soft T=1 0.7674
+2026-12-06 14:43:24  saved results/cluster6_gmm/validation_grid.csv
+2026-12-06 14:43:25  14 scores (fine-tuned): GMM, hard (chosen): diag, k=50: test mean AUC 0.7485 (validation 0.7682)
+2026-12-06 14:43:26  14 scores (fine-tuned): GMM, soft T=1 (chosen): spherical, k=100, T=1: test mean AUC 0.7710 (validation 0.7834)
+2026-12-06 14:43:28  14 scores (fine-tuned): GMM, soft (chosen): full, k=100, T=4: test mean AUC 0.7788 (validation 0.7880)
+2026-12-06 14:43:29  14 scores (fine-tuned): GMM, k=50, soft (chosen): full, k=50, T=4: test mean AUC 0.7729 (validation 0.7863)
+2026-12-06 14:43:30  112 numbers (fine-tuned heads): GMM, hard (chosen): diag, k=100: test mean AUC 0.7555 (validation 0.7640)
+2026-12-06 14:43:31  112 numbers (fine-tuned heads): GMM, soft T=1 (chosen): diag, k=100, T=1: test mean AUC 0.7637 (validation 0.7754)
+2026-12-06 14:43:32  112 numbers (fine-tuned heads): GMM, soft (chosen): diag, k=100, T=8: test mean AUC 0.7725 (validation 0.7831)
+2026-12-06 14:43:33  112 numbers (fine-tuned heads): GMM, k=50, soft (chosen): diag, k=50, T=8: test mean AUC 0.7626 (validation 0.7729)
+2026-12-06 14:43:33  saved results/cluster6_gmm/test.csv
+2026-12-06 14:43:34  saved results/cluster6_gmm/auc_per_disease.csv
+2026-12-06 14:43:37  saved results/cluster6_gmm/validation_criteria.csv
+2026-12-06 14:45:32  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 14:45:32  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 14:45:37  saved results/cluster6_gmm/baseline_reference.csv
+2026-12-06 14:45:49  14 scores (fine-tuned), full, k=16: 9 s, 41 EM iterations; validation mean AUC hard 0.7478, soft T=1 0.7629
+2026-12-06 14:46:03  14 scores (fine-tuned), full, k=32: 11 s, 37 EM iterations; validation mean AUC hard 0.7636, soft T=1 0.7747
+2026-12-06 14:46:19  14 scores (fine-tuned), full, k=50: 13 s, 34 EM iterations; validation mean AUC hard 0.7529, soft T=1 0.7749
+2026-12-06 14:46:53  14 scores (fine-tuned), full, k=100: 29 s, 38 EM iterations; validation mean AUC hard 0.7613, soft T=1 0.7769
+2026-12-06 14:46:57  14 scores (fine-tuned), diag, k=16: 2 s, 61 EM iterations; validation mean AUC hard 0.7490, soft T=1 0.7609
+2026-12-06 14:47:01  14 scores (fine-tuned), diag, k=32: 2 s, 44 EM iterations; validation mean AUC hard 0.7662, soft T=1 0.7749
+2026-12-06 14:47:08  14 scores (fine-tuned), diag, k=50: 5 s, 50 EM iterations; validation mean AUC hard 0.7682, soft T=1 0.7735
+2026-12-06 14:47:20  14 scores (fine-tuned), diag, k=100: 8 s, 46 EM iterations; validation mean AUC hard 0.7485, soft T=1 0.7762
+2026-12-06 14:47:23  14 scores (fine-tuned), spherical, k=16: 1 s, 23 EM iterations; validation mean AUC hard 0.7466, soft T=1 0.7666
+2026-12-06 14:47:26  14 scores (fine-tuned), spherical, k=32: 1 s, 34 EM iterations; validation mean AUC hard 0.7573, soft T=1 0.7741
+2026-12-06 14:47:33  14 scores (fine-tuned), spherical, k=50: 4 s, 48 EM iterations; validation mean AUC hard 0.7605, soft T=1 0.7772
+2026-12-06 14:47:46  14 scores (fine-tuned), spherical, k=100: 9 s, 50 EM iterations; validation mean AUC hard 0.7638, soft T=1 0.7834
+2026-12-06 14:47:50  112 numbers (fine-tuned heads), diag, k=16: 2 s, 47 EM iterations; validation mean AUC hard 0.7482, soft T=1 0.7526
+2026-12-06 14:47:57  112 numbers (fine-tuned heads), diag, k=32: 4 s, 67 EM iterations; validation mean AUC hard 0.7614, soft T=1 0.7681
+2026-12-06 14:48:07  112 numbers (fine-tuned heads), diag, k=50: 8 s, 89 EM iterations; validation mean AUC hard 0.7595, soft T=1 0.7706
+2026-12-06 14:48:52  112 numbers (fine-tuned heads), diag, k=100: 41 s, 116 EM iterations; validation mean AUC hard 0.7640, soft T=1 0.7754
+2026-12-06 14:48:57  112 numbers (fine-tuned heads), spherical, k=16: 4 s, 66 EM iterations; validation mean AUC hard 0.7482, soft T=1 0.7561
+2026-12-06 14:49:09  112 numbers (fine-tuned heads), spherical, k=32: 9 s, 128 EM iterations; validation mean AUC hard 0.7546, soft T=1 0.7568
+2026-12-06 14:49:19  112 numbers (fine-tuned heads), spherical, k=50: 8 s, 81 EM iterations; validation mean AUC hard 0.7582, soft T=1 0.7632
+2026-12-06 14:50:03  112 numbers (fine-tuned heads), spherical, k=100: 40 s, 106 EM iterations; validation mean AUC hard 0.7529, soft T=1 0.7674
+2026-12-06 14:50:03  saved results/cluster6_gmm/validation_grid.csv
+2026-12-06 14:50:06  14 scores (fine-tuned): GMM, hard (chosen): diag, k=50: test mean AUC 0.7485 (validation 0.7682)
+2026-12-06 14:50:07  14 scores (fine-tuned): GMM, soft T=1 (chosen): spherical, k=100, T=1: test mean AUC 0.7710 (validation 0.7834)
+2026-12-06 14:50:08  14 scores (fine-tuned): GMM, soft (chosen): full, k=100, T=4: test mean AUC 0.7788 (validation 0.7880)
+2026-12-06 14:50:09  14 scores (fine-tuned): GMM, k=50, soft (chosen): full, k=50, T=4: test mean AUC 0.7729 (validation 0.7863)
+2026-12-06 14:50:10  112 numbers (fine-tuned heads): GMM, hard (chosen): diag, k=100: test mean AUC 0.7555 (validation 0.7640)
+2026-12-06 14:50:11  112 numbers (fine-tuned heads): GMM, soft T=1 (chosen): diag, k=100, T=1: test mean AUC 0.7637 (validation 0.7754)
+2026-12-06 14:50:12  112 numbers (fine-tuned heads): GMM, soft (chosen): diag, k=100, T=8: test mean AUC 0.7725 (validation 0.7831)
+2026-12-06 14:50:12  112 numbers (fine-tuned heads): GMM, k=50, soft (chosen): diag, k=50, T=8: test mean AUC 0.7626 (validation 0.7729)
+2026-12-06 14:50:12  saved results/cluster6_gmm/test.csv
+2026-12-06 14:50:14  saved results/cluster6_gmm/auc_per_disease.csv
+2026-12-06 14:50:16  saved results/cluster6_gmm/validation_criteria.csv
