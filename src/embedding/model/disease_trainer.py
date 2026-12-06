@@ -110,6 +110,8 @@ def build_model(cfg: DiseaseTrainConfig, pretrained: bool = True, encoder_kwargs
         init_from = cfg.init_from if pretrained else None
         if encoder_kwargs is None and cfg.init_from is None:
             encoder_kwargs = {"model_name": cfg.model_name}  # saved with the model, so it is rebuilt with the same ViT
+        # the ViT is built for img_size (e.g. 448: a 28 x 28 grid of 16-pixel patches), not for 224 with every input shrunk
+        encoder_kwargs = {**(encoder_kwargs or {}), "img_size": cfg.img_size}
         model = SharedViTHeads(init_from, cfg.head_dim, cfg.drop_path, pretrained=pretrained, encoder_kwargs=encoder_kwargs,
                                n_findings=len(findings))
     elif cfg.design == "separate":

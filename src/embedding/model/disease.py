@@ -41,6 +41,19 @@ class DiseaseHeads(nn.Module):
         return torch.cat([z for z, _ in outs], dim=1), torch.stack([logit for _, logit in outs], dim=1)
 
 
+def _fit_pos_embed(weights: dict, backbone: nn.Module) -> dict:
+    """`weights` with its position embeddings resized to `backbone`'s grid of patches, when the ViT that made them saw
+    another image size (e.g. `best.pt` at 224: 14 x 14 patches, loaded into a ViT at 448: 28 x 28). Interpolated, as timm
+    does for pretrained weights at a new size."""
+    from timm.layers import resample_abs_pos_embed
+
+    pos = weights.get("backbone.pos_embed")
+    if pos is None or pos.shape == backbone.pos_embed.shape:
+        return weights
+    return {**weights, "backbone.pos_embed": resample_abs_pos_embed(
+        pos, new_size=list(backbone.patch_embed.grid_size), num_prefix_tokens=backbone.num_prefix_tokens)}
+
+
 class SharedViTHeads(nn.Module):
     """Design 2: one ViT and 14 heads on its output. The ViT starts from the self-supervised checkpoint `init_from`
     (its contrastive projection head is dropped), or from DINO when `init_from` is None (`pretrained=False`: random,
@@ -63,6 +76,7 @@ class SharedViTHeads(nn.Module):
         self.encoder = XRayViTEncoder(**kwargs, pretrained=pretrained and state is None, projection_dim=None, drop_path=drop_path)
         if state is not None:
             weights = {k: v for k, v in state.get("model", state).items() if k.startswith("backbone.")}
+            weights = _fit_pos_embed(weights, self.encoder.backbone)
             missing = [k for k in self.encoder.load_state_dict(weights, strict=False).missing_keys if k.startswith("backbone.")]
             if missing:
                 raise ValueError(f"{init_from} is missing ViT weights: {missing[:3]} ...")

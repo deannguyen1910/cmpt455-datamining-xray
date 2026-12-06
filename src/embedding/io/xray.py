@@ -3,6 +3,7 @@
 `<data_dir>/processed` (`data_dir` defaults to `data`, e.g. a mounted cloud disk instead):
 
 - 8-bit grayscale PNG
+- optionally (`trim=True`) cropped to the x-ray: the scanner's black bands around it removed (`trim_border`)
 - contrast stretched between the 1st and 99th intensity percentiles
 - resized with aspect ratio kept and padded with black to `size x size`
 - one `metadata.csv` listing every image's path, split, image id and source file (no labels)
@@ -52,7 +53,37 @@ def read_image(path: str | Path) -> np.ndarray:
     return (a - a.min()) / max(float(a.max() - a.min()), 1e-6)
 
 
-def preprocess_image(a: np.ndarray, size: int = 256, percentiles=(1, 99)) -> Image.Image:
+def _edge_lines(dark: np.ndarray, max_n: int) -> int:
+    """How many lines from the start of `dark` are dark in a row, at most `max_n`."""
+    n = 0
+    while n < max_n and dark[n]:
+        n += 1
+    return n
+
+
+def border_box(a: np.ndarray, threshold: float = 0.05, min_bright: float = 0.02, max_frac: float = 0.4) -> tuple[int, int, int, int]:
+    """Pixels of black border on each side of an x-ray in [0, 1]: (top, bottom, left, right).
+
+    A row or column is border when fewer than `min_bright` of its pixels are brighter than `threshold`, i.e. it's
+    (almost) pure black, the empty part of the detector. Counted inwards from each edge and stopping at the first line
+    that isn't border, so dark areas inside the x-ray (the lungs) are never touched. At most `max_frac` of the height or
+    width is removed per side."""
+    bright = a > threshold
+    dark_rows, dark_cols = bright.mean(axis=1) < min_bright, bright.mean(axis=0) < min_bright
+    h, w = a.shape
+    return (_edge_lines(dark_rows, int(h * max_frac)), _edge_lines(dark_rows[::-1], int(h * max_frac)),
+            _edge_lines(dark_cols, int(w * max_frac)), _edge_lines(dark_cols[::-1], int(w * max_frac)))
+
+
+def trim_border(a: np.ndarray, **kwargs) -> np.ndarray:
+    """`a` without its black border (see `border_box`)."""
+    top, bottom, left, right = border_box(a, **kwargs)
+    return a[top : a.shape[0] - bottom, left : a.shape[1] - right]
+
+
+def preprocess_image(a: np.ndarray, size: int = 256, percentiles=(1, 99), trim: bool = False) -> Image.Image:
+    if trim:  # before the contrast stretch, so the black border doesn't count in the percentiles
+        a = trim_border(a)
     lo, hi = np.percentile(a, percentiles)
     a = np.clip((a - lo) / max(hi - lo, 1e-6), 0.0, 1.0)
     img = Image.fromarray((a * 255).round().astype(np.uint8))
@@ -80,9 +111,23 @@ def collect_nih(raw_dir: str | Path) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def _process(job: tuple[str, str, int]) -> None:
-    source, out_path, size = job
-    preprocess_image(read_image(source), size).save(out_path)
+def image_ages(raw_dir: str | Path = "data/raw/NIH") -> pd.Series:
+    """The patient's age in each x-ray (index: image id), from NIH's `Data_Entry_2017.csv`. A few are impossible (above
+    100, up to 414): NIH's data-entry errors."""
+    entries = pd.read_csv(Path(raw_dir) / "Data_Entry_2017.csv", usecols=["Image Index", "Patient Age"])
+    return entries.set_index(entries["Image Index"].str.removesuffix(".png"))["Patient Age"].rename("age")
+
+
+def image_ids_by_age(raw_dir: str | Path, min_age: int, max_age: int) -> list[str]:
+    """Ids of the x-rays whose patient was `min_age` to `max_age` years old (both included) when it was taken. A patient
+    followed over several years can have some x-rays in the range and some out."""
+    ages = image_ages(raw_dir)
+    return ages.index[ages.between(min_age, max_age)].tolist()
+
+
+def _process(job: tuple[str, str, int, bool]) -> None:
+    source, out_path, size, trim = job
+    preprocess_image(read_image(source), size, trim=trim).save(out_path)
 
 
 def preprocess_all(
@@ -90,14 +135,20 @@ def preprocess_all(
     out_dir: str | Path = "data/processed",
     size: int = 256,
     workers: int | None = None,
+    trim: bool = False,
+    image_ids=None,
 ) -> pd.DataFrame:
+    """Preprocess the x-rays in `raw_dir` into `out_dir` (`<split>/<image id>.png` and `metadata.csv`). `image_ids`: only
+    these x-rays (e.g. `image_ids_by_age(raw_dir, 18, 65)`); None = all."""
     raw_dir, out_dir = Path(raw_dir), Path(out_dir)
     meta = collect_nih(raw_dir)
+    if image_ids is not None:
+        meta = meta[meta.image_id.isin(set(image_ids))].reset_index(drop=True)
     meta.insert(0, "path", [f"{split}/{image_id}.png" for split, image_id in zip(meta.split, meta.image_id)])
     for split in meta.split.unique():
         (out_dir / split).mkdir(parents=True, exist_ok=True)
 
-    jobs = [(src, str(out_dir / path), size) for src, path in zip(meta.source, meta.path)]
+    jobs = [(src, str(out_dir / path), size, trim) for src, path in zip(meta.source, meta.path)]
     with ProcessPoolExecutor(max_workers=workers or os.cpu_count()) as pool:
         list(pool.map(_process, jobs, chunksize=64))
 

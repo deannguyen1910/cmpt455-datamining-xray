@@ -201,3 +201,46 @@ def kmeans_report(x_fit: np.ndarray, meta_fit: pd.DataFrame, x_test: np.ndarray,
         "balanced accuracy (16 classes, over-represented)": balanced_accuracy_score(meta_test.finding, pred_over),
     }
     return aucs, summary, km
+
+
+def soft_weights(km: KMeansClassifier, x: np.ndarray, n_nearest: int = 5, temperature: float = 1.0) -> np.ndarray:
+    """(N, k) soft assignment of every image to the fitted clusters of `km`: its `n_nearest` nearest cluster centres
+    share it, weighted by exp(-(d² - d²_nearest) / (temperature * s)), 0 for the other clusters; rows sum to 1.
+    d = distance to a centre; s = the mean squared distance of the training images to their own centre (so
+    `temperature` doesn't depend on the space's scale). `n_nearest=1` (or temperature -> 0) is the usual hard k-means
+    assignment; a high temperature weighs the `n_nearest` clusters equally."""
+    d2 = km.kmeans.transform(x) ** 2  # (N, k)
+    n_nearest = min(n_nearest, d2.shape[1])
+    nearest = np.argsort(d2, axis=1)[:, :n_nearest]  # (N, n_nearest), nearest first
+    d2_near = np.take_along_axis(d2, nearest, axis=1)
+    scale = km.kmeans.inertia_ / len(km.kmeans.labels_)
+    w = np.exp(-(d2_near - d2_near[:, :1]) / (max(temperature, 1e-12) * scale))
+    weights = np.zeros_like(d2)
+    np.put_along_axis(weights, nearest, w / w.sum(axis=1, keepdims=True), axis=1)
+    return weights
+
+
+def soft_report(km: KMeansClassifier, x_test: np.ndarray, meta_fit: pd.DataFrame, meta_test: pd.DataFrame,
+                n_nearest: int = 5, temperature: float = 1.0) -> tuple[pd.Series, dict]:
+    """`kmeans_report` with soft assignment (`soft_weights`) for an already fitted `km` (from `kmeans_report`, named on
+    `meta_fit`): a test image's share of each finding (or class) is the weighted mean of its nearest clusters' shares
+    instead of its one cluster's. Same metrics and rules as `kmeans_report`, except the sets of findings (Jaccard, exact
+    match, F1), which stay per cluster. `n_nearest=1` gives exactly the numbers of `kmeans_report`."""
+    w = soft_weights(km, x_test, n_nearest, temperature)  # (N_test, k)
+    y_fit, y_test = finding_matrix(meta_fit.findings), finding_matrix(meta_test.findings)
+    share = w @ km.cluster_means(y_fit)  # (N_test, 14)
+    over = share > y_fit.mean(axis=0)
+    aucs = pd.Series(per_finding_auc(y_test, share), index=FINDINGS)
+    has_any = w @ km.cluster_means((meta_fit.findings != "No Finding").to_numpy())[:, 0]
+    class_share = w @ km.share  # (N_test, n_classes)
+    prior = pd.Series(np.asarray(meta_fit.finding)).value_counts(normalize=True).reindex(km.classes).to_numpy()
+    summary = {
+        "mean AUC of the 14 findings": float(aucs.mean()),
+        "AUC finding or not": roc_auc_score(meta_test.findings != "No Finding", has_any),
+        "balanced accuracy per disease": float(np.nanmean(per_finding_balanced_accuracy(y_test, over))),
+        "accuracy (16 classes)": accuracy_score(meta_test.finding, km.classes[class_share.argmax(axis=1)]),
+        "balanced accuracy (16 classes)": balanced_accuracy_score(meta_test.finding, km.classes[class_share.argmax(axis=1)]),
+        "balanced accuracy (16 classes, over-represented)": balanced_accuracy_score(
+            meta_test.finding, km.classes[(class_share / prior).argmax(axis=1)]),
+    }
+    return aucs, summary

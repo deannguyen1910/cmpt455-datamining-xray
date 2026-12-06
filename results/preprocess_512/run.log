@@ -1,0 +1,163 @@
+2026-12-05 16:50:58  112,120 x-rays in /tmp/dvn2/data/processed; new copy: /tmp/dvn2/data_512/processed at 512 x 512, trim=True
+2026-12-05 16:51:02  x-rays with any border                    0.308
+2026-12-05 16:51:02  x-rays with more than 20 px               0.136
+2026-12-05 16:51:02  median px trimmed (all sides)             0.000
+2026-12-05 16:51:02  95th percentile px trimmed               56.050
+2026-12-05 16:51:02  smallest share of the area kept           0.705
+2026-12-05 16:51:02  x-rays where a side hit the 40% limit     0.000
+2026-12-05 16:51:02  saved results/preprocess_512/trim_sample.csv
+2026-12-05 16:51:04  preprocessing 112,120 x-rays into /tmp/dvn2/data_512/processed ...
+2026-12-05 16:52:30  ERROR
+2026-12-05 16:52:30  Traceback (most recent call last):
+2026-12-05 16:52:30    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:52:30      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:52:30      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:52:30    File "/tmp/ipykernel_74998/975062575.py", line 8, in <module>
+2026-12-05 16:52:30      preprocess_all(raw_dir, new_dir, size=SIZE, trim=TRIM)
+2026-12-05 16:52:30      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:52:30    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/io/xray.py", line 134, in preprocess_all
+2026-12-05 16:52:30      list(pool.map(_process, jobs, chunksize=64))
+2026-12-05 16:52:30      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:52:30    File "/home/dvn2/miniconda3/lib/python3.13/concurrent/futures/process.py", line 617, in _chain_from_iterable_of_lists
+2026-12-05 16:52:30      for element in iterable:
+2026-12-05 16:52:30                     ^^^^^^^^
+2026-12-05 16:52:30    File "/home/dvn2/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+2026-12-05 16:52:30      yield _result_or_cancel(fs.pop())
+2026-12-05 16:52:30            ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+2026-12-05 16:52:30    File "/home/dvn2/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+2026-12-05 16:52:30      return fut.result(timeout)
+2026-12-05 16:52:30             ~~~~~~~~~~^^^^^^^^^
+2026-12-05 16:52:30    File "/home/dvn2/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 451, in result
+2026-12-05 16:52:30      self._condition.wait(timeout)
+2026-12-05 16:52:30      ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+2026-12-05 16:52:30    File "/home/dvn2/miniconda3/lib/python3.13/threading.py", line 359, in wait
+2026-12-05 16:52:30      waiter.acquire()
+2026-12-05 16:52:30      ~~~~~~~~~~~~~~^^
+2026-12-05 16:52:30  KeyboardInterrupt
+2026-12-05 16:53:08  x-rays with any border                    0.308
+2026-12-05 16:53:08  x-rays with more than 20 px               0.136
+2026-12-05 16:53:08  median px trimmed (all sides)             0.000
+2026-12-05 16:53:08  95th percentile px trimmed               56.050
+2026-12-05 16:53:08  smallest share of the area kept           0.705
+2026-12-05 16:53:08  x-rays where a side hit the 40% limit     0.000
+2026-12-05 16:53:08  saved results/preprocess_512/trim_sample.csv
+2026-12-05 16:54:08  ERROR
+2026-12-05 16:54:08  Traceback (most recent call last):
+2026-12-05 16:54:08    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:54:08      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:54:08      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:54:08    File "/tmp/ipykernel_74998/2114727373.py", line 1, in <module>
+2026-12-05 16:54:08      seed = SEED if SEED is not None else int(np.random.default_rng().integers(1_000_000))
+2026-12-05 16:54:08                     ^^^^
+2026-12-05 16:54:08  NameError: name 'SEED' is not defined
+2026-12-05 16:54:16  112,120 x-rays in /tmp/dvn2/data/processed; new copy: /tmp/dvn2/data_512/processed at 512 x 512, trim=True
+2026-12-05 16:54:18  sample seed 111374 (SEED = 111374 shows the same x-rays again)
+2026-12-05 16:54:22  x-rays with any border                    0.288
+2026-12-05 16:54:22  x-rays with more than 20 px               0.110
+2026-12-05 16:54:22  median px trimmed (all sides)             0.000
+2026-12-05 16:54:22  95th percentile px trimmed               43.050
+2026-12-05 16:54:22  smallest share of the area kept           0.419
+2026-12-05 16:54:22  x-rays where a side hit the 40% limit     0.000
+2026-12-05 16:54:22  saved results/preprocess_512/trim_sample.csv
+2026-12-05 16:54:22  most trimmed shown: 00028450_000 00002072_007 00011553_006 00019092_003 00003170_000 00008468_029 00005446_000 00006585_009 00020900_013 00005318_002 00028348_000 00018949_012
+2026-12-05 16:54:32  sample seed 777918 (SEED = 777918 shows the same x-rays again)
+2026-12-05 16:54:36  x-rays with any border                    0.302
+2026-12-05 16:54:36  x-rays with more than 20 px               0.122
+2026-12-05 16:54:36  median px trimmed (all sides)             0.000
+2026-12-05 16:54:36  95th percentile px trimmed               56.050
+2026-12-05 16:54:36  smallest share of the area kept           0.430
+2026-12-05 16:54:36  x-rays where a side hit the 40% limit     1.000
+2026-12-05 16:54:36  saved results/preprocess_512/trim_sample.csv
+2026-12-05 16:54:36  most trimmed shown: 00027765_000 00011379_021 00027196_005 00005976_003 00001946_001 00022815_072 00001854_004 00029328_002 00029819_002 00028765_020 00005524_001 00029274_003
+2026-12-05 16:54:43  sample seed 684515 (SEED = 684515 shows the same x-rays again)
+2026-12-05 16:54:47  x-rays with any border                    0.274
+2026-12-05 16:54:47  x-rays with more than 20 px               0.130
+2026-12-05 16:54:47  median px trimmed (all sides)             0.000
+2026-12-05 16:54:47  95th percentile px trimmed               57.100
+2026-12-05 16:54:47  smallest share of the area kept           0.564
+2026-12-05 16:54:47  x-rays where a side hit the 40% limit     0.000
+2026-12-05 16:54:47  saved results/preprocess_512/trim_sample.csv
+2026-12-05 16:54:47  most trimmed shown: 00018191_000 00001855_037 00013249_023 00010995_007 00016410_010 00009232_006 00002239_007 00016568_053 00021307_007 00012492_007 00001880_001 00030079_008
+2026-12-05 16:54:53  sample seed 10914 (SEED = 10914 shows the same x-rays again)
+2026-12-05 16:54:56  x-rays with any border                    0.318
+2026-12-05 16:54:56  x-rays with more than 20 px               0.116
+2026-12-05 16:54:56  median px trimmed (all sides)             0.000
+2026-12-05 16:54:56  95th percentile px trimmed               43.100
+2026-12-05 16:54:56  smallest share of the area kept           0.509
+2026-12-05 16:54:56  x-rays where a side hit the 40% limit     0.000
+2026-12-05 16:54:56  saved results/preprocess_512/trim_sample.csv
+2026-12-05 16:54:56  most trimmed shown: 00011677_001 00018191_001 00005134_000 00001637_009 00010698_021 00003148_000 00021919_000 00018543_001 00028426_000 00029594_004 00010360_010 00026451_017
+2026-12-05 16:55:04  sample seed 453287 (SEED = 453287 shows the same x-rays again)
+2026-12-05 16:55:08  x-rays with any border                    0.328
+2026-12-05 16:55:08  x-rays with more than 20 px               0.144
+2026-12-05 16:55:08  median px trimmed (all sides)             0.000
+2026-12-05 16:55:08  95th percentile px trimmed               50.000
+2026-12-05 16:55:08  smallest share of the area kept           0.802
+2026-12-05 16:55:08  x-rays where a side hit the 40% limit     0.000
+2026-12-05 16:55:08  saved results/preprocess_512/trim_sample.csv
+2026-12-05 16:55:08  most trimmed shown: 00028300_006 00020482_023 00003211_004 00011804_012 00000652_014 00014022_097 00013594_047 00028498_000 00016109_001 00014320_004 00014839_002 00019089_017
+2026-12-05 16:55:26  sample seed 549914 (SEED = 549914 shows the same x-rays again)
+2026-12-05 16:55:30  x-rays with any border                    0.332
+2026-12-05 16:55:30  x-rays with more than 20 px               0.116
+2026-12-05 16:55:30  median px trimmed (all sides)             0.000
+2026-12-05 16:55:30  95th percentile px trimmed               47.000
+2026-12-05 16:55:30  smallest share of the area kept           0.469
+2026-12-05 16:55:30  x-rays where a side hit the 40% limit     0.000
+2026-12-05 16:55:30  saved results/preprocess_512/trim_sample.csv
+2026-12-05 16:55:30  most trimmed shown: 00016464_000 00025519_000 00013195_000 00001963_001 00000911_002 00006585_000 00014128_026 00011618_011 00028890_009 00001583_008 00016410_058 00008590_001
+2026-12-05 16:55:37  sample seed 797558 (SEED = 797558 shows the same x-rays again)
+2026-12-05 16:55:41  x-rays with any border                    0.276
+2026-12-05 16:55:41  x-rays with more than 20 px               0.116
+2026-12-05 16:55:41  median px trimmed (all sides)             0.000
+2026-12-05 16:55:41  95th percentile px trimmed               63.150
+2026-12-05 16:55:41  smallest share of the area kept           0.256
+2026-12-05 16:55:41  x-rays where a side hit the 40% limit     0.000
+2026-12-05 16:55:41  saved results/preprocess_512/trim_sample.csv
+2026-12-05 16:55:41  most trimmed shown: 00030213_000 00011146_000 00012051_001 00018250_000 00027252_000 00025582_000 00007034_040 00008468_037 00005416_001 00014364_006 00017258_021 00022815_067
+2026-12-05 16:56:31  preprocessing 112,120 x-rays into /tmp/dvn2/data_512/processed ...
+2026-12-05 16:56:48  ERROR
+2026-12-05 16:56:48  Traceback (most recent call last):
+2026-12-05 16:56:48    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 16:56:48      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 16:56:48      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:56:48    File "/tmp/ipykernel_76288/975062575.py", line 8, in <module>
+2026-12-05 16:56:48      preprocess_all(raw_dir, new_dir, size=SIZE, trim=TRIM)
+2026-12-05 16:56:48      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:56:48    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/io/xray.py", line 134, in preprocess_all
+2026-12-05 16:56:48      list(pool.map(_process, jobs, chunksize=64))
+2026-12-05 16:56:48      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 16:56:48    File "/home/dvn2/miniconda3/lib/python3.13/concurrent/futures/process.py", line 617, in _chain_from_iterable_of_lists
+2026-12-05 16:56:48      for element in iterable:
+2026-12-05 16:56:48                     ^^^^^^^^
+2026-12-05 16:56:48    File "/home/dvn2/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+2026-12-05 16:56:48      yield _result_or_cancel(fs.pop())
+2026-12-05 16:56:48            ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+2026-12-05 16:56:48    File "/home/dvn2/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+2026-12-05 16:56:48      return fut.result(timeout)
+2026-12-05 16:56:48             ~~~~~~~~~~^^^^^^^^^
+2026-12-05 16:56:48    File "/home/dvn2/miniconda3/lib/python3.13/concurrent/futures/_base.py", line 451, in result
+2026-12-05 16:56:48      self._condition.wait(timeout)
+2026-12-05 16:56:48      ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+2026-12-05 16:56:48    File "/home/dvn2/miniconda3/lib/python3.13/threading.py", line 359, in wait
+2026-12-05 16:56:48      waiter.acquire()
+2026-12-05 16:56:48      ~~~~~~~~~~~~~~^^
+2026-12-05 16:56:48  KeyboardInterrupt
+2026-12-05 16:56:55  112,120 x-rays in /tmp/dvn2/data/processed; new copy: /tmp/dvn2/data_512/processed at 512 x 512, trim=True
+2026-12-05 16:56:57  sample seed 728029 (SEED = 728029 shows the same x-rays again)
+2026-12-05 16:57:01  x-rays with any border                    0.350
+2026-12-05 16:57:01  x-rays with more than 20 px               0.154
+2026-12-05 16:57:01  median px trimmed (all sides)             0.000
+2026-12-05 16:57:01  95th percentile px trimmed               60.200
+2026-12-05 16:57:01  smallest share of the area kept           0.564
+2026-12-05 16:57:01  x-rays where a side hit the 40% limit     0.000
+2026-12-05 16:57:01  saved results/preprocess_512/trim_sample.csv
+2026-12-05 16:57:01  most trimmed shown: 00022815_004 00022815_077 00026925_025 00000927_001 00030609_011 00027415_069 00026538_031 00017504_035 00019515_003 00021134_000 00004287_000 00022155_000
+2026-12-05 16:57:10  sample seed 163528 (SEED = 163528 shows the same x-rays again)
+2026-12-05 16:57:13  x-rays with any border                    0.340
+2026-12-05 16:57:13  x-rays with more than 20 px               0.138
+2026-12-05 16:57:13  median px trimmed (all sides)             0.000
+2026-12-05 16:57:13  95th percentile px trimmed               59.100
+2026-12-05 16:57:13  smallest share of the area kept           0.589
+2026-12-05 16:57:13  x-rays where a side hit the 40% limit     0.000
+2026-12-05 16:57:13  saved results/preprocess_512/trim_sample.csv
+2026-12-05 16:57:13  most trimmed shown: 00010805_018 00010805_020 00010805_006 00011553_003 00010100_000 00002033_002 00008468_029 00017972_008 00011553_001 00001187_000 00010805_030 00014826_002

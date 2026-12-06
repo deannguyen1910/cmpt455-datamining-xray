@@ -1,0 +1,163 @@
+2026-12-05 17:22:23  ages 18-65: training 60,602 of 73,549, validation 7,195 of 8,652, test 21,248 of 25,596 x-rays
+2026-12-05 17:22:37  fine-tuning on 60,602 x-rays at 448 px; every epoch is logged to checkpoints/supervised_all_process
+2026-12-05 17:29:59  ERROR
+2026-12-05 17:29:59  Traceback (most recent call last):
+2026-12-05 17:29:59    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 17:29:59      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 17:29:59      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 17:29:59    File "/tmp/ipykernel_83656/3495705411.py", line 4, in <module>
+2026-12-05 17:29:59      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 17:29:59    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 259, in train_disease_model
+2026-12-05 17:29:59      loss = loss_fn(logits.float(), y.to(device))
+2026-12-05 17:29:59                                     ~~~~^^^^^^^^
+2026-12-05 17:29:59  KeyboardInterrupt
+2026-12-05 17:31:52  ages 18-65: training 60,602 of 73,549, validation 7,195 of 8,652, test 21,248 of 25,596 x-rays
+2026-12-05 17:32:04  fine-tuning on 60,602 x-rays at 224 px; every epoch is logged to checkpoints/supervised_all_process_224
+2026-12-05 17:42:45  ERROR
+2026-12-05 17:42:45  Traceback (most recent call last):
+2026-12-05 17:42:45    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 17:42:45      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 17:42:45      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 17:42:45    File "/tmp/ipykernel_85608/3495705411.py", line 4, in <module>
+2026-12-05 17:42:45      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 17:42:45    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 259, in train_disease_model
+2026-12-05 17:42:45      loss = loss_fn(logits.float(), y.to(device))
+2026-12-05 17:42:45                                     ~~~~^^^^^^^^
+2026-12-05 17:42:45  KeyboardInterrupt
+2026-12-05 17:42:51  using checkpoints/supervised_all_process_224/supervised_all_process_224_best.pt: epoch 3 of the run, val AUC 0.7794, ViT at 224 px
+2026-12-05 17:47:39  saved results/cluster5_supervised_all_process/score_auc.csv
+2026-12-05 17:49:46  saved results/cluster5_supervised_all_process/kmeans.csv
+2026-12-05 17:49:48  saved results/cluster5_supervised_all_process/auc_per_disease_k50.csv
+2026-12-05 17:49:49  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_384_numbers_self_supervised.csv
+2026-12-05 17:49:49  k=50, k-means on 384 numbers (self-supervised): mean accuracy 49.9%, mean balanced accuracy 59.3%
+2026-12-05 17:49:49  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_384_numbers_fine_tuned.csv
+2026-12-05 17:49:49  k=50, k-means on 384 numbers (fine-tuned): mean accuracy 58.8%, mean balanced accuracy 67.4%
+2026-12-05 17:49:49  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_14_scores_fine_tuned.csv
+2026-12-05 17:49:49  k=50, k-means on 14 scores (fine-tuned): mean accuracy 57.8%, mean balanced accuracy 67.0%
+2026-12-05 17:49:49  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_112_numbers_fine_tuned_heads.csv
+2026-12-05 17:49:49  k=50, k-means on 112 numbers (fine-tuned heads): mean accuracy 58.0%, mean balanced accuracy 66.7%
+2026-12-05 17:49:49  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_all_inputs.csv
+2026-12-05 17:49:49  saved results/cluster5_supervised_all_process/confusion_k50_14_scores_fine_tuned.csv
+2026-12-05 17:54:41  saved results/cluster5_supervised_all_process/comparison.csv
+2026-12-05 17:54:41  k=50, test x-rays aged 18-65:
+2026-12-05 17:54:41                                                                  mean AUC, k-means  mean AUC, scores without k-means  balanced accuracy per disease  accuracy (16 classes)  balanced accuracy (16 classes)
+2026-12-05 17:54:41                                                                                                                                                                                                           
+2026-12-05 17:54:41  self-supervised, 384 numbers                                                0.627                               NaN                          0.594                  0.415                           0.070
+2026-12-05 17:54:41  fine-tuned 14 x 14 grid, all ages, 256 px, 14 scores                        0.741                             0.784                          0.677                  0.474                           0.092
+2026-12-05 17:54:41  fine-tuned 28 x 28 grid (ViT-S/8), all ages, 256 px, 14 scores              0.752                             0.793                          0.680                  0.476                           0.087
+2026-12-05 17:54:41  this: 512 px trimmed, 18-65, ViT at 224, 384 numbers                        0.742                             0.777                          0.674                  0.470                           0.085
+2026-12-05 17:54:41  this: 512 px trimmed, 18-65, ViT at 224, 14 scores                          0.740                             0.777                          0.670                  0.474                           0.086
+2026-12-05 17:54:41  this: 512 px trimmed, 18-65, ViT at 224, 112 numbers                        0.739                             0.777                          0.667                  0.481                           0.088
+2026-12-05 17:56:26  ages 18-65: training 60,602 of 73,549, validation 7,195 of 8,652, test 21,248 of 25,596 x-rays
+2026-12-05 17:56:26  fine-tuning on 60,602 x-rays at 224 px; every epoch is logged to checkpoints/supervised_all_process_dino
+2026-12-05 18:24:00  ERROR
+2026-12-05 18:24:00  Traceback (most recent call last):
+2026-12-05 18:24:00    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-05 18:24:00      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-05 18:24:00      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05 18:24:00    File "/tmp/ipykernel_85608/3495705411.py", line 4, in <module>
+2026-12-05 18:24:00      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-05 18:24:00    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 259, in train_disease_model
+2026-12-05 18:24:00      loss = loss_fn(logits.float(), y.to(device))
+2026-12-05 18:24:00                                     ~~~~^^^^^^^^
+2026-12-05 18:24:00  KeyboardInterrupt
+2026-12-05 18:24:23  using checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt: epoch 8 of the run, val AUC 0.8010, ViT at 224 px
+2026-12-05 18:25:19  saved results/cluster5_supervised_all_process/score_auc.csv
+2026-12-05 18:27:27  saved results/cluster5_supervised_all_process/kmeans.csv
+2026-12-05 18:27:32  saved results/cluster5_supervised_all_process/auc_per_disease_k50.csv
+2026-12-05 18:27:33  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_384_numbers_self_supervised.csv
+2026-12-05 18:27:33  k=50, k-means on 384 numbers (self-supervised): mean accuracy 50.1%, mean balanced accuracy 59.4%
+2026-12-05 18:27:33  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_384_numbers_fine_tuned.csv
+2026-12-05 18:27:33  k=50, k-means on 384 numbers (fine-tuned): mean accuracy 61.6%, mean balanced accuracy 67.8%
+2026-12-05 18:27:33  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_14_scores_fine_tuned.csv
+2026-12-05 18:27:33  k=50, k-means on 14 scores (fine-tuned): mean accuracy 64.7%, mean balanced accuracy 69.0%
+2026-12-05 18:27:33  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_112_numbers_fine_tuned_heads.csv
+2026-12-05 18:27:33  k=50, k-means on 112 numbers (fine-tuned heads): mean accuracy 62.8%, mean balanced accuracy 68.5%
+2026-12-05 18:27:33  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_all_inputs.csv
+2026-12-05 18:27:33  saved results/cluster5_supervised_all_process/confusion_k50_14_scores_fine_tuned.csv
+2026-12-05 18:32:28  saved results/cluster5_supervised_all_process/comparison.csv
+2026-12-05 18:32:28  k=50, test x-rays aged 18-65:
+2026-12-05 18:32:28                                                                    mean AUC, k-means  mean AUC, scores without k-means  balanced accuracy per disease  accuracy (16 classes)  balanced accuracy (16 classes)
+2026-12-05 18:32:28                                                                                                                                                                                                             
+2026-12-05 18:32:28  self-supervised, 384 numbers                                                  0.627                               NaN                          0.594                  0.415                           0.070
+2026-12-05 18:32:28  fine-tuned 14 x 14 grid, all ages, 256 px, 14 scores                          0.742                             0.784                          0.675                  0.474                           0.092
+2026-12-05 18:32:28  fine-tuned 28 x 28 grid (ViT-S/8), all ages, 256 px, 14 scores                0.751                             0.793                          0.680                  0.477                           0.087
+2026-12-05 18:32:28  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 384 numbers              0.741                             0.791                          0.678                  0.472                           0.100
+2026-12-05 18:32:28  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 14 scores                0.750                             0.791                          0.690                  0.481                           0.088
+2026-12-05 18:32:28  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 112 numbers              0.748                             0.791                          0.685                  0.479                           0.087
+2026-12-05 18:56:18  ages 18-65: training 60,602 of 73,549, validation 7,195 of 8,652, test 21,248 of 25,596 x-rays
+2026-12-05 18:56:41  using checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt: epoch 8 of the run, val AUC 0.8010, ViT at 224 px
+2026-12-05 18:57:34  saved results/cluster5_supervised_all_process/score_auc.csv
+2026-12-05 18:59:40  saved results/cluster5_supervised_all_process/kmeans.csv
+2026-12-05 18:59:46  k=300 on 14 scores (fine-tuned): mean AUC 0.750, balanced accuracy per disease 69.1%, 202 training x-rays per cluster (3 s)
+2026-12-05 18:59:51  k=500 on 14 scores (fine-tuned): mean AUC 0.746, balanced accuracy per disease 69.0%, 121 training x-rays per cluster (5 s)
+2026-12-05 19:00:00  k=1,000 on 14 scores (fine-tuned): mean AUC 0.735, balanced accuracy per disease 68.4%, 61 training x-rays per cluster (9 s)
+2026-12-05 19:00:20  k=2,000 on 14 scores (fine-tuned): mean AUC 0.710, balanced accuracy per disease 67.2%, 30 training x-rays per cluster (19 s)
+2026-12-05 19:00:31  k=300 on 112 numbers (fine-tuned heads): mean AUC 0.746, balanced accuracy per disease 69.0%, 202 training x-rays per cluster (11 s)
+2026-12-05 19:00:48  k=500 on 112 numbers (fine-tuned heads): mean AUC 0.743, balanced accuracy per disease 68.8%, 121 training x-rays per cluster (16 s)
+2026-12-05 19:01:17  k=1,000 on 112 numbers (fine-tuned heads): mean AUC 0.727, balanced accuracy per disease 67.5%, 61 training x-rays per cluster (30 s)
+2026-12-05 19:02:15  k=2,000 on 112 numbers (fine-tuned heads): mean AUC 0.705, balanced accuracy per disease 66.7%, 30 training x-rays per cluster (58 s)
+2026-12-05 19:02:15  saved results/cluster5_supervised_all_process/kmeans_more_clusters.csv
+2026-12-05 19:02:19  saved results/cluster5_supervised_all_process/auc_per_disease_k50.csv
+2026-12-05 19:02:20  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_384_numbers_self_supervised.csv
+2026-12-05 19:02:20  k=50, k-means on 384 numbers (self-supervised): mean accuracy 50.1%, mean balanced accuracy 59.4%
+2026-12-05 19:02:20  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_384_numbers_fine_tuned.csv
+2026-12-05 19:02:20  k=50, k-means on 384 numbers (fine-tuned): mean accuracy 61.6%, mean balanced accuracy 67.8%
+2026-12-05 19:02:20  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_14_scores_fine_tuned.csv
+2026-12-05 19:02:20  k=50, k-means on 14 scores (fine-tuned): mean accuracy 64.6%, mean balanced accuracy 69.0%
+2026-12-05 19:02:20  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_112_numbers_fine_tuned_heads.csv
+2026-12-05 19:02:20  k=50, k-means on 112 numbers (fine-tuned heads): mean accuracy 62.7%, mean balanced accuracy 68.5%
+2026-12-05 19:02:20  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_all_inputs.csv
+2026-12-05 19:02:20  saved results/cluster5_supervised_all_process/confusion_k50_14_scores_fine_tuned.csv
+2026-12-05 19:07:10  saved results/cluster5_supervised_all_process/comparison.csv
+2026-12-05 19:07:10  k=50, test x-rays aged 18-65:
+2026-12-05 19:07:10                                                                    mean AUC, k-means  mean AUC, scores without k-means  balanced accuracy per disease  accuracy (16 classes)  balanced accuracy (16 classes)
+2026-12-05 19:07:10                                                                                                                                                                                                             
+2026-12-05 19:07:10  self-supervised, 384 numbers                                                  0.627                               NaN                          0.594                  0.415                           0.070
+2026-12-05 19:07:10  fine-tuned 14 x 14 grid, all ages, 256 px, 14 scores                          0.742                             0.784                          0.676                  0.474                           0.092
+2026-12-05 19:07:10  fine-tuned 28 x 28 grid (ViT-S/8), all ages, 256 px, 14 scores                0.752                             0.793                          0.680                  0.475                           0.087
+2026-12-05 19:07:10  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 384 numbers              0.741                             0.791                          0.678                  0.472                           0.100
+2026-12-05 19:07:10  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 14 scores                0.750                             0.791                          0.690                  0.481                           0.088
+2026-12-05 19:07:10  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 112 numbers              0.748                             0.791                          0.685                  0.479                           0.087
+2026-12-05 19:13:54  ages 18-65: training 60,602 of 73,549, validation 7,195 of 8,652, test 21,248 of 25,596 x-rays
+2026-12-05 19:14:08  using checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt: epoch 8 of the run, val AUC 0.8010, ViT at 224 px
+2026-12-05 19:15:02  saved results/cluster5_supervised_all_process/score_auc.csv
+2026-12-05 19:15:29  saved results/cluster5_supervised_all_process/choose_k.csv
+2026-12-05 19:15:29  k chosen on 7,195 validation x-rays, k-means on 14 scores (fine-tuned), by mean AUC of the 14 findings: 16: 0.7634, 25: 0.7561, 32: 0.7643, 50: 0.7739, 75: 0.7638, 100: 0.7655, 150: 0.7641, 200: 0.7618, 300: 0.7474, 500: 0.7434
+2026-12-05 19:15:29  K_BEST = 50 (best 0.7739 at k=50; smallest k within 0.002)
+2026-12-05 19:17:42  saved results/cluster5_supervised_all_process/kmeans.csv
+2026-12-05 19:17:49  k=300 on 14 scores (fine-tuned): mean AUC 0.752, balanced accuracy per disease 69.2%, 202 training x-rays per cluster (3 s)
+2026-12-05 19:17:54  k=500 on 14 scores (fine-tuned): mean AUC 0.746, balanced accuracy per disease 69.0%, 121 training x-rays per cluster (5 s)
+2026-12-05 19:18:03  k=1,000 on 14 scores (fine-tuned): mean AUC 0.735, balanced accuracy per disease 68.4%, 61 training x-rays per cluster (9 s)
+2026-12-05 19:18:22  k=2,000 on 14 scores (fine-tuned): mean AUC 0.710, balanced accuracy per disease 67.2%, 30 training x-rays per cluster (19 s)
+2026-12-05 19:18:34  k=300 on 112 numbers (fine-tuned heads): mean AUC 0.754, balanced accuracy per disease 69.2%, 202 training x-rays per cluster (12 s)
+2026-12-05 19:18:50  k=500 on 112 numbers (fine-tuned heads): mean AUC 0.743, balanced accuracy per disease 68.8%, 121 training x-rays per cluster (16 s)
+2026-12-05 19:19:19  k=1,000 on 112 numbers (fine-tuned heads): mean AUC 0.727, balanced accuracy per disease 67.5%, 61 training x-rays per cluster (29 s)
+2026-12-05 19:20:18  k=2,000 on 112 numbers (fine-tuned heads): mean AUC 0.705, balanced accuracy per disease 66.7%, 30 training x-rays per cluster (59 s)
+2026-12-05 19:20:18  saved results/cluster5_supervised_all_process/kmeans_more_clusters.csv
+2026-12-05 19:20:29  k=50, 14 scores (fine-tuned): soft n=10, temperature=1 chosen on validation (mean AUC of the 14 findings 0.7890 vs hard 0.7741); test mean AUC 0.750 -> 0.777, balanced accuracy per disease 69.0% -> 68.7%
+2026-12-05 19:20:37  k=50, 112 numbers (fine-tuned heads): soft n=10, temperature=2 chosen on validation (mean AUC of the 14 findings 0.7873 vs hard 0.7513); test mean AUC 0.748 -> 0.775, balanced accuracy per disease 68.5% -> 67.9%
+2026-12-05 19:20:47  k=50, 384 numbers (fine-tuned): soft n=5, temperature=0.5 chosen on validation (mean AUC of the 14 findings 0.7943 vs hard 0.7765); test mean AUC 0.741 -> 0.773, balanced accuracy per disease 67.8% -> 68.8%
+2026-12-05 19:20:47  saved results/cluster5_supervised_all_process/soft_assignment_validation.csv
+2026-12-05 19:20:47  saved results/cluster5_supervised_all_process/soft_assignment.csv
+2026-12-05 19:20:47  saved results/cluster5_supervised_all_process/auc_per_disease_k50.csv
+2026-12-05 19:20:47  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_384_numbers_self_supervised.csv
+2026-12-05 19:20:47  k=50, k-means on 384 numbers (self-supervised): mean accuracy 50.1%, mean balanced accuracy 59.4%
+2026-12-05 19:20:47  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_384_numbers_fine_tuned.csv
+2026-12-05 19:20:47  k=50, k-means on 384 numbers (fine-tuned): mean accuracy 61.8%, mean balanced accuracy 67.8%
+2026-12-05 19:20:47  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_14_scores_fine_tuned.csv
+2026-12-05 19:20:47  k=50, k-means on 14 scores (fine-tuned): mean accuracy 64.7%, mean balanced accuracy 69.0%
+2026-12-05 19:20:47  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_112_numbers_fine_tuned_heads.csv
+2026-12-05 19:20:47  k=50, k-means on 112 numbers (fine-tuned heads): mean accuracy 62.8%, mean balanced accuracy 68.5%
+2026-12-05 19:20:47  saved results/cluster5_supervised_all_process/accuracy_per_disease_k50_all_inputs.csv
+2026-12-05 19:20:48  saved results/cluster5_supervised_all_process/confusion_k50_14_scores_fine_tuned.csv
+2026-12-05 19:25:42  saved results/cluster5_supervised_all_process/comparison.csv
+2026-12-05 19:25:42  k=50, test x-rays aged 18-65:
+2026-12-05 19:25:42                                                                    mean AUC, k-means  mean AUC, scores without k-means  balanced accuracy per disease  accuracy (16 classes)  balanced accuracy (16 classes)
+2026-12-05 19:25:42                                                                                                                                                                                                             
+2026-12-05 19:25:42  self-supervised, 384 numbers                                                  0.627                               NaN                          0.592                  0.418                           0.071
+2026-12-05 19:25:42  fine-tuned 14 x 14 grid, all ages, 256 px, 14 scores                          0.744                             0.784                          0.676                  0.475                           0.093
+2026-12-05 19:25:42  fine-tuned 28 x 28 grid (ViT-S/8), all ages, 256 px, 14 scores                0.752                             0.793                          0.681                  0.475                           0.087
+2026-12-05 19:25:42  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 384 numbers              0.741                             0.791                          0.678                  0.472                           0.100
+2026-12-05 19:25:42  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 14 scores                0.750                             0.791                          0.690                  0.481                           0.088
+2026-12-05 19:25:42  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 112 numbers              0.748                             0.791                          0.685                  0.479                           0.087
