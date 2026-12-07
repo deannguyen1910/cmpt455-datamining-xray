@@ -108,3 +108,49 @@
 2026-12-06 19:12:25  test mean AUC: baseline 0.7771, combination 0.7943 (difference +0.0172, 95% interval +0.0138 to +0.0217)
 2026-12-06 19:12:29  saved results/cluster16_combination/per_finding.csv
 2026-12-06 19:12:30  saved settings.json and predictions.npz to results/cluster16_combination, and this notebook's rows to results/summary/best_models.csv
+2026-12-06 19:26:26  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 19:26:27  training 57,572 x-rays (3,030 outliers removed: top 5% by k-NN distance in the 384 numbers (self-supervised); 54% of them AP, against 35% of all), validation 7,195, test 21,248; trimmed 512 px, ages 18-65
+2026-12-06 19:26:27  TRAIN_CONFIG: lr 0.0002, seed 0 -> checkpoints/combination_without_outliers_lr0.0002_seed0_e83496
+2026-12-06 19:26:28  models: seed 0 in checkpoints/combination_without_outliers_lr0.0002_seed0_e83496, seed 1 in checkpoints/combination_without_outliers_lr0.0002_seed1_44c83f, seed 2 in checkpoints/combination_without_outliers_lr0.0002_seed2_285af2
+2026-12-06 19:26:31  seed 0: using checkpoints/combination_without_outliers_lr0.0002_seed0_e83496/combination_without_outliers_lr0.0002_seed0_e83496_best.pt: epoch 11 of the run, val AUC 0.8011
+2026-12-06 19:26:36  seed 1: using checkpoints/combination_without_outliers_lr0.0002_seed1_44c83f/combination_without_outliers_lr0.0002_seed1_44c83f_best.pt: epoch 10 of the run, val AUC 0.7958
+2026-12-06 19:26:39  seed 2: using checkpoints/combination_without_outliers_lr0.0002_seed2_285af2/combination_without_outliers_lr0.0002_seed2_285af2_best.pt: epoch 8 of the run, val AUC 0.8022
+2026-12-06 19:26:40  saved results/cluster16_combination/score_auc.csv
+2026-12-06 19:26:40  saved results/cluster16_combination/scores_without_clustering.csv
+2026-12-06 19:26:58  saved results/cluster16_combination/choose_k.csv
+2026-12-06 19:26:58  k chosen on 7,195 validation x-rays, k-means on 14 scores (fine-tuned, averaged), by mean AUC of the 14 findings: 16: 0.7621, 25: 0.7716, 32: 0.7750, 50: 0.7688, 75: 0.7745, 100: 0.7732, 150: 0.7630, 200: 0.7598, 300: 0.7524, 500: 0.7416
+2026-12-06 19:26:58  K_BEST = 32 (best 0.7750 at k=32; smallest k within 0.002)
+2026-12-06 19:29:09  saved results/cluster16_combination/kmeans.csv
+2026-12-06 19:29:16  k=300 on 14 scores (fine-tuned, averaged): mean AUC 0.755, balanced accuracy per disease 69.8%, 192 training x-rays per cluster (3 s)
+2026-12-06 19:29:20  k=500 on 14 scores (fine-tuned, averaged): mean AUC 0.749, balanced accuracy per disease 69.6%, 115 training x-rays per cluster (5 s)
+2026-12-06 19:29:29  k=1,000 on 14 scores (fine-tuned, averaged): mean AUC 0.735, balanced accuracy per disease 68.8%, 58 training x-rays per cluster (8 s)
+2026-12-06 19:29:47  k=2,000 on 14 scores (fine-tuned, averaged): mean AUC 0.715, balanced accuracy per disease 67.9%, 29 training x-rays per cluster (18 s)
+2026-12-06 19:29:57  k=300 on 112 numbers (fine-tuned heads): mean AUC 0.751, balanced accuracy per disease 69.5%, 192 training x-rays per cluster (10 s)
+2026-12-06 19:30:12  k=500 on 112 numbers (fine-tuned heads): mean AUC 0.740, balanced accuracy per disease 68.7%, 115 training x-rays per cluster (15 s)
+2026-12-06 19:30:40  k=1,000 on 112 numbers (fine-tuned heads): mean AUC 0.728, balanced accuracy per disease 68.3%, 58 training x-rays per cluster (28 s)
+2026-12-06 19:31:34  k=2,000 on 112 numbers (fine-tuned heads): mean AUC 0.708, balanced accuracy per disease 67.3%, 29 training x-rays per cluster (54 s)
+2026-12-06 19:31:34  saved results/cluster16_combination/kmeans_more_clusters.csv
+2026-12-06 19:31:44  k=32, 14 scores (fine-tuned, averaged): soft n=20, temperature=1 chosen on validation (mean AUC of the 14 findings 0.7900 vs hard 0.7750); test mean AUC 0.755 -> 0.788, balanced accuracy per disease 68.9% -> 70.0%
+2026-12-06 19:31:51  k=32, 112 numbers (fine-tuned heads): soft n=10, temperature=1 chosen on validation (mean AUC of the 14 findings 0.7977 vs hard 0.7430); test mean AUC 0.746 -> 0.785, balanced accuracy per disease 68.3% -> 69.0%
+2026-12-06 19:32:01  k=32, 384 numbers (fine-tuned): soft n=20, temperature=0.5 chosen on validation (mean AUC of the 14 findings 0.7943 vs hard 0.7468); test mean AUC 0.744 -> 0.787, balanced accuracy per disease 68.2% -> 68.8%
+2026-12-06 19:32:01  saved results/cluster16_combination/soft_assignment_validation.csv
+2026-12-06 19:32:01  saved results/cluster16_combination/soft_assignment.csv
+2026-12-06 19:32:01  saved results/cluster16_combination/auc_per_disease_k32.csv
+2026-12-06 19:32:01  saved results/cluster16_combination/accuracy_per_disease_k32_384_numbers_self_supervised.csv
+2026-12-06 19:32:01  saved results/cluster16_combination/accuracy_per_disease_k32_384_numbers_fine_tuned.csv
+2026-12-06 19:32:01  saved results/cluster16_combination/accuracy_per_disease_k32_14_scores_fine_tuned_averaged.csv
+2026-12-06 19:32:01  saved results/cluster16_combination/accuracy_per_disease_k32_112_numbers_fine_tuned_heads.csv
+2026-12-06 19:32:01  saved results/cluster16_combination/accuracy_per_disease_k32_all_inputs.csv
+2026-12-06 19:32:01  saved results/cluster16_combination/confusion_k32_14_scores_fine_tuned_averaged.csv
+2026-12-06 19:32:14  25 k-means starts in 11 s
+2026-12-06 19:32:48  Gaussian mixture in 34 s; temperature chosen on validation: 4
+2026-12-06 19:33:09  NMF and k-means per model in 21 s
+2026-12-06 19:33:10  saved results/cluster16_combination/members.csv
+2026-12-06 19:33:16  greedy selection: best at step 23 (validation mean AUC 0.7956); weights Gaussian mixture (full, k=100, T=4) x13, soft k-means per model (k=50), averaged x10
+2026-12-06 19:33:16  saved results/cluster16_combination/greedy_history.csv
+2026-12-06 19:33:16  saved results/cluster16_combination/combination.csv
+2026-12-06 19:33:16  saved results/cluster16_combination/weights.csv
+2026-12-06 19:34:57  saved results/cluster16_combination/test.csv
+2026-12-06 19:34:57  test mean AUC: baseline 0.7768, combination 0.7943 (difference +0.0175, 95% interval +0.0141 to +0.0220)
+2026-12-06 19:35:00  saved results/cluster16_combination/per_finding.csv
+2026-12-06 19:35:01  saved settings.json and predictions.npz to results/cluster16_combination, and this notebook's rows to results/summary/best_models.csv

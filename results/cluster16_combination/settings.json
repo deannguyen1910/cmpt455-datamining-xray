@@ -57,14 +57,14 @@
     "soft k-means per model (k=50), averaged": 10
   },
   "test mean AUC": {
-    "baseline: k-means k=50, soft": 0.7770694100824892,
-    "without outliers, one model (seed 0): k-means k=50, soft": 0.7868826410636578,
-    "member: soft k-means": 0.7878984302686662,
-    "member: 25 k-means starts, averaged": 0.7888961845414301,
+    "baseline: k-means k=50, soft": 0.776768225473376,
+    "without outliers, one model (seed 0): k-means k=50, soft": 0.7868826279272371,
+    "member: soft k-means": 0.7878984404557444,
+    "member: 25 k-means starts, averaged": 0.788895090679352,
     "member: Gaussian mixture (full, k=100, T=4)": 0.7877317903713151,
     "member: NMF factors as weights (r=24, 224 head parts), per model, averaged": 0.7926154894257645,
-    "member: soft k-means per model (k=50), averaged": 0.7925009828388431,
-    "combination (greedy on validation)": 0.7943012835092881,
+    "member: soft k-means per model (k=50), averaged": 0.792524128023583,
+    "combination (greedy on validation)": 0.79430557497926,
     "ceiling: baseline's scores, no clustering": 0.7912683563901135,
     "ceiling: average of the 3 models' scores, no clustering": 0.8062289146257084
   }

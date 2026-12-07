@@ -1,8 +1,8 @@
 model,notebook,mean AUC of the 14 findings,accuracy (16 classes),balanced accuracy per disease
 "average of 3 fine-tuned models' scores without clustering (ceiling, not a clustering)",cluster16_combination,0.8062289146257084,,
-"combination of everything (greedy on validation), 3 models without outliers",cluster16_combination,0.7943012835092881,,0.6954243690121775
+"combination of everything (greedy on validation), 3 models without outliers",cluster16_combination,0.79430557497926,0.48239834337349397,0.6953458160717474
 "fine-tuned 14 scores without clustering (ceiling, not a clustering)",cluster5_supervised_all_process,0.7912683563901135,,
-"fine-tuned ViT without outliers (one model) + k-means (k=50), soft",cluster16_combination,0.7868826410636578,,0.6969043485659648
+"fine-tuned ViT without outliers (one model) + k-means (k=50), soft",cluster16_combination,0.7868826279272371,0.4872458584337349,0.6969043485659648
 "NMF factors as weights, 112 head numbers (r=24)",cluster11_nmf,0.7814442208285693,0.389730798192771,0.655671079499676
 "NMF (r=40) + k-means, soft, 112 head numbers",cluster11_nmf,0.7788312963596757,0.4724209337349397,0.6905306081379956
 "GMM full covariance, k=100, T=4, 14 scores",cluster6_gmm,0.7787788394625952,0.4730798192771084,0.682848233702275

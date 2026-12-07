@@ -1,3 +1,3 @@
-,validation: mean AUC of the 14 findings,validation: balanced accuracy per disease,test: mean AUC of the 14 findings,test: balanced accuracy per disease
-plain average of all members,0.7927267542281375,0.7190258214415836,0.7942446720767292,0.694755431651666
-combination (greedy on validation),0.7955896169074348,0.7232225672251319,0.7943012835092881,0.6954243690121775
+,validation: mean AUC of the 14 findings,validation: balanced accuracy per disease,validation: accuracy (16 classes),validation: balanced accuracy (16 classes),"validation: balanced accuracy (16 classes, over-represented)",test: mean AUC of the 14 findings,test: balanced accuracy per disease,test: accuracy (16 classes),test: balanced accuracy (16 classes),"test: balanced accuracy (16 classes, over-represented)"
+plain average of all members,0.7927278571256855,0.7190365434519935,0.5054899235580264,0.07957304702854172,0.26250903444420803,0.7942466856020552,0.6947451829224155,0.4652202560240964,0.08138586538395781,0.2971566008748924
+combination (greedy on validation),0.7955903140363716,0.7234395951384364,0.5175816539263377,0.08712183068061602,0.2689694715157138,0.79430557497926,0.6953458160717474,0.48239834337349397,0.08652724374317557,0.29810565118004884
