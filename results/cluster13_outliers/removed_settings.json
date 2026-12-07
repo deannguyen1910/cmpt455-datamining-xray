@@ -1,0 +1,8 @@
+{
+  "score": "self-supervised 384: k-NN distance",
+  "q": 0.05,
+  "n_removed": 3030,
+  "n_kept": 57572,
+  "random_seed": 0,
+  "n_training": 60602
+}

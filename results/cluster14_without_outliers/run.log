@@ -1,0 +1,32 @@
+2026-12-06 16:01:59  train_without_outliers.csv: 3,030 training x-rays removed (top 5% by self-supervised 384: k-NN distance); training 57,572 of 60,602, validation 7,195, test 21,248
+2026-12-06 16:01:59  fine-tuning on 57,572 x-rays; every epoch is logged to checkpoints/baseline_without_outliers
+2026-12-06 16:26:36  ERROR
+2026-12-06 16:26:36  Traceback (most recent call last):
+2026-12-06 16:26:36    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-06 16:26:36      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-06 16:26:36      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 16:26:36    File "/tmp/ipykernel_1266796/298816577.py", line 17, in <module>
+2026-12-06 16:26:36      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-06 16:26:36    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 259, in train_disease_model
+2026-12-06 16:26:36      loss = loss_fn(logits.float(), y.to(device))
+2026-12-06 16:26:36                                     ~~~~^^^^^^^^
+2026-12-06 16:26:36  KeyboardInterrupt
+2026-12-06 16:26:51  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 16:28:49  saved results/cluster14_without_outliers/comparison.csv
+2026-12-06 16:28:49  saved results/cluster14_without_outliers/difference_bootstrap.csv
+2026-12-06 16:28:49  test mean AUC, soft k-means: baseline 0.7768, without outliers 0.7778 (difference +0.0009, 95% interval -0.0057 to +0.0083)
+2026-12-06 16:28:50  saved results/cluster14_without_outliers/per_finding.csv
+2026-12-06 16:28:50  saved results/cluster14_without_outliers/outliers_vs_rest.csv
+2026-12-06 16:35:54  train_without_outliers.csv: 3,030 training x-rays removed (top 5% by self-supervised 384: k-NN distance); training 57,572 of 60,602, validation 7,195, test 21,248
+2026-12-06 16:35:54  settings: the baseline's, checkpoints in checkpoints/baseline_without_outliers
+2026-12-06 16:35:54  fine-tuning on 57,572 x-rays; every epoch is logged to checkpoints/baseline_without_outliers
+2026-12-06 16:37:10  train_without_outliers.csv: 3,030 training x-rays removed (top 5% by self-supervised 384: k-NN distance); training 57,572 of 60,602, validation 7,195, test 21,248
+2026-12-06 16:37:10  settings: the baseline's, checkpoints in checkpoints/baseline_without_outliers
+2026-12-06 16:37:10  fine-tuning on 57,572 x-rays; every epoch is logged to checkpoints/baseline_without_outliers
+2026-12-06 16:48:16  fine-tuned model ready
+2026-12-06 16:48:20  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 16:49:19  saved results/cluster14_without_outliers/comparison.csv
+2026-12-06 16:49:19  saved results/cluster14_without_outliers/difference_bootstrap.csv
+2026-12-06 16:49:19  test mean AUC, soft k-means: baseline 0.7771, without outliers 0.7777 (difference +0.0006, 95% interval -0.0059 to +0.0082)
+2026-12-06 16:49:21  saved results/cluster14_without_outliers/per_finding.csv
+2026-12-06 16:49:21  saved results/cluster14_without_outliers/outliers_vs_rest.csv

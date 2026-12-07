@@ -1,0 +1,3 @@
+,times chosen,weight
+"Gaussian mixture (full, k=100, T=4)",13,0.5652173913043478
+"soft k-means per model (k=50), averaged",10,0.43478260869565216

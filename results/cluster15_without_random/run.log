@@ -1,0 +1,33 @@
+2026-12-06 16:02:02  train_without_random.csv: 3,030 training x-rays removed (random (seed 0)); training 57,572 of 60,602, validation 7,195, test 21,248
+2026-12-06 16:02:03  fine-tuning on 57,572 x-rays; every epoch is logged to checkpoints/baseline_without_random
+2026-12-06 16:26:39  ERROR
+2026-12-06 16:26:39  Traceback (most recent call last):
+2026-12-06 16:26:39    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-06 16:26:39      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-06 16:26:39      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-06 16:26:39    File "/tmp/ipykernel_1615563/298816577.py", line 17, in <module>
+2026-12-06 16:26:39      model = train_disease_model(TRAIN_CONFIG, train_ids, val_subset.image_id)
+2026-12-06 16:26:39    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 259, in train_disease_model
+2026-12-06 16:26:39      loss = loss_fn(logits.float(), y.to(device))
+2026-12-06 16:26:39                                     ~~~~^^^^^^^^
+2026-12-06 16:26:39  KeyboardInterrupt
+2026-12-06 16:27:05  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 16:29:04  saved results/cluster15_without_random/comparison.csv
+2026-12-06 16:29:04  saved results/cluster15_without_random/difference_bootstrap.csv
+2026-12-06 16:29:04  test mean AUC, soft k-means: baseline 0.7769, without random 0.7836 (difference +0.0067, 95% interval +0.0007 to +0.0128)
+2026-12-06 16:29:04  saved results/cluster15_without_random/per_finding.csv
+2026-12-06 16:29:04  saved results/cluster15_without_random/outliers_vs_rest.csv
+2026-12-06 16:29:54  saved results/cluster15_without_random/outliers_vs_random.csv
+2026-12-06 16:29:54  test mean AUC, soft k-means: without outliers 0.7778, without random 0.7836: difference -0.0058 (95% interval -0.0118 to -0.0002)
+2026-12-06 16:37:11  train_without_random.csv: 3,030 training x-rays removed (random (seed 0)); training 57,572 of 60,602, validation 7,195, test 21,248
+2026-12-06 16:37:11  settings: the baseline's, checkpoints in checkpoints/baseline_without_random
+2026-12-06 16:37:11  fine-tuning on 57,572 x-rays; every epoch is logged to checkpoints/baseline_without_random
+2026-12-06 16:48:30  fine-tuned model ready
+2026-12-06 16:48:34  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 16:49:31  saved results/cluster15_without_random/comparison.csv
+2026-12-06 16:49:31  saved results/cluster15_without_random/difference_bootstrap.csv
+2026-12-06 16:49:31  test mean AUC, soft k-means: baseline 0.7768, without random 0.7836 (difference +0.0068, 95% interval +0.0008 to +0.0129)
+2026-12-06 16:49:34  saved results/cluster15_without_random/per_finding.csv
+2026-12-06 16:49:34  saved results/cluster15_without_random/outliers_vs_rest.csv
+2026-12-06 16:50:24  saved results/cluster15_without_random/outliers_vs_random.csv
+2026-12-06 16:50:24  test mean AUC, soft k-means: without outliers 0.7777, without random 0.7836: difference -0.0059 (95% interval -0.0119 to -0.0002)

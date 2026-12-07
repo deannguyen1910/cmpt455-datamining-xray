@@ -205,12 +205,55 @@ Data: 34,610 training x-rays, with labels
 
 The fine-tuning was stopped at epoch 3. The logistic regression's yes/no threshold was chosen on the validation set for the best balanced accuracy.
 
-## Methods from the course (`cluster6`–`cluster12`), baseline `cluster5_supervised_all_process.ipynb`
+## Methods from the course (`cluster6`–`cluster16`), baseline `cluster5_supervised_all_process.ipynb`
 Every notebook below starts from the same baseline: the DINO-start fine-tuned model of `cluster5_supervised_all_process.ipynb`, the same split (60,602 training, 7,195 validation, **21,248 test** x-rays aged 18–65) and its k-means (k = 50). Shared code:
 - `src/embedding/model/baseline.py`: `load_baseline` encodes the x-rays once into `checkpoints/embeddings/supervised_all_process_dino_{train,val,test}.pkl` and builds the same k-means inputs; `baseline_reference` re-runs the baseline's k-means in every notebook
 - `src/embedding/model/membership.py`: `membership_report` scores any clustering (hard labels or soft memberships) with exactly the metrics of `kmeans_report` (checked: identical numbers for k-means), plus the lecture's validation criteria (purity, entropy, Rand index, ARI, NMI, silhouette)
 
-Settings (k, covariance type, temperature, rank, ...) are always chosen on the validation x-rays and the test x-rays are scored once. **Baseline on the test x-rays: mean AUC 0.750 hard, 0.777 soft; the 14 scores without clustering 0.791.** Differences under about 0.003 are noise (the same k-means gives 0.7495 in one notebook and 0.7501 in another).
+Settings (k, covariance type, temperature, rank, ...) are always chosen on the validation x-rays and the test x-rays are scored once. **Baseline on the test x-rays: mean AUC 0.750 hard, 0.777 soft; the 14 scores without clustering 0.791.** Differences under about 0.003 are noise (the same k-means gives 0.7495 in one notebook and 0.7501 in another); retraining the model moves the test mean AUC by up to about ±0.005 (`cluster14`, `cluster15`).
+
+### Best model so far
+**`cluster16_combination`: test mean AUC 0.794, +0.017 over the baseline (95% interval +0.014 to +0.022, bootstrap over test patients), better on all 14 findings.** It uses three fine-tuned models: the baseline's design, trained without the outliers, with seeds 0, 1 and 2. Their outputs are read two ways, by soft k-means on each model and by a Gaussian mixture on their averaged scores, and the two are combined with weights chosen on validation. **Simpler and almost as good:** the baseline's soft k-means on each of the three models, averaged (0.793).
+
+The table is built from each notebook's test results (test x-rays, 21,248). `results/summary/best_models.csv` has the rows of `cluster5`–`cluster11` and `cluster16`.
+
+| model | notebook | mean AUC | accuracy | balanced accuracy per disease |
+|---|---|---|---|---|
+| 3 fine-tuned models, their 14 scores averaged, without clustering (their ceiling, not a clustering) | `cluster16_combination` | 0.806 | | |
+| **combination: Gaussian mixture + soft k-means per model, 3 models without outliers** | `cluster16_combination` | **0.794** | | 69.5% |
+| soft k-means (k = 50) on each of the 3 models, averaged | `cluster16_combination` | 0.793 | | 69.9% |
+| NMF factors as weights (r = 24) on each of the 3 models, averaged | `cluster16_combination` | 0.793 | | 64.8% |
+| fine-tuned 14 scores without clustering (one model, the baseline's ceiling, not a clustering) | `cluster5_supervised_all_process` | 0.791 | | |
+| one model without outliers (lr 2e-4, seed 0) + k-means (k = 50), soft | `cluster16_combination` | 0.787 | | 69.7% |
+| baseline retrained without 5% random x-rays + k-means (k = 50), soft | `cluster15_without_random` | 0.784 | 48.2% | 70.1% |
+| NMF factors as weights, 112 head numbers (r = 24) | `cluster11_nmf` | 0.781 | 39.0% | 65.6% |
+| NMF (r = 40) + k-means, soft, 112 head numbers | `cluster11_nmf` | 0.779 | 47.2% | 69.1% |
+| Gaussian mixture, full covariance, k = 100, T = 4, 14 scores | `cluster6_gmm` | 0.779 | 47.3% | 68.3% |
+| ensemble of 25 k-means, prediction averaging | `cluster10_ensembles` | 0.778 | | |
+| baseline retrained without the 5% outliers + k-means (k = 50), soft | `cluster14_without_outliers` | 0.778 | 48.5% | 69.2% |
+| **baseline: k-means (k = 50) on the 14 scores, soft** | `cluster5_supervised_all_process` | **0.777** | **48.6%** | 68.7% |
+| ensemble of 25 k-means, MCLA soft | `cluster10_ensembles` | 0.770 | 48.1% | 68.5% |
+| PCKMeans, 20% of the labels as constraints, 14 scores | `cluster9_semi_supervised` | 0.750 | 48.0% | 68.7% |
+| baseline: k-means (k = 50) on the 14 scores, hard | `cluster5_supervised_all_process` | 0.750 | 47.8% | 69.0% |
+| k-means 1,000 + Ward, k = 50 | `cluster8_optics_hierarchical` | 0.747 | 47.9% | 68.4% |
+| hierarchical, Ward, k = 200 | `cluster8_optics_hierarchical` | 0.746 | 47.6% | 69.0% |
+| self-supervised `best.pt` + RCA (5% of the labels) + k-means | `cluster9_semi_supervised` | 0.653 | 44.0% | 60.8% |
+| self-supervised `best.pt` + k-means (no labels) | `cluster9_semi_supervised` | 0.627 | 41.5% | 59.4% |
+| OPTICS, best DBSCAN cut | `cluster8_optics_hierarchical` | 0.604 | 40.1% | 58.7% |
+
+What made `cluster16` better is **several models**, not a clustering method or the outlier removal:
+- **averaging 3 models:** each model alone scores 0.795–0.800 without clustering; their average scores 0.806. Every readout gains with it: soft k-means scores 0.787 on one model and 0.793 on the 3 models, each clustered and then averaged
+- **the combination adds little on top:** 0.794, against 0.793 for soft k-means per model alone. A plain average of the five readouts also gives 0.794
+- **the outlier removal does nothing measurable** on its own (`cluster14`: +0.001, within noise). All 3 models are trained without the outliers, so its share can't be separated here
+- **the lower learning rate may help a little, or be luck.** `cluster16` uses 2e-4, the baseline 3e-4. On the same x-rays, one model reaches 0.787 against `cluster14`'s 0.778. Without clustering, the three runs at 2e-4 reach 0.795–0.800 on test, against 0.791–0.795 for the three at 3e-4 (baseline, `cluster14`, `cluster15`). On validation there is no difference: 0.796–0.802 against 0.795–0.804
+
+With one model, none of the methods of `cluster6`–`cluster11` beats the baseline beyond noise, although four score 0.001–0.004 higher:
+- **within noise:** the same k-means gives 0.7495 in one notebook and 0.7501 in another
+- **picked on the test x-rays:** each method's settings were chosen on validation, but choosing the best *method* by its test score would favour it
+- **worse elsewhere:** NMF as weights never predicts "No Finding" (accuracy 39.0%); the Gaussian mixture has lower accuracy (47.3%) and balanced accuracy per disease (68.3%); the baseline has the best accuracy and is the simplest
+- **the gain is soft assignment, not the method:** every soft reading (k-means, EM, MCLA, NMF weights, prediction averaging) reaches 0.770–0.781; every hard clustering of the fine-tuned outputs (k-means, EM, consensus, Ward) 0.746–0.752 (OPTICS and single linkage much lower)
+
+Without fine-tuning the ViT, the best is the self-supervised embedding with a distance learned from 5% of the labels (RCA): 0.653, against 0.627 with no labels.
 
 ## `cluster6_gmm.ipynb` (EM / Gaussian mixture, lecture 03)
 ```
@@ -368,3 +411,93 @@ Domain-adversarial network on the **self-supervised** 384 numbers (no AP label i
 
 - **Adaptation hurts:** the domain classifier is fooled (accuracy 0.85 → 0.56), but AP AUC falls 0.077 at λ = 1. The view carries real disease information (AP patients are sicker), so hiding it loses information; a new probe still reads the view (AUC 0.89), so the hiding is also incomplete
 - Not comparable with the baseline's 0.714 / 0.742 on AP: the baseline's ViT was fine-tuned with all labels (AP included); this experiment never sees an AP label
+
+## `cluster13_outliers.ipynb` (outlier detection)
+```
+X-ray ──▶ self-supervised 384 / fine-tuned 384 / fine-tuned 14 scores ──▶ k-NN distance (k = 20), LOF, distance to the centroid ──▶ the most unusual training x-rays
+```
+Three outlier scores in three embeddings, on the 60,602 training x-rays. The test x-rays are scored against the training x-rays. The code is in `src/embedding/model/outliers.py` (`OutlierScores`, k-NN on the GPU).
+
+- **Two kinds of outliers.**
+  - **Self-supervised embedding (no labels):** the top x-rays are bad images. Some are blank or noise exposures (e.g. `00007160_002`, `00012249_001`), others upside-down (`00007239_004`, `00006850_015`) or rotated. All of them look this way in the original NIH files.
+  - **Fine-tuned 14 scores:** the top x-rays come from sick patients: 26% "No Finding" against 60% overall, and 1.4 findings per x-ray against 0.6.
+- **The scores disagree:**
+  - k-NN distance and distance to the centroid share 54–55% of their top 1% in each embedding; LOF shares only 5–40% with them.
+  - The self-supervised outliers and the 14-score outliers share 2–5%.
+- **Unusual images are often AP:** 52% of the top 1% by self-supervised k-NN distance are AP, against 35% of all training x-rays. They also have more black border and smaller original images.
+- **Outlier test x-rays are harder for the baseline** (soft k-means, top 5% against the other 95% of test x-rays):
+  - self-supervised k-NN distance: 0.748 against 0.777
+  - fine-tuned 384 numbers, k-NN distance: 0.691 against 0.779
+
+**Saved for retraining** in `results/cluster13_outliers/`:
+- `train_without_outliers.csv`: the training x-rays without the top 5% by self-supervised k-NN distance (3,030 removed, 57,572 kept). 54% of the removed x-rays are AP and 42% are "No Finding" (60% of all). Each finding loses 6–12% of its training positives, Hernia 3%.
+- `train_without_random.csv`: 3,030 random x-rays removed instead (seed 0). Each finding loses about 5% of its positives.
+
+## `cluster14_without_outliers.ipynb` (the baseline retrained without the outliers)
+```
+X-ray (512, trimmed, 18–65; training without cluster13's 5% outliers) ──▶ ViT-S/16 (DINO start, fine-tuned, the baseline's settings) ──▶ 14 scores ──▶ k-means (k = 50)
+```
+Training uses 57,572 x-rays, `cluster13`'s `train_without_outliers.csv` (copied next to the x-rays); everything else is the baseline's. The best epoch was 11 and training stopped by patience after epoch 16. Validation AUC: 0.804 (baseline 0.801).
+
+| test x-rays (21,248) | baseline | without outliers | difference (95% interval) |
+|---|---|---|---|
+| scores without k-means | 0.791 | 0.792 | +0.001 (−0.004, +0.006) |
+| k-means, hard | 0.750 | 0.751 | +0.001 (−0.004, +0.006) |
+| k-means, soft | 0.777 | 0.778 | +0.001 (−0.006, +0.008) |
+| soft: accuracy / balanced accuracy per disease | 48.6% / 68.7% | 48.5% / 69.2% | |
+
+- **No gain:** every difference is within noise.
+- **Worse on unusual test x-rays.** On the top 5% test outliers, the scores without k-means drop from 0.773 to 0.758 (−0.015), against −0.002 on the other 95%. A model that never saw unusual x-rays reads them less well; soft k-means hides the drop (−0.001).
+
+## `cluster15_without_random.ipynb` (control: 5% random x-rays removed)
+The same as `cluster14`, but with 3,030 random training x-rays removed instead of the outliers (`train_without_random.csv`). It tests whether a change comes from *which* x-rays are removed, or only from having fewer x-rays and another training run. The best epoch was 10 and training stopped after epoch 15. Validation AUC: 0.795.
+
+| test x-rays (21,248) | baseline | without random | difference (95% interval) | without outliers − without random (95% interval) |
+|---|---|---|---|---|
+| scores without k-means | 0.791 | 0.795 | +0.004 (−0.001, +0.009) | −0.003 (−0.007, +0.001) |
+| k-means, hard | 0.750 | 0.751 | +0.001 (−0.004, +0.009) | 0.000 (−0.006, +0.006) |
+| k-means, soft | 0.777 | 0.784 | +0.007 (+0.001, +0.013) | −0.006 (−0.012, −0.0002) |
+| soft: accuracy / balanced accuracy per disease | 48.6% / 68.6% | 48.2% / 70.1% | | |
+
+- **The random removal "wins" through Hernia:** Hernia rises by +0.077 (0.788 → 0.866, from 48 positive test x-rays). Without Hernia, the gain is +0.001.
+- **Training noise:**
+  - Removing 5% of the x-rays, outliers or random ones, moves the test mean AUC by up to about ±0.005.
+  - Validation and test move apart: `cluster14` gains +0.003 on validation and +0.001 on test; `cluster15` loses 0.006 on validation and gains 0.004 on test.
+  - Removing the outliers is no better than removing random x-rays.
+
+## `cluster16_combination.ipynb` (the best of everything, combined): **the best model so far**
+```
+X-ray (512, trimmed, 18–65; training without the outliers) ──▶ 3 ViT-S/16 (DINO start, fine-tuned, seeds 0, 1, 2) ──▶ 3 x 14 scores ──▶ soft k-means per model + Gaussian mixture on their average ──▶ weighted average
+```
+**Stands on its own and follows the baseline's layout:**
+- It finds the outliers itself, as `cluster13` does: the same 3,030 x-rays.
+- It trains its own models in the baseline's layout. The settings are the baseline's except lr 2e-4: heads 2e-4 and ViT 2e-5, against the baseline's 3e-4 and 3e-5.
+- Each new setting trains in its own folder, `checkpoints/combination_without_outliers_lr<lr>_seed<seed>_<hash>/`.
+- The best epochs were 11, 10 and 8, each run stopped by patience. Each model takes about 35 minutes.
+
+**Chosen on validation:**
+- k = 32 for k-means on the averaged scores, read soft with n = 20 and T = 1
+- the Gaussian mixture's T = 4
+- the combination weights, by greedy ensemble selection (Caruana et al. 2004)
+
+The test x-rays are scored once against the baseline, with a bootstrap over test patients.
+
+| test x-rays (21,248) | mean AUC | − baseline (95% interval) | balanced accuracy per disease |
+|---|---|---|---|
+| baseline: one model, k-means (k = 50), soft | 0.777 | | 68.5% |
+| one model without outliers (seed 0), k-means (k = 50), soft | 0.787 | +0.010 (+0.003, +0.016) | 69.7% |
+| 3 models, averaged scores: k-means (k = 32), soft | 0.788 | +0.011 (+0.007, +0.016) | 70.0% |
+| 3 models, averaged scores: 25 k-means starts, averaged | 0.789 | +0.012 (+0.008, +0.017) | 69.9% |
+| 3 models, averaged scores: Gaussian mixture (full, k = 100, T = 4) | 0.788 | +0.011 (+0.007, +0.016) | 68.7% |
+| 3 models: NMF factors as weights (r = 24) on each, averaged | 0.793 | +0.016 (+0.011, +0.020) | 64.8% |
+| 3 models: k-means (k = 50), soft, on each, averaged | 0.793 | +0.015 (+0.011, +0.020) | 69.9% |
+| **combination** (Gaussian mixture 57%, soft k-means per model 43%) | **0.794** | **+0.017 (+0.014, +0.022)** | 69.5% |
+| ceiling: the 3 models' scores averaged, no clustering | 0.806 | | |
+
+- **Better on every finding:** the gains range from +0.003 (Infiltration) to +0.044 (Hernia). Without Hernia, the mean goes from 0.776 to 0.791 (+0.015).
+- **Several models are the gain.**
+  - Each model alone scores 0.795–0.800 without clustering (validation 0.796–0.802); their average scores 0.806.
+  - Clustering each model and then averaging (0.793) beats clustering their averaged scores (0.788).
+- **The combination adds little.** The greedy selection keeps 2 of the 5 readouts. Its 0.794 equals a plain average of all five, and is +0.002 over the best single readout.
+- **Above the one-model ceiling:** 0.794 beats the baseline's scores without any clustering (0.791), but stays below the 3 models' own scores (0.806).
+- **Not separated:** the outlier removal, which does nothing on its own (`cluster14`), and the lower learning rate (see "Best model so far").

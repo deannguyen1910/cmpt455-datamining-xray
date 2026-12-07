@@ -1,0 +1,26 @@
+2026-12-06 15:39:57  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 15:39:57  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 15:39:59  saved results/cluster13_outliers/baseline_reference.csv
+2026-12-06 15:40:08  self-supervised 384: outlier scores in 9 s
+2026-12-06 15:40:15  fine-tuned 384: outlier scores in 8 s
+2026-12-06 15:40:17  fine-tuned 14 scores: outlier scores in 1 s
+2026-12-06 15:40:17  saved results/cluster13_outliers/score_correlation.csv
+2026-12-06 15:40:17  saved results/cluster13_outliers/top1_overlap.csv
+2026-12-06 15:40:33  image statistics of 6,226 trimmed x-rays in 16 s
+2026-12-06 15:40:33  saved results/cluster13_outliers/who_are_outliers.csv
+2026-12-06 15:40:37  saved results/cluster13_outliers/auc_outliers_vs_rest.csv
+2026-12-06 15:40:37  left out of training: 3,030 of 60,602 x-rays, top 5% by self-supervised 384: k-NN distance (train_drop_outliers.csv), and 3,030 random ones (train_drop_random.csv)
+2026-12-06 15:40:37  saved results/cluster13_outliers/train_drop_summary.csv
+2026-12-06 15:58:34  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-06 15:58:34  the fine-tuned 14 scores without any clustering (the ceiling): test mean AUC 0.791
+2026-12-06 15:58:36  saved results/cluster13_outliers/baseline_reference.csv
+2026-12-06 15:58:44  self-supervised 384: outlier scores in 8 s
+2026-12-06 15:58:52  fine-tuned 384: outlier scores in 8 s
+2026-12-06 15:58:53  fine-tuned 14 scores: outlier scores in 1 s
+2026-12-06 15:58:53  saved results/cluster13_outliers/score_correlation.csv
+2026-12-06 15:58:53  saved results/cluster13_outliers/top1_overlap.csv
+2026-12-06 15:59:09  image statistics of 6,228 trimmed x-rays in 16 s
+2026-12-06 15:59:09  saved results/cluster13_outliers/who_are_outliers.csv
+2026-12-06 15:59:13  saved results/cluster13_outliers/auc_outliers_vs_rest.csv
+2026-12-06 15:59:13  filtered training sets: train_without_outliers.csv (57,572 x-rays; 3,030 removed, the top 5% by self-supervised 384: k-NN distance) and train_without_random.csv (57,572; 3,030 random ones removed)
+2026-12-06 15:59:13  saved results/cluster13_outliers/removed_summary.csv

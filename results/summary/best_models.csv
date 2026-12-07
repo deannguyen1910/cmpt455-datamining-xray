@@ -1,0 +1,18 @@
+model,notebook,mean AUC of the 14 findings,accuracy (16 classes),balanced accuracy per disease
+"average of 3 fine-tuned models' scores without clustering (ceiling, not a clustering)",cluster16_combination,0.8062289146257084,,
+"combination of everything (greedy on validation), 3 models without outliers",cluster16_combination,0.7943012835092881,,0.6954243690121775
+"fine-tuned 14 scores without clustering (ceiling, not a clustering)",cluster5_supervised_all_process,0.7912683563901135,,
+"fine-tuned ViT without outliers (one model) + k-means (k=50), soft",cluster16_combination,0.7868826410636578,,0.6969043485659648
+"NMF factors as weights, 112 head numbers (r=24)",cluster11_nmf,0.7814442208285693,0.389730798192771,0.655671079499676
+"NMF (r=40) + k-means, soft, 112 head numbers",cluster11_nmf,0.7788312963596757,0.4724209337349397,0.6905306081379956
+"GMM full covariance, k=100, T=4, 14 scores",cluster6_gmm,0.7787788394625952,0.4730798192771084,0.682848233702275
+"ensemble of 25 k-means, prediction averaging",cluster10_ensembles,0.7775429988556194,,
+"baseline: fine-tuned ViT + k-means (k=50) on 14 scores, soft",cluster6_gmm,0.7770737227483735,0.4856457078313253,0.6870980369558242
+"ensemble of 25 k-means, MCLA soft",cluster10_ensembles,0.7700478606041685,0.4814100150602409,0.6845303157315918
+"PCKMeans, 20% labels as constraints, 14 scores",cluster9_semi_supervised,0.7502232029551773,0.4801863704819277,0.686954290231928
+"baseline: fine-tuned ViT + k-means (k=50) on 14 scores, hard",cluster6_gmm,0.750075136423943,0.4781155873493976,0.6903122266852698
+"k-means 1000 + Ward, k=50",cluster8_optics_hierarchical,0.7473837744344954,0.4784920933734939,0.683479575664166
+"hierarchical Ward, k=200",cluster8_optics_hierarchical,0.7463009207338821,0.4757624246987952,0.6900923394096667
+self-supervised best.pt + RCA (5% labels) + k-means,cluster9_semi_supervised,0.652812006888999,0.4400414156626506,0.6080370668540596
+self-supervised best.pt + k-means (no labels),cluster9_semi_supervised,0.6274119137693477,0.4146272590361445,0.5939594203088011
+"OPTICS, best DBSCAN cut",cluster8_optics_hierarchical,0.6036687563019474,0.4007435993975903,0.5868007643511914
