@@ -1,0 +1,118 @@
+2026-12-07 14:06:41  ages 18-65: training 60,602, validation 7,195, test 21,248 x-rays
+2026-12-07 14:07:04  ERROR
+2026-12-07 14:07:04  Traceback (most recent call last):
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/IPython/core/interactiveshell.py", line 3823, in run_code
+2026-12-07 14:07:04      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-07 14:07:04    File "/tmp/ipykernel_72013/3683045396.py", line 1, in <module>
+2026-12-07 14:07:04      from embedding.model.disease_trainer import DiseaseTrainConfig, train_disease_model
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/src/embedding/model/disease_trainer.py", line 20, in <module>
+2026-12-07 14:07:04      from embedding.model.disease import PerDiseaseViTs, SharedViTHeads, n_parameters, positive_weight
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/src/embedding/model/disease.py", line 9, in <module>
+2026-12-07 14:07:04      import timm
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/timm/__init__.py", line 2, in <module>
+2026-12-07 14:07:04      from .layers import (
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/timm/layers/__init__.py", line 1, in <module>
+2026-12-07 14:07:04      from ._fx import (
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/timm/layers/_fx.py", line 8, in <module>
+2026-12-07 14:07:04      from torchvision.models.feature_extraction import create_feature_extractor as _create_feature_extractor
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torchvision/__init__.py", line 8, in <module>
+2026-12-07 14:07:04      from torchvision import (
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torchvision/models/__init__.py", line 2, in <module>
+2026-12-07 14:07:04      from .convnext import *
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torchvision/models/convnext.py", line 9, in <module>
+2026-12-07 14:07:04      from ..ops.misc import Conv2dNormActivation, Permute
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torchvision/ops/__init__.py", line 23, in <module>
+2026-12-07 14:07:04      from .poolers import MultiScaleRoIAlign
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torchvision/ops/poolers.py", line 10, in <module>
+2026-12-07 14:07:04      from .roi_align import roi_align
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torchvision/ops/roi_align.py", line 7, in <module>
+2026-12-07 14:07:04      from torch._dynamo.utils import is_compile_supported
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_dynamo/__init__.py", line 13, in <module>
+2026-12-07 14:07:04      from . import (
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_dynamo/aot_compile.py", line 22, in <module>
+2026-12-07 14:07:04      from torch._dynamo.convert_frame import GraphRuntimeEnv
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 63, in <module>
+2026-12-07 14:07:04      from torch._dynamo.symbolic_convert import TensorifyState
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 66, in <module>
+2026-12-07 14:07:04      from . import (
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_dynamo/trace_rules.py", line 45, in <module>
+2026-12-07 14:07:04      import torch._inductor.test_operators
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_inductor/__init__.py", line 12, in <module>
+2026-12-07 14:07:04      from .standalone_compile import (
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_inductor/standalone_compile.py", line 20, in <module>
+2026-12-07 14:07:04      from torch._inductor.cpp_builder import normalize_path_separator
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_inductor/cpp_builder.py", line 32, in <module>
+2026-12-07 14:07:04      from torch._inductor.cpu_vec_isa import invalid_vec_isa, VecISA
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_inductor/cpu_vec_isa.py", line 15, in <module>
+2026-12-07 14:07:04      from torch._inductor.utils import python_subprocess_env
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_inductor/utils.py", line 252, in <module>
+2026-12-07 14:07:04      GPU_TYPES: list[str] = _gpu_types()
+2026-12-07 14:07:04                             ^^^^^^^^^^^^
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_inductor/utils.py", line 125, in _gpu_types
+2026-12-07 14:07:04      for name, device_interface in get_registered_device_interfaces()
+2026-12-07 14:07:04                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_dynamo/device_interface.py", line 792, in get_registered_device_interfaces
+2026-12-07 14:07:04      init_device_reg()
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_dynamo/device_interface.py", line 798, in init_device_reg
+2026-12-07 14:07:04      register_interface_for_device("cuda", CudaInterface)
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_dynamo/device_interface.py", line 775, in register_interface_for_device
+2026-12-07 14:07:04      from .variables.user_defined import UserDefinedClassVariable
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_dynamo/variables/__init__.py", line 19, in <module>
+2026-12-07 14:07:04      from .base import VariableTracker
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_dynamo/variables/base.py", line 47, in <module>
+2026-12-07 14:07:04      from ..guards import GuardBuilder, install_guard
+2026-12-07 14:07:04    File "/home/dhv/cmpt455/cmpt455-datamining-xray/.venv/lib/python3.12/site-packages/torch/_dynamo/guards.py", line 128, in <module>
+2026-12-07 14:07:04      from .eval_frame import set_guard_error_hook
+2026-12-07 14:07:04    File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2026-12-07 14:07:04    File "<frozen importlib._bootstrap>", line 1322, in _find_and_load_unlocked
+2026-12-07 14:07:04    File "<frozen importlib._bootstrap>", line 1262, in _find_spec
+2026-12-07 14:07:04    File "<frozen importlib._bootstrap_external>", line 1528, in find_spec
+2026-12-07 14:07:04    File "<frozen importlib._bootstrap_external>", line 1502, in _get_spec
+2026-12-07 14:07:04    File "<frozen importlib._bootstrap_external>", line 1634, in find_spec
+2026-12-07 14:07:04    File "<frozen importlib._bootstrap_external>", line 161, in _path_isfile
+2026-12-07 14:07:04    File "<frozen importlib._bootstrap_external>", line 153, in _path_is_mode_type
+2026-12-07 14:07:04    File "<frozen importlib._bootstrap_external>", line 147, in _path_stat
+2026-12-07 14:07:04  KeyboardInterrupt
+2026-12-07 14:09:03  using checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt: epoch 8 of the run, val AUC 0.7902, ViT at 224 px
+2026-12-07 14:10:32  saved results/cluster19_knn/score_auc.csv
+2026-12-07 14:11:02  saved results/cluster19_knn/choose_k.csv
+2026-12-07 14:11:02  k chosen on 7,195 validation x-rays, k-means on 14 scores (fine-tuned), by mean AUC of the 14 findings: 16: 0.7518, 25: 0.7551, 32: 0.7546, 50: 0.7557, 75: 0.7607, 100: 0.7598, 150: 0.7621, 200: 0.7508, 300: 0.7618, 500: 0.7484
+2026-12-07 14:11:02  K_BEST = 75 (best 0.7621 at k=150; smallest k within 0.002)
+2026-12-07 14:13:37  saved results/cluster19_knn/kmeans.csv
+2026-12-07 14:13:41  k=300 on 14 scores (fine-tuned): mean AUC 0.748, balanced accuracy per disease 69.0%, 202 training x-rays per cluster (4 s)
+2026-12-07 14:13:48  k=500 on 14 scores (fine-tuned): mean AUC 0.744, balanced accuracy per disease 68.7%, 121 training x-rays per cluster (6 s)
+2026-12-07 14:13:58  k=1,000 on 14 scores (fine-tuned): mean AUC 0.728, balanced accuracy per disease 67.9%, 61 training x-rays per cluster (10 s)
+2026-12-07 14:14:19  k=2,000 on 14 scores (fine-tuned): mean AUC 0.705, balanced accuracy per disease 66.4%, 30 training x-rays per cluster (21 s)
+2026-12-07 14:14:31  k=300 on 112 numbers (fine-tuned heads): mean AUC 0.745, balanced accuracy per disease 68.6%, 202 training x-rays per cluster (12 s)
+2026-12-07 14:14:50  k=500 on 112 numbers (fine-tuned heads): mean AUC 0.737, balanced accuracy per disease 68.2%, 121 training x-rays per cluster (19 s)
+2026-12-07 14:15:24  k=1,000 on 112 numbers (fine-tuned heads): mean AUC 0.720, balanced accuracy per disease 67.0%, 61 training x-rays per cluster (34 s)
+2026-12-07 14:16:29  k=2,000 on 112 numbers (fine-tuned heads): mean AUC 0.701, balanced accuracy per disease 66.1%, 30 training x-rays per cluster (65 s)
+2026-12-07 14:16:29  saved results/cluster19_knn/kmeans_more_clusters.csv
+2026-12-07 14:16:39  k=75, 14 scores (fine-tuned): soft n=10, temperature=0.5 chosen on validation (mean AUC of the 14 findings 0.7781 vs hard 0.7607); test mean AUC 0.751 -> 0.770, balanced accuracy per disease 68.5% -> 69.0%
+2026-12-07 14:16:50  k=75, 112 numbers (fine-tuned heads): soft n=5, temperature=1 chosen on validation (mean AUC of the 14 findings 0.7854 vs hard 0.7450); test mean AUC 0.746 -> 0.770, balanced accuracy per disease 68.2% -> 68.8%
+2026-12-07 14:17:00  k=75, 384 numbers (fine-tuned): soft n=5, temperature=0.5 chosen on validation (mean AUC of the 14 findings 0.7845 vs hard 0.7579); test mean AUC 0.744 -> 0.768, balanced accuracy per disease 67.9% -> 68.6%
+2026-12-07 14:17:00  saved results/cluster19_knn/soft_assignment_validation.csv
+2026-12-07 14:17:00  saved results/cluster19_knn/soft_assignment.csv
+2026-12-07 14:17:01  saved results/cluster19_knn/auc_per_disease_k75.csv
+2026-12-07 14:17:01  saved results/cluster19_knn/accuracy_per_disease_k75_384_numbers_self_supervised.csv
+2026-12-07 14:17:01  k=75, k-means on 384 numbers (self-supervised): mean accuracy 48.8%, mean balanced accuracy 58.3%
+2026-12-07 14:17:01  saved results/cluster19_knn/accuracy_per_disease_k75_384_numbers_fine_tuned.csv
+2026-12-07 14:17:01  k=75, k-means on 384 numbers (fine-tuned): mean accuracy 62.2%, mean balanced accuracy 67.9%
+2026-12-07 14:17:01  saved results/cluster19_knn/accuracy_per_disease_k75_14_scores_fine_tuned.csv
+2026-12-07 14:17:01  k=75, k-means on 14 scores (fine-tuned): mean accuracy 61.2%, mean balanced accuracy 68.5%
+2026-12-07 14:17:01  saved results/cluster19_knn/accuracy_per_disease_k75_112_numbers_fine_tuned_heads.csv
+2026-12-07 14:17:01  k=75, k-means on 112 numbers (fine-tuned heads): mean accuracy 63.1%, mean balanced accuracy 68.2%
+2026-12-07 14:17:01  saved results/cluster19_knn/accuracy_per_disease_k75_all_inputs.csv
+2026-12-07 14:17:01  saved results/cluster19_knn/confusion_k75_14_scores_fine_tuned.csv
+2026-12-07 14:17:33  saved results/cluster19_knn/comparison.csv
+2026-12-07 14:17:33  k=75, test x-rays aged 18-65:
+2026-12-07 14:17:33                                                                    mean AUC, k-means  mean AUC, scores without k-means  balanced accuracy per disease  accuracy (16 classes)  balanced accuracy (16 classes)
+2026-12-07 14:17:33                                                                                                                                                                                                             
+2026-12-07 14:17:33  self-supervised, 384 numbers                                                  0.613                               NaN                          0.582                  0.412                           0.070
+2026-12-07 14:17:33  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 384 numbers              0.744                             0.787                          0.679                  0.478                           0.091
+2026-12-07 14:17:33  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 14 scores                0.751                             0.787                          0.685                  0.481                           0.090
+2026-12-07 14:17:33  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 112 numbers              0.746                             0.787                          0.682                  0.480                           0.095
+2026-12-07 14:17:54  saved results/cluster19_knn/knn_cv_by_k.csv
+2026-12-07 14:18:49  saved results/cluster19_knn/knn_holdout_per_disease.csv
+2026-12-07 14:18:49  saved results/cluster19_knn/knn_test_per_disease.csv
+2026-12-07 14:18:52  saved results/cluster19_knn/knn_vs_cluster5_kmeans.csv

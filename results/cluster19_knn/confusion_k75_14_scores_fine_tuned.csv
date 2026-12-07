@@ -1,0 +1,15 @@
+,found,missed,false alarm,cleared
+Atelectasis,2230,455,10018,8545
+Cardiomegaly,729,135,7726,12658
+Consolidation,1292,175,11153,8628
+Edema,737,67,9608,10836
+Effusion,3293,486,8937,8532
+Emphysema,764,148,5324,15012
+Fibrosis,228,112,4899,16009
+Hernia,24,24,2857,18343
+Infiltration,3896,1107,7917,8328
+Mass,1076,443,7175,12554
+Nodule,917,466,7922,11943
+Pleural_Thickening,704,259,8224,12061
+Pneumonia,367,83,12079,8719
+Pneumothorax,1822,343,7175,11908
