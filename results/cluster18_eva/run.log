@@ -52,3 +52,50 @@
 2026-12-07 13:35:37  saved results/cluster18_eva/eva_lof_overlap.csv
 2026-12-07 13:35:42  saved results/cluster18_eva/eva_lof_removed_kmeans.csv
 2026-12-07 13:35:43  saved results/cluster18_eva/eva_lof_test_tail_performance.csv
+2026-12-07 13:44:57  ages 18-65: training 60,602, validation 7,195, test 21,248 x-rays
+2026-12-07 13:45:47  using checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt: epoch 8 of the run, val AUC 0.7902, ViT at 224 px
+2026-12-07 13:46:42  saved results/cluster18_eva/score_auc.csv
+2026-12-07 13:47:12  saved results/cluster18_eva/choose_k.csv
+2026-12-07 13:47:12  k chosen on 7,195 validation x-rays, k-means on 14 scores (fine-tuned), by mean AUC of the 14 findings: 16: 0.7518, 25: 0.7551, 32: 0.7548, 50: 0.7557, 75: 0.7607, 100: 0.7591, 150: 0.7629, 200: 0.7516, 300: 0.7630, 500: 0.7475
+2026-12-07 13:47:12  K_BEST = 150 (best 0.7630 at k=300; smallest k within 0.002)
+2026-12-07 13:50:20  saved results/cluster18_eva/kmeans.csv
+2026-12-07 13:50:28  k=300 on 14 scores (fine-tuned): mean AUC 0.749, balanced accuracy per disease 69.1%, 202 training x-rays per cluster (4 s)
+2026-12-07 13:50:33  k=500 on 14 scores (fine-tuned): mean AUC 0.744, balanced accuracy per disease 68.7%, 121 training x-rays per cluster (6 s)
+2026-12-07 13:50:44  k=1,000 on 14 scores (fine-tuned): mean AUC 0.728, balanced accuracy per disease 67.9%, 61 training x-rays per cluster (11 s)
+2026-12-07 13:51:06  k=2,000 on 14 scores (fine-tuned): mean AUC 0.705, balanced accuracy per disease 66.4%, 30 training x-rays per cluster (22 s)
+2026-12-07 13:51:19  k=300 on 112 numbers (fine-tuned heads): mean AUC 0.745, balanced accuracy per disease 68.6%, 202 training x-rays per cluster (13 s)
+2026-12-07 13:51:39  k=500 on 112 numbers (fine-tuned heads): mean AUC 0.738, balanced accuracy per disease 68.1%, 121 training x-rays per cluster (19 s)
+2026-12-07 13:52:15  k=1,000 on 112 numbers (fine-tuned heads): mean AUC 0.720, balanced accuracy per disease 67.0%, 61 training x-rays per cluster (36 s)
+2026-12-07 13:53:24  k=2,000 on 112 numbers (fine-tuned heads): mean AUC 0.701, balanced accuracy per disease 66.1%, 30 training x-rays per cluster (69 s)
+2026-12-07 13:53:24  saved results/cluster18_eva/kmeans_more_clusters.csv
+2026-12-07 13:53:31  k=300 on 14 scores (fine-tuned): mean AUC 0.749, balanced accuracy per disease 69.1%, 202 training x-rays per cluster (4 s)
+2026-12-07 13:53:37  k=500 on 14 scores (fine-tuned): mean AUC 0.744, balanced accuracy per disease 68.7%, 121 training x-rays per cluster (6 s)
+2026-12-07 13:53:48  k=1,000 on 14 scores (fine-tuned): mean AUC 0.728, balanced accuracy per disease 67.9%, 61 training x-rays per cluster (11 s)
+2026-12-07 13:54:10  k=2,000 on 14 scores (fine-tuned): mean AUC 0.705, balanced accuracy per disease 66.4%, 30 training x-rays per cluster (22 s)
+2026-12-07 13:54:23  k=300 on 112 numbers (fine-tuned heads): mean AUC 0.746, balanced accuracy per disease 68.6%, 202 training x-rays per cluster (13 s)
+2026-12-07 13:54:42  k=500 on 112 numbers (fine-tuned heads): mean AUC 0.737, balanced accuracy per disease 68.2%, 121 training x-rays per cluster (19 s)
+2026-12-07 13:55:18  k=1,000 on 112 numbers (fine-tuned heads): mean AUC 0.720, balanced accuracy per disease 67.0%, 61 training x-rays per cluster (36 s)
+2026-12-07 13:56:25  k=2,000 on 112 numbers (fine-tuned heads): mean AUC 0.701, balanced accuracy per disease 66.1%, 30 training x-rays per cluster (67 s)
+2026-12-07 13:56:25  saved results/cluster18_eva/kmeans_more_clusters.csv
+2026-12-07 13:56:29  saved results/cluster18_eva/auc_per_disease_k150.csv
+2026-12-07 13:56:29  saved results/cluster18_eva/accuracy_per_disease_k150_384_numbers_self_supervised.csv
+2026-12-07 13:56:29  k=150, k-means on 384 numbers (self-supervised): mean accuracy 50.6%, mean balanced accuracy 58.6%
+2026-12-07 13:56:29  saved results/cluster18_eva/accuracy_per_disease_k150_384_numbers_fine_tuned.csv
+2026-12-07 13:56:29  k=150, k-means on 384 numbers (fine-tuned): mean accuracy 64.0%, mean balanced accuracy 67.9%
+2026-12-07 13:56:29  saved results/cluster18_eva/accuracy_per_disease_k150_14_scores_fine_tuned.csv
+2026-12-07 13:56:29  k=150, k-means on 14 scores (fine-tuned): mean accuracy 64.7%, mean balanced accuracy 68.8%
+2026-12-07 13:56:29  saved results/cluster18_eva/accuracy_per_disease_k150_112_numbers_fine_tuned_heads.csv
+2026-12-07 13:56:29  k=150, k-means on 112 numbers (fine-tuned heads): mean accuracy 64.3%, mean balanced accuracy 68.7%
+2026-12-07 13:56:29  saved results/cluster18_eva/accuracy_per_disease_k150_all_inputs.csv
+2026-12-07 13:56:29  saved results/cluster18_eva/confusion_k150_14_scores_fine_tuned.csv
+2026-12-07 13:57:32  saved results/cluster18_eva/comparison.csv
+2026-12-07 13:57:32  k=150, test x-rays aged 18-65:
+2026-12-07 13:57:32                                                                    mean AUC, k-means  mean AUC, scores without k-means  balanced accuracy per disease  accuracy (16 classes)  balanced accuracy (16 classes)
+2026-12-07 13:57:32                                                                                                                                                                                                             
+2026-12-07 13:57:32  self-supervised, 384 numbers                                                  0.617                               NaN                          0.586                  0.423                           0.073
+2026-12-07 13:57:32  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 384 numbers              0.742                             0.787                          0.680                  0.474                           0.093
+2026-12-07 13:57:32  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 14 scores                0.750                             0.787                          0.688                  0.486                           0.094
+2026-12-07 13:57:32  this: DINO start, 512 px trimmed, 18-65, ViT at 224, 112 numbers              0.749                             0.787                          0.684                  0.478                           0.095
+2026-12-07 13:57:44  saved results/cluster18_eva/eva_lof_overlap.csv
+2026-12-07 13:57:53  saved results/cluster18_eva/eva_lof_removed_kmeans.csv
+2026-12-07 13:57:53  saved results/cluster18_eva/eva_lof_test_tail_performance.csv
