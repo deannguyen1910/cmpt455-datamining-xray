@@ -142,10 +142,12 @@ def embed_cached(
     image_ids: list[str] | pd.Series | None = None,
 ) -> tuple[np.ndarray, pd.DataFrame]:
     """`embed_split`, saved to `cache_file` (.pkl) the first time and read from it afterwards, as long as the same images
-    are asked for and the checkpoint file hasn't changed since (otherwise it encodes again and overwrites the file)."""
+    are asked for and the checkpoint file hasn't changed since (otherwise it encodes again and overwrites the file).
+    A deleted checkpoint is fine as long as its cache holds the same images."""
+    missing = checkpoint is not None and not Path(checkpoint).exists()
     key = {
         "checkpoint": None if checkpoint is None else str(Path(checkpoint).resolve()),
-        "modified": None if checkpoint is None else Path(checkpoint).stat().st_mtime,
+        "modified": None if checkpoint is None or missing else Path(checkpoint).stat().st_mtime,
         "splits": sorted(splits),
         "max_images": max_images,
         "image_ids": None if image_ids is None else sorted(image_ids),
@@ -153,8 +155,10 @@ def embed_cached(
     cache_file = Path(cache_file)
     if cache_file.exists():
         saved = pd.read_pickle(cache_file)
-        if saved["key"] == key:
+        if saved["key"] == key or (missing and {**saved["key"], "modified": None} == key):
             return saved["embeddings"], saved["meta"]
+    if missing:
+        raise FileNotFoundError(f"{checkpoint} is gone and {cache_file} doesn't hold these images")
     embeddings, meta = embed_split(checkpoint, data_dir, list(splits), max_images, image_ids=image_ids)
     cache_file.parent.mkdir(parents=True, exist_ok=True)
     pd.to_pickle({"key": key, "embeddings": embeddings, "meta": meta}, cache_file)
