@@ -1,0 +1,9 @@
+2026-12-07 17:12:08  baseline (checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt): train 60,602, val 7,195, test 21,248 x-rays
+2026-12-07 17:12:08  saved results/cluster20_age18_65_eva85/age_cohort_counts.csv
+2026-12-07 17:12:12  saved results/cluster20_age18_65_eva85/eva_gpd_fits_q85.csv
+2026-12-07 17:12:12  EVA threshold: empirical 85% per-disease training quantile; overall high-EVA cutoff from training = 2.384; 6,391/21,248 test x-rays (30.1%) exceed it
+2026-12-07 17:12:12  saved results/cluster20_age18_65_eva85/eva_by_age_group.csv
+2026-12-07 17:12:12  Test-set association of exact age with EVA score: Spearman rho=0.068, p=1.61e-23 (descriptive only; n=21,248)
+2026-12-07 17:12:12  saved results/cluster20_age18_65_eva85/eva_test_scores_q85.csv
+2026-12-07 17:12:12  saved results/cluster20_age18_65_eva85/eva_by_age_group_q85.csv
+2026-12-07 17:12:16  saved results/cluster20_age18_65_eva85/eva_q85_kmeans_removal_comparison.csv
