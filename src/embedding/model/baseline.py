@@ -30,7 +30,7 @@ def baseline_split(data_dir: str, data_proc: str) -> tuple[pd.DataFrame, pd.Data
     """(training, validation, test) rows of the processed metadata: exactly the split of
     cluster5_supervised_all_process.ipynb (the patients of setup.ipynb, then only the x-rays aged 18-65 kept)."""
     if not (processed_path(data_proc) / "metadata.csv").exists():
-        raise FileNotFoundError(f"{processed_path(data_proc)} isn't ready: run preprocess_512.ipynb first, on this computer")
+        raise FileNotFoundError(f"{processed_path(data_proc)} isn't ready: run data.ipynb first, on this computer")
     if not raw_path(data_proc).exists():  # the labels: DATA_PROC/raw -> DATA_DIR/raw
         Path(data_proc, "raw").symlink_to(Path(data_dir, "raw").resolve(), target_is_directory=True)
     full = pd.read_csv(processed_path(data_dir) / "metadata.csv", dtype=str)

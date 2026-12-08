@@ -1,0 +1,13 @@
+2026-12-07 19:24:36  ERROR
+2026-12-07 19:24:36  Traceback (most recent call last):
+2026-12-07 19:24:36    File "/home/dvn2/miniconda3/lib/python3.13/site-packages/IPython/core/interactiveshell.py", line 3747, in run_code
+2026-12-07 19:24:36      exec(code_obj, self.user_global_ns, self.user_ns)
+2026-12-07 19:24:36      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-07 19:24:36    File "/tmp/ipykernel_137066/1261462797.py", line 21, in <module>
+2026-12-07 19:24:36      base = load_baseline(DATA_DIR, DATA_PROC, log=log)  # labels + the self-supervised embedding
+2026-12-07 19:24:36    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/baseline.py", line 108, in load_baseline
+2026-12-07 19:24:36      split = dict(zip(SPLITS, baseline_split(data_dir, data_proc)))
+2026-12-07 19:24:36                               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+2026-12-07 19:24:36    File "/home/dvn2/courses/455/cmpt455-datamining-xray/src/embedding/model/baseline.py", line 33, in baseline_split
+2026-12-07 19:24:36      raise FileNotFoundError(f"{processed_path(data_proc)} isn't ready: run preprocess_512.ipynb first, on this computer")
+2026-12-07 19:24:36  FileNotFoundError: /tmp/dvn2/data_512_age18_65/processed isn't ready: run preprocess_512.ipynb first, on this computer

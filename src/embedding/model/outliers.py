@@ -58,3 +58,11 @@ class OutlierScores:
         x = np.asarray(x, np.float32)
         d, i = knn(self.x_train, x, self.k, device=self.device)
         return self._scores(d, i, x)
+
+
+def drop_outliers(x_train: np.ndarray, meta, k: int = 20, share: float = 0.05, method: str = "k-NN distance"):
+    """(kept rows of `meta`, removed rows with their "score"): the top `share` by `method` removed."""
+    score = OutlierScores(x_train, k).train[method]
+    top = np.argsort(-score)[:int(round(share * len(meta)))]
+    keep = np.setdiff1d(np.arange(len(meta)), top)
+    return meta.iloc[keep], meta.iloc[top].assign(score=score[top])
