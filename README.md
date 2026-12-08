@@ -20,7 +20,7 @@ echo "$(pwd)/data" > data_dir.txt   # where to save the data
 | Test (21,248 x-rays) | Mean AUC | Balanced accuracy per finding | Accuracy (16 classes) | Balanced accuracy (16 classes) |
 |---|---|---|---|---|
 | Baseline | 0.777 | 68.6% | 48.6% | 8.8% |
-| Best | 0.794 | 69.6% | 48.2% | 8.7% |
+| Best | 0.795 | 70.0% | 48.4% | 9.0% |
 
 16 classes: the 14 findings, "No Finding" and "multiple". Always guessing "No Finding" gives 39.0% accuracy.
 
