@@ -14,8 +14,15 @@ echo "$(pwd)/data" > data_dir.txt   # where to save the data
 ## Run
 
 1. `data.ipynb`: download, preprocess, split, remove outliers
-2. `baseline_model.ipynb`: test mean AUC 0.777
-3. `best_model.ipynb`: test mean AUC 0.794
+2. `baseline_model.ipynb`
+3. `best_model.ipynb`
+
+| Test (21,248 x-rays) | Mean AUC | Balanced accuracy per finding | Accuracy (16 classes) | Balanced accuracy (16 classes) |
+|---|---|---|---|---|
+| Baseline | 0.777 | 68.6% | 48.6% | 8.8% |
+| Best | 0.794 | 69.6% | 48.2% | 8.7% |
+
+16 classes: the 14 findings, "No Finding" and "multiple". Always guessing "No Finding" gives 39.0% accuracy.
 
 The trained models are in `checkpoints/`. To train again, uncomment the training cells.
 
