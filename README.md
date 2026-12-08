@@ -3,12 +3,13 @@
 ## Setup
 
 ```
+cd cmpt455-datamining-xray
 pip install -r requirements.txt
 ```
 
 - Needs a GPU and about 65 GB of disk.
-- Set `DATA_DIR` and `DATA_PROC` in the first cell of each notebook.
-- Run the notebooks from the repo root.
+- The data is saved in `data/` in this folder. To save it somewhere else (e.g. `/content/data` on Colab), set `DATA_DIR` in the first cell of each notebook.
+- Run the notebooks from this folder (on Colab or Kaggle: `%cd cmpt455-datamining-xray` first).
 
 ## Run
 
