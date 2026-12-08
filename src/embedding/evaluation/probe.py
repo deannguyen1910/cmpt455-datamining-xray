@@ -15,9 +15,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from torch.utils.data import DataLoader
 
-from embedding.model.network import XRayViTEncoder
-from embedding.model.plot import load_nih_labels
-from embedding.model.utils.loader import eval_dataset
+from embedding.networks.network import XRayViTEncoder
+from embedding.evaluation.plot import load_nih_labels
+from embedding.data.loader import eval_dataset
 
 FINDINGS = ["Atelectasis", "Cardiomegaly", "Consolidation", "Edema", "Effusion", "Emphysema", "Fibrosis", "Hernia",
             "Infiltration", "Mass", "Nodule", "Pleural_Thickening", "Pneumonia", "Pneumothorax"]

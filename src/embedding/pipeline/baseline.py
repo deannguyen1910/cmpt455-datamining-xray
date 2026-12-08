@@ -7,10 +7,10 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
-from embedding.io.xray import processed_path, raw_path
-from embedding.model.cluster import KMeansClassifier, kmeans_report, soft_report
-from embedding.model.plot import embed_cached
-from embedding.model.probe import FINDINGS, finding_matrix, per_finding_auc
+from embedding.data.xray import processed_path, raw_path
+from embedding.mining.cluster import KMeansClassifier, kmeans_report, soft_report
+from embedding.evaluation.plot import embed_cached
+from embedding.evaluation.probe import FINDINGS, finding_matrix, per_finding_auc
 
 CHECKPOINT = "checkpoints/supervised_all_process_dino/supervised_all_process_dino_best.pt"
 SELF_SUPERVISED = "checkpoints/best.pt"
@@ -58,7 +58,7 @@ def encode_cached(cache_file: str | Path, checkpoint: str | Path, data_proc: str
         saved = pd.read_pickle(cache_file)
         if saved["key"] == key:
             return saved["out"]
-    from embedding.model.disease_trainer import encode_disease, load_disease_model  # torch only when encoding
+    from embedding.training.disease_trainer import encode_disease, load_disease_model  # torch only when encoding
 
     model = load_disease_model(checkpoint)
     out = encode_disease(model, data_proc, image_ids, features=True)

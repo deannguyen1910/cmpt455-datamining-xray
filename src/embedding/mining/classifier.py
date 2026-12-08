@@ -6,11 +6,11 @@ from sklearn.metrics import precision_recall_curve, precision_score, recall_scor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from embedding.model.probe import FINDINGS, finding_matrix, jaccard, per_finding_auc
+from embedding.evaluation.probe import FINDINGS, finding_matrix, jaccard, per_finding_auc
 
 
 class FindingClassifier:
-    """One logistic regression per finding on the embeddings (the linear probe of `embedding.model.probe`), each with
+    """One logistic regression per finding on the embeddings (the linear probe of `embedding.evaluation.probe`), each with
     its own threshold. An x-ray gets every finding whose probability reaches its threshold: several, or none ("No Finding").
 
         clf = FindingClassifier().fit(x_train, m_train.findings).set_thresholds(x_val, m_val.findings)

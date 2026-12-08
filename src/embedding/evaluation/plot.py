@@ -7,8 +7,8 @@ import pandas as pd
 from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
 
-from embedding.io.xray import processed_path, raw_path
-from embedding.model.inference import encode_images, load_encoder
+from embedding.data.xray import processed_path, raw_path
+from embedding.networks.inference import encode_images, load_encoder
 
 LABEL_FILE = "Data_Entry_2017.csv"
 

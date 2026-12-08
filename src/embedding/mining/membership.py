@@ -5,7 +5,7 @@ import pandas as pd
 from sklearn.metrics import (accuracy_score, adjusted_rand_score, balanced_accuracy_score, normalized_mutual_info_score,
                              rand_score, roc_auc_score, silhouette_score)
 
-from embedding.model.probe import FINDINGS, finding_matrix, jaccard, per_finding_auc, per_finding_balanced_accuracy, set_scores
+from embedding.evaluation.probe import FINDINGS, finding_matrix, jaccard, per_finding_auc, per_finding_balanced_accuracy, set_scores
 
 
 def as_weights(assignment: np.ndarray, k: int | None = None) -> np.ndarray:

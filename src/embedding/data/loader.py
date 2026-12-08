@@ -7,11 +7,11 @@ import torch
 from PIL import Image
 from torch.utils.data import Dataset
 
-from embedding.model.utils.augmentation import contrastive_augment, eval_transform
+from embedding.data.augmentation import contrastive_augment, eval_transform
 
 
 class XRayDataset(Dataset):
-    """Preprocessed NIH chest x-rays listed in `<data_dir>/metadata.csv`, as written by `embedding.io.xray`.
+    """Preprocessed NIH chest x-rays listed in `<data_dir>/metadata.csv`, as written by `embedding.data.xray`.
 
     Unlabelled: items are images only, so the same dataset serves unsupervised training and
     encoding. `.metadata` maps each item back to its NIH image id. `image_ids` keeps only those images

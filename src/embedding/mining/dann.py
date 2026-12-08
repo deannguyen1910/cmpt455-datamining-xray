@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from embedding.model.probe import mean_auc
+from embedding.evaluation.probe import mean_auc
 
 
 class _Reverse(torch.autograd.Function):

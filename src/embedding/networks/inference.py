@@ -4,7 +4,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from embedding.model.network import XRayViTEncoder
+from embedding.networks.network import XRayViTEncoder
 
 
 def get_device() -> torch.device:

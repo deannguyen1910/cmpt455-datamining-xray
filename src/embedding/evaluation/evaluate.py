@@ -7,7 +7,7 @@ import pandas as pd
 from matplotlib.ticker import MaxNLocator
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, roc_curve
 
-from embedding.model.probe import FINDINGS, finding_matrix, per_finding_auc, per_finding_balanced_accuracy
+from embedding.evaluation.probe import FINDINGS, finding_matrix, per_finding_auc, per_finding_balanced_accuracy
 
 COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#7d5fd1"]
 GRAY, GRID = "#9c9c9c", "#e5e5e5"

@@ -10,8 +10,8 @@
 
 Splits follow the dataset's official patient-wise `train_val_list.txt` ("train") and `test_list.txt` ("test").
 
-Use from a notebook:  from embedding.io.xray import prepare_nih; prepare_nih("path/to/data")
-or a terminal:       python src/embedding/io/xray.py
+Use from a notebook:  from embedding.data.xray import prepare_nih; prepare_nih("path/to/data")
+or a terminal:       python src/embedding/data/xray.py
 """
 import os
 from concurrent.futures import ProcessPoolExecutor
@@ -31,6 +31,13 @@ def raw_path(data_dir: str | Path = "data") -> Path:
 
 def processed_path(data_dir: str | Path = "data") -> Path:
     return Path(data_dir).expanduser() / "processed"
+
+
+def data_dirs(file: str | Path = "data_dir.txt") -> tuple[str, str]:
+    """(DATA_DIR, DATA_PROC): the folder written in `file` (`echo /content/data > data_dir.txt`), else data/ here."""
+    folder = Path(file).read_text().strip() if Path(file).exists() else ""
+    root = Path(folder or "data").expanduser().resolve()
+    return str(root), str(root / "512_age18_65")
 
 
 def download_nih(raw_dir: str | Path = "data/raw/NIH") -> Path:

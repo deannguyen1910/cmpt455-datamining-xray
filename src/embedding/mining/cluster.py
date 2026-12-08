@@ -5,7 +5,7 @@ from sklearn.cluster import DBSCAN, KMeans
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, roc_auc_score
 from sklearn.neighbors import NearestNeighbors
 
-from embedding.model.probe import FINDINGS, finding_matrix, jaccard, per_finding_auc, per_finding_balanced_accuracy, set_scores
+from embedding.evaluation.probe import FINDINGS, finding_matrix, jaccard, per_finding_auc, per_finding_balanced_accuracy, set_scores
 
 
 class KMeansClassifier:

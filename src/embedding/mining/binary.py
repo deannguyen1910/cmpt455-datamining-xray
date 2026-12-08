@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from embedding.model.cluster import KMeansClassifier
-from embedding.model.probe import FINDINGS
+from embedding.mining.cluster import KMeansClassifier
+from embedding.evaluation.probe import FINDINGS
 
 
 def has_finding(findings: pd.Series | np.ndarray, disease: str) -> np.ndarray:

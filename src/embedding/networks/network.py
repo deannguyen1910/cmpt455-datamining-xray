@@ -4,7 +4,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from embedding.model.initializer import initialize
+from embedding.networks.initializer import initialize
 
 
 class ProjectionHead(nn.Module):

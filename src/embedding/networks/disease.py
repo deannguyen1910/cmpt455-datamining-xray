@@ -11,8 +11,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from embedding.model.network import XRayViTEncoder
-from embedding.model.probe import FINDINGS, finding_matrix, mean_auc
+from embedding.networks.network import XRayViTEncoder
+from embedding.evaluation.probe import FINDINGS, finding_matrix, mean_auc
 
 
 class DiseaseHead(nn.Module):

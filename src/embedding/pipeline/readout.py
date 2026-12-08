@@ -8,10 +8,10 @@ from sklearn.exceptions import ConvergenceWarning
 from sklearn.mixture import GaussianMixture
 from sklearn.preprocessing import StandardScaler
 
-from embedding.model.baseline import encode_cached, log_odds
-from embedding.model.cluster import KMeansClassifier, kmeans_report, soft_report, soft_weights
-from embedding.model.evaluate import mean_auc
-from embedding.model.membership import MembershipNaming
+from embedding.pipeline.baseline import encode_cached, log_odds
+from embedding.mining.cluster import KMeansClassifier, kmeans_report, soft_report, soft_weights
+from embedding.evaluation.evaluate import mean_auc
+from embedding.mining.membership import MembershipNaming
 
 EVAL = ("val", "test")
 SELECT_BY = "mean AUC of the 14 findings"

@@ -1,4 +1,4 @@
-# supervised training of the per-disease models of `embedding.model.disease` (designs 2 and 3) on the x-ray images
+# supervised training of the per-disease models of `embedding.networks.disease` (designs 2 and 3) on the x-ray images
 import csv
 import hashlib
 import json
@@ -16,14 +16,14 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 from tqdm.auto import tqdm
 
-from embedding.io.xray import processed_path
-from embedding.model.disease import PerDiseaseViTs, SharedViTHeads, n_parameters, positive_weight
-from embedding.model.inference import get_device
-from embedding.model.plot import load_nih_labels
-from embedding.model.probe import FINDINGS, finding_matrix, mean_auc
-from embedding.model.scheduler import warmup_cosine
-from embedding.model.utils.augmentation import contrastive_augment, eval_transform
-from embedding.model.utils.loader import XRayDataset
+from embedding.data.xray import processed_path
+from embedding.networks.disease import PerDiseaseViTs, SharedViTHeads, n_parameters, positive_weight
+from embedding.networks.inference import get_device
+from embedding.evaluation.plot import load_nih_labels
+from embedding.evaluation.probe import FINDINGS, finding_matrix, mean_auc
+from embedding.training.scheduler import warmup_cosine
+from embedding.data.augmentation import contrastive_augment, eval_transform
+from embedding.data.loader import XRayDataset
 
 DESIGNS = ("shared", "separate")
 DEFAULT_MODEL = "vit_small_patch16_224.dino"  # the ViT of checkpoints/best.pt

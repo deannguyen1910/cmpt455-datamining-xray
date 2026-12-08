@@ -13,13 +13,13 @@ from torch.optim.lr_scheduler import LRScheduler
 from torch.utils.data import DataLoader, Dataset, random_split
 from tqdm.auto import tqdm
 
-from embedding.io.xray import processed_path
-from embedding.model.inference import get_device
-from embedding.model.loss import NTXentLoss
-from embedding.model.network import XRayViTEncoder
-from embedding.model.probe import Probe
-from embedding.model.scheduler import warmup_cosine
-from embedding.model.utils.loader import contrastive_dataset
+from embedding.data.xray import processed_path
+from embedding.networks.inference import get_device
+from embedding.training.loss import NTXentLoss
+from embedding.networks.network import XRayViTEncoder
+from embedding.evaluation.probe import Probe
+from embedding.training.scheduler import warmup_cosine
+from embedding.data.loader import contrastive_dataset
 
 LOG_FIELDS = ("epoch", "loss", "val_loss", "knn_auc", "linear_auc", "lr", "best", "seconds", "finished_at")
 SELECT_BY = ("knn_auc", "linear_auc", "val_loss")
@@ -85,7 +85,7 @@ class TrainConfig:
 
     # best.pt and early stopping follow `select_by`, checked after every epoch on the validation images:
     # - "knn_auc" / "linear_auc" (need `val_ids` in `train`): mean AUC of the 14 findings on the validation images, from
-    #   `probe_reference_size` random labelled training images (see `embedding.model.probe`). Both are computed and logged
+    #   `probe_reference_size` random labelled training images (see `embedding.evaluation.probe`). Both are computed and logged
     #   every epoch; `select_by` only decides which one picks best.pt. kNN: each image scored by its `knn_k` nearest
     #   training images (distances, as k-means uses). Linear: a logistic regression per finding, `linear_C` = inverse
     #   regularization strength (smaller = simpler). Labels only pick the epoch, never in training
